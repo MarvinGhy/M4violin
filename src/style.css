@@ -1,5 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap');
 
+/* Ocultar la barra de desplazamiento de toda la página */
+html, body {
+  /* Para Firefox */
+  scrollbar-width: none; 
+  /* Para Internet Explorer y Edge Legacy */
+  -ms-overflow-style: none; 
+}
+
+/* Para Chrome, Safari y Microsoft Edge moderno */
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+}
+
 @font-face {
   font-family: 'TAN Harmoni';
   src: url('./assets/fonts/TAN-Harmoni-Regular.ttf') format('truetype'); /* Cambié opentype por truetype porque es un archivo .ttf */
