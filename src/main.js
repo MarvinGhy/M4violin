@@ -139,7 +139,7 @@ const parallaxContainers = gsap.utils.toArray('.parallax-container');
 
 parallaxContainers.forEach(container => {
   const bg = container.querySelector('.parallax-bg');
-
+//nigga
   if (bg) {
     gsap.to(bg, {
       yPercent: 20, 
