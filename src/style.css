@@ -1,0 +1,1151 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap');
+
+@font-face {
+  font-family: 'TAN Harmoni';
+  src: url('./assets/fonts/TAN-Harmoni-Regular.ttf') format('truetype'); /* Cambié opentype por truetype porque es un archivo .ttf */
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* ¡BORRAMOS EL FONT-FAMILY DE AQUÍ! */
+}
+
+body {
+  background-color: #FBFBFD; 
+  color: #1D1D1F;
+  /* LO PASAMOS AQUÍ, ASÍ FUNCIONA COMO BASE PERO DEJA QUE LAS DEMÁS FUNCIONEN */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* EFECTO APPLE GLASS EN NAVBAR */
+.apple-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 54px;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-blur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(2px) saturate(60%);
+  -webkit-backdrop-filter: blur(20px) saturate(60%);
+  z-index: -1;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+
+  .elemento-con-blur {
+  /* Obliga al navegador a crear una capa 3D dedicada en la GPU */
+  transform: translateZ(0);
+  
+  /* Pre-calcula el renderizado avisando qué propiedades van a cambiar */
+  will-change: transform, backdrop-filter; 
+}
+}
+
+
+.nav-links {
+  display: flex;
+  gap: 60px; /* Aumentamos la separación entre palabras */
+}
+
+
+/* SECCIÓN PRINCIPAL (HERO) */
+.hero {
+  position: relative; /* Define el límite para la imagen absoluta */
+  width: 100%;
+  height: 100vh; /* Altura de pantalla completa */
+  overflow: hidden;
+  background-color: #000; /* Fondo negro por si quedan márgenes alrededor de la imagen */
+  
+}
+
+.parallax-container.hero-parallax {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; 
+  border-radius: 0;
+  
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  
+  /* ESTAS DOS LÍNEAS SON LA CLAVE */
+  width: 100%; 
+  height: 100%; 
+  
+  object-fit: cover; 
+  z-index: 1;
+
+}
+
+/* Contenedor principal usando Flexbox para separar texto e imagen del violín */
+.hero-content.layout-elegante {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1800px; /* Un poco más ancho para que respiren ambos elementos */
+  height: 100%;
+  display: flex;
+  justify-content: space-between; /* Separa los elementos a los extremos */
+  align-items: center;
+  margin: 0 auto;
+}
+
+.text-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Alinea todo a la izquierda */
+  text-align: left;
+  padding-left: 0%; /* ESTO ES LO QUE LO SEPARA DEL BORDE IZQUIERDO */
+}
+
+.elegant-title {
+  font-family: 'TAN Harmoni', serif; 
+  color: #EFEFEF; 
+  
+  /* EL SECRETO: 
+     - 4rem es el mínimo en celulares
+     - 9vw hace que crezca muy rápido de forma fluida
+     - 13rem es el tope masivo para monitores grandes */
+  font-size: clamp(4rem, 9vw, 11rem); 
+  
+  font-weight: normal; 
+  line-height: 0.78; /* Pegamos aún más las líneas porque al crecer la letra, el espacio interlineal también crece */
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  text-shadow: 3px 6px 25px rgba(0,0,0,0.8); 
+  
+  /* Ajustes extra para letras gigantes */
+  letter-spacing: -2px; /* Aprieta ligeramente las letras para que quepan mejor */
+  white-space: nowrap; /* Asegura que cada <span> se mantenga en una sola línea estricta */
+}
+
+.elegant-title .line {
+  display: block;
+}
+.badge-container {
+  display: flex;
+  justify-content: flex-start;
+  margin-left: 8px; 
+}
+
+.profession-badge {
+
+  background-color: #1a1919; 
+  color: #FFFFFF;
+  font-size: clamp(4rem, 3vw, 2.5rem);
+  font-style: bold;
+  padding: 20px 100px;
+  border-radius: 50px; 
+  letter-spacing: 1px;
+  border: 1px solid rgba(255,255,255,0.05); 
+  box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+}
+
+.violin-column {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end; /* Lo empuja hacia la derecha */
+  align-items: center;
+  padding-right: 0%; /* Lo separa del borde derecho */
+}
+
+/* ESTILO OPCIONAL PARA EL VIOLÍN SI LO PONES COMO PNG APARTE */
+.hero-violin-overlay {
+  height: 80vh; /* Que ocupe casi todo el alto de la pantalla */
+  max-height: 1200px;
+  object-fit: contain;
+  /* Esta sombra paralela es clave: le da efecto 3D como si estuviera flotando sobre el salón */
+  filter: drop-shadow(15px 25px 25px rgba(0,0,0,0.8)); 
+}
+
+/* =========================================
+   CORRECCIONES RESPONSIVAS (BARRA Y HERO)
+========================================= */
+@media (max-width: 900px) {
+  
+  /* 1. AJUSTES A LA BARRA DE NAVEGACIÓN (APPLE GLASS) PARA MOSTRAR TODO */
+  .liquid-nav {
+    width: 95%; 
+    top: 15px; 
+  }
+  
+  .nav-container {
+    padding: 12px 15px; 
+    justify-content: center; /* Centramos todo el contenido */
+  }
+
+  /* Ocultamos los contenedores de los violines solo en celular para ahorrar espacio */
+  .nav-logo,
+  .nav-action {
+    display: none !important;
+  }
+  
+  .nav-links {
+    width: 100%;
+    display: flex;
+    justify-content: space-around; /* Reparte el espacio equitativamente entre las 5 palabras */
+    gap: 5px; /* Una separación mínima */
+    overflow-x: visible; /* Desactivamos el scroll, ya no es necesario */
+  }
+  
+  .nav-link {
+    font-size: 1.25rem !important; /* Tamaño ideal para que entren las 5 secciones */
+    white-space: nowrap; /* Evita que palabras largas como "Servicios" se rompan en dos líneas */
+    letter-spacing: 0px; 
+  }
+
+  /* 2. AJUSTES A LA SECCIÓN PRINCIPAL (HERO) */
+  .hero-content.layout-elegante {
+    padding-top: 140px; /* Empujamos el texto hacia abajo para que la barra no lo tape */
+    padding-left: 5%;
+    padding-right: 5%;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .text-column {
+    align-items: center; /* Centramos el texto en celular */
+    text-align: center;
+    padding-left: 0;
+    width: 100%;
+  }
+  
+  .elegant-title {
+    /* Reducimos el tamaño mínimo de 4rem a 2.8rem para que "LONGORIA" quepa perfecto */
+    font-size: clamp(4.8rem, 10vw, 8rem); 
+    margin-bottom: 20px;
+    letter-spacing: 0px; /* Quitamos el apretón de letras para mayor legibilidad */
+  }
+  
+  /* 3. ARREGLO DE LA CÁPSULA "VIOLINISTA" */
+  .badge-container {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .profession-badge {
+    /* display: inline-block evita que se expanda a toda la pantalla */
+    display: inline-block; 
+    width: auto;
+    font-size: 1.1rem; /* Letra más pequeña */
+    padding: 8px 30px; /* Relleno más compacto */
+    border-radius: 50px;
+  }
+}
+
+.hero-content {
+  position: relative; 
+  z-index: 10; /* Se coloca sobre la imagen */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between; /* Separa texto e imagen */
+  align-items: center;
+  padding: 0 5%; /* Un poco de espacio a los lados */
+}
+
+.chameleon-text {
+  color: #FFFFFF;
+  mix-blend-mode: difference; 
+  font-size: 4rem;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 15px;
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+/* CLASES GLOBALES PARALLAX */
+.parallax-container {
+  position: relative;
+  overflow: hidden; 
+  width: 100%;
+  height: 400px; 
+  border-radius: 16px; 
+}
+
+.parallax-bg {
+  position: absolute;
+  top: -10%; 
+  left: 0;
+  width: 100%;
+  height: 120%; 
+  object-fit: cover; 
+  will-change: transform; 
+}
+
+
+
+/* 3. AGREGA ESTA CLASE PARA PROTEGER EL CONTENIDO */
+.services-content-wrapper {
+  position: relative;
+  z-index: 1; /* Mantiene todo tu contenido firmemente por encima del fondo */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: #e4e4ee; 
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+
+.services-grid {
+  display: grid;
+  /* En PC: 3 columnas iguales */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 2. LA TARJETA APPLE GLASS (CUADRADA EN PC) */
+.service-card {
+  background: rgba(255, 255, 255, 0.08); /* Fondo de cristal muy sutil */
+  backdrop-filter: blur(5px) saturate(120%); /* El desenfoque tipo Apple */
+  -webkit-backdrop-filter: blur(16px) saturate(80%);
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Borde blanco semi-transparente */
+  border-radius: 30px; /* Bordes muy redondeados y amigables */
+  padding: 40px 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* Sombra suave para separar del fondo */
+  transition: transform 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+  
+  /* AQUÍ HACEMOS QUE SEAN CUADRADOS PERFECTOS EN PC */
+  aspect-ratio: 1 / 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Efecto al pasar el mouse en PC */
+.service-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 3. COLORES DE TEXTO ADAPTADOS AL CRISTAL OSCURO */
+.service-card h3 {
+  color: #FFFFFF; /* Texto blanco brillante */
+  font-size: 3.8rem;
+  margin-bottom: 5px;
+  font-family: 'TAN Harmoni', serif; /* Usamos tu fuente premium para los títulos */
+  letter-spacing: 1px;
+}
+
+.service-card p {
+  color: rgba(255, 255, 255, 0.85); /* Blanco ligeramente apagado para contraste */
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+/* =========================================
+   MAGIA PARA CELULARES (CARRUSEL DESLIZABLE CORREGIDO)
+========================================= */
+@media (max-width: 900px) {
+  
+  /* 1. Liberamos la sección para que toque los bordes del teléfono */
+  .services-section {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 2. Configuramos el carrusel con padding SOLO a la izquierda */
+  .services-grid {
+    display: flex; 
+    flex-wrap: nowrap; 
+    overflow-x: auto; 
+    scroll-snap-type: x mandatory; 
+    -webkit-overflow-scrolling: touch;
+    
+    /* Arriba: 20px | Derecha: 0 | Abajo: 20px | Izquierda: 12.5vw */
+    padding: 20px 0 20px 12.5vw; 
+    
+    gap: 20px; 
+    width: 100vw; /* Forzamos a que mida todo el ancho de la pantalla */
+    scrollbar-width: none; 
+  }
+  
+  .services-grid::-webkit-scrollbar {
+    display: none; 
+  }
+
+  /* 3. Las Tarjetas (Aseguramos su tamaño y limpiamos el código roto) */
+  .service-card {
+    flex: 0 0 75vw !important; /* Evita que el navegador las apriete */
+    width: 75vw !important; 
+    max-width: 75vw !important;
+    aspect-ratio: 3 / 4; 
+    scroll-snap-align: center; 
+    margin: 0 !important; /* Limpiamos los márgenes del intento anterior */
+  }
+
+  /* 4. EL TRUCO INFALIBLE (Anti-Bug de Safari/Chrome)
+     Creamos una caja invisible al final que actúa como el espacio derecho */
+  .services-grid::after {
+    content: "";
+    flex: 0 0 calc(12.5vw - 20px); /* El espacio que falta menos la separación del gap */
+    display: block;
+    /* Esto evita que el carrusel te "rebote" raro en la última tarjeta */
+    scroll-snap-align: center; 
+  }
+}
+
+/* =========================================
+     OCULTAR BOTONES DE VIDEO EN CELULAR
+  ========================================= */
+  .edge-nav-btn {
+    display: none !important;
+  }
+
+  /* =========================================
+     QUITAR ANIMACIONES DE TARJETAS EN CELULAR
+  ========================================= */
+  .service-card {
+    transition: none !important;
+  }
+  
+  /* Esto evita que la tarjeta se quede "brincando" o pintada cuando la tocas con el dedo */
+  .service-card:active,
+  .service-card:hover {
+    transform: none !important;
+    background: rgba(255, 255, 255, 0.08) !important; 
+    border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+
+/*=============================================================================================*/
+/* SECCIÓN DE VIDEOS */
+.videos-section {
+  /* 1. Reducimos el relleno de arriba y abajo (antes era 100px, ahora es 40px) */
+  padding: 40px 0; 
+  
+  /* 2. Eliminamos los 90vh y dejamos que la altura se ajuste sola al tamaño de tus videos */
+  min-height: auto; 
+  
+  width: 100%;
+  background-color: #614d33; /* Tu color de fondo */
+  display: flex;
+  align-items: center; 
+  position: relative;
+  overflow: hidden; 
+}
+
+/* 4. PROTECCIÓN DEL CONTENIDO */
+.carousel-container {
+  width: 100%;
+  position: relative;
+  /* CRUCIAL: Le damos un z-index mayor al blur para que puedas interactuar con los videos sin bloqueos */
+  z-index: 3; 
+}
+
+.videos-carousel {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory; 
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; 
+  
+  /* Reducimos el espacio entre tarjetas para que se vea mejor en celular */
+  gap: 30px; 
+  
+  /* TRUCO PARA RESPONSIVE: Esta fórmula matemática centra perfectamente 
+     la primera y última tarjeta sin importar si es PC o celular */
+  padding: 20px calc(50vw - (clamp(280px, 75vw, 450px) / 2)); 
+  
+  scrollbar-width: none; 
+}
+
+.videos-carousel::-webkit-scrollbar {
+  display: none; 
+}
+/* LA TARJETA 9:16 - FORMATO VERTICAL (Reels / Shorts) */
+.video-card {
+  /* Celulares: Ocupa el 75% de la pantalla (75vw). PC: Crece hasta 450px */
+  flex: 0 0 clamp(280px, 75vw, 450px); 
+  width: clamp(280px, 75vw, 450px); 
+  
+  aspect-ratio: 9 / 16; 
+  scroll-snap-align: center; 
+  position: relative;
+}
+
+.thumbnail-container {
+  width: 100%;
+  
+  /* ¡AQUÍ ESTÁ LA SOLUCIÓN AL GAP! (Cambiado de 90% a 100%) */
+  height: 100%; 
+  
+  border-radius: 24px; 
+  overflow: hidden;
+  background-color: transparent; 
+  position: relative;
+  /* El padding superior/inferior en .videos-carousel le da espacio a esta sombra para lucir */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25); 
+}
+
+/* ==========================================
+   AJUSTES EXTRA PARA CELULARES (RESPONSIVE)
+========================================== */
+@media (max-width: 768px) {
+  .video-info h3 {
+    font-size: 1.5rem; /* Ajusta el texto del título en pantallas pequeñas */
+  }
+  .video-info p {
+    font-size: 0.95rem; /* Ajusta la descripción */
+  }
+  .play-button {
+    width: 65px; /* Hace el botón de play un poco más compacto en celular */
+    height: 65px;
+  }
+}
+
+.video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.video-card:hover .video-thumb {
+  transform: scale(1.05);
+  filter: sepia(20%) contrast(110%);
+}
+
+.video-overlay {
+  display: none !important; 
+}
+
+/* INFORMACIÓN DEL VIDEO (Ajustada para formato vertical) */
+.video-info {
+  position: absolute;
+  top: 30px; 
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #FFFFFF;
+  z-index: 2;
+  width: 85%; /* Le damos un poco más de margen respirable a los lados */
+}
+
+.video-info h3 {
+  font-size: 1.8rem; /* Texto un poco más pequeño para que no choque con los bordes */
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.video-info p {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  line-height: 1.4;
+}
+
+/* BOTÓN DE PLAY (Fijo y visible en el centro) */
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); 
+  z-index: 2;
+  width: 80px;
+  height: 80px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.play-button:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.video-card:hover .play-button {
+  background-color: rgb(0, 0, 0); /* Cobre sólido */
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* BOTONES LATERALES DEL CARRUSEL */
+.edge-nav-btn {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 10vw; 
+  background: transparent;
+  border: none;
+  z-index: 20;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  opacity: 0; 
+  transition: opacity 4s ease;
+}
+
+.arrow-icon {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.edge-nav-btn.prev-btn {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 2%;
+}
+
+.edge-nav-btn.next-btn {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 2%;
+}
+
+.edge-nav-btn:hover {
+  opacity: 1;
+}
+
+.edge-nav-btn:hover .arrow-icon {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* INDICADORES (PUNTOS DEBAJO DEL VIDEO) */
+
+/* CONTENEDOR DE LA BARRA DESLIZANTE */
+.carousel-progress-container {
+  width: 60%; /* Bastante ancha para que se note */
+  max-width: 600px; /* Límite para monitores gigantes */
+  height: 8px; /* Grosor de la barra */
+  background-color: rgba(0, 0, 0, 0.3); /* Fondo semitransparente oscuro */
+  border-radius: 20px;
+  margin: 40px auto 0 auto; /* Centrado con margen arriba */
+  position: relative;
+  z-index: 10;
+  overflow: hidden; /* Evita que la barra interior se salga de los bordes */
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); /* Efecto hundido sutil */
+}
+
+/* LA BARRA INTERIOR QUE SE MUEVE/LLENA */
+.carousel-progress-bar {
+  height: 100%;
+  width: 0%; /* Inicia en 0, JavaScript controlará esto */
+  background-color: #FFFFFF; /* Color brillante para resaltar */
+  border-radius: 20px;
+  /* Animación suave para que no brinque al hacer scroll */
+  transition: width 0.15s ease-out; 
+}
+
+/* SECCIÓN DE CONTACTO */
+.contact-section {
+  padding: 80px 5%;
+  min-height: 80vh;
+  max-height: 80vh; 
+  background-color: #FBFBFD; 
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+}
+
+.contact-container {
+  max-width: 1000px;
+  width: 100%;
+  display: flex;
+  gap: 80px;
+  flex-wrap: wrap; 
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-info h2 {
+  font-size: 2.5rem;
+  color: #1D1D1F;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.contact-info p {
+  color: #424245;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.contact-details p {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: #1D1D1F;
+}
+
+.contact-details strong {
+  color: #B87333; 
+}
+
+.contact-form-container {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  font-size: 1rem;
+  color: #1D1D1F;
+  font-family: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #B87333;
+  box-shadow: 0 0 0 4px rgba(184, 115, 51, 0.1); 
+}
+
+.submit-btn {
+  padding: 16px 30px;
+  background-color: #1D1D1F; 
+  color: #FFFFFF;
+  border: none;
+  border-radius: 30px; 
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #B87333; 
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 30px;
+  background-color: #1D1D1F;
+  color: #86868B;
+  font-size: 0.85rem;
+}
+
+/* =========================================
+   BOTÓN DE WHATSAPP FLOTANTE (TAMAÑO AUMENTADO)
+========================================= */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #25D366;
+  color: white;
+  
+  /* AUMENTAMOS EL CÍRCULO VERDE (Antes era 60px) */
+  width: 75px; 
+  height: 75px; 
+  
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5); /* Sombra un poco más grande también */
+  z-index: 1000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+/* HACEMOS CRECER EL ÍCONO BLANCO (SVG) */
+.whatsapp-fab svg {
+  width: 40px; /* Antes era 28px */
+  height: 40px;
+}
+
+/* Animación al pasar el mouse */
+.whatsapp-fab:hover {
+  transform: scale(1.1); 
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+}
+
+.liquid-nav {
+  position: fixed;
+  top: 24px; /* Separación del techo */
+  left: 50%;
+  transform: translateX(-50%); /* Centrado perfecto */
+  width: 90%;
+  max-width: 1200px;
+  z-index: 9999;
+  
+  /* Animación súper fluida estilo Apple para ocultar/mostrar */
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), 
+              opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  border-radius: 100px; /* Forma de píldora */
+  
+  /* 1. Color base: Blanco casi transparente */
+  background: rgba(255, 255, 255, 0.15);
+  
+  /* 2. El motor del cristal: Desenfoque alto + Saturación de color */
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); /* Soporte Safari */
+  
+  /* 3. El bisel/grosor del cristal (borde semi-transparente) */
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  
+  /* 4. Sombra suave para separar del fondo */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.nav-link {
+
+  font-size: 1.7rem; /* AUMENTAMOS EL TAMAÑO (antes era 0.95rem) */
+  font-weight: normal;
+  color: rgba(250, 250, 250, 0.8);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+/* =========================================
+   CLASE PARA OCULTAR LA BARRA (Vía JS)
+========================================= */
+.liquid-nav.nav-hidden {
+  /* Se mueve hacia arriba y desaparece al bajar el scroll */
+  transform: translate(-50%, -150%);
+  opacity: 0;
+  pointer-events: none; /* Evita clics fantasma cuando está oculta */
+}
+
+/* =========================================
+   NUEVO BLOQUE DIVISOR (ESTILO GARRETT)
+========================================= */
+.section-divider {
+  width: 100%;
+  height: 120px; /* Grosor de la franja negra */
+  
+  /* Color base oscuro. Si tienes una imagen de textura, descomenta la siguiente línea y pon tu ruta: */
+  background-color: #080808; 
+  /* background-image: url('./assets/images/textura-oscura.jpg'); */
+  background-size: cover;
+  background-position: center;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  
+  /* Sombra sutil para darle profundidad y separarlo del Hero y de los Servicios */
+  box-shadow: 0 -5px 15px rgba(0,0,0,0.5), 0 5px 15px rgba(0,0,0,0.5);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.divider-text {
+  color: #FFFFFF; 
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* O cambia a 'TAN Harmoni' */
+  font-size: 1.2rem;
+  letter-spacing: 6px; /* Separación de letras para ese look "LATEST NEWS" */
+  text-transform: uppercase;
+  font-weight: 500;
+  position: relative;
+  opacity: 0.8;
+}
+
+/* Las pequeñas líneas a los lados del texto (como en tu imagen de referencia) */
+.divider-text::before,
+.divider-text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40px; /* Largo de la rayita */
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.divider-text::before {
+  right: 100%;
+  margin-right: 15px;
+}
+
+.divider-text::after {
+  left: 100%;
+  margin-left: 15px;
+}
+
+/* =========================================
+   SERVICIOS (ACTUALIZADO SIN TRASLAPE)
+========================================= */
+.services-section {
+  position: relative;
+  min-height: 80vh;
+  padding: 100px 5%;
+  background-color: #050505; /* Fondo oscuro sólido */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden; 
+}
+
+.services-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.85; 
+  pointer-events: none;
+  /* Eliminamos el mask-image y los elementos 3D del blur */
+}
+
+
+
+/* =========================================
+   MIS ENLACES (ESTILO LIQUID GLASS / PREMIUM)
+========================================= */
+.links-section {
+  padding: 80px 5%;
+  background-color: #050505; /* Mantenemos el fondo oscuro consistente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.links-grid {
+  display: grid;
+  /* Crea columnas que se adaptan automáticamente al tamaño de la pantalla */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1920px;
+}
+
+/* Estructura base de las tarjetas */
+.link-card {
+  display: flex;
+  align-items: center;
+  padding: 25px;
+  border-radius: 20px;
+  text-decoration: none;
+  
+  /* Efecto Liquid Glass */
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  
+  transition: transform 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+}
+
+/* Animación al pasar el ratón */
+.link-card:hover {
+  transform: translateY(-10px); /* La tarjeta "flota" hacia arriba */
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(184, 115, 51, 0.5); /* Se pinta sutilmente de cobre */
+}
+
+/* Círculo contenedor del ícono */
+.link-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20px;
+  flex-shrink: 0; /* Evita que el ícono se aplaste */
+}
+
+.link-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Títulos usando tu fuente premium */
+.link-text h3, .qr-card h3 {
+  font-family: 'TAN Harmoni', serif;
+  font-size: 1.6rem;
+  font-weight: normal;
+  color: #EFEFEF;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.link-text p, .qr-card p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* =========================================
+   TARJETA ESPECIAL PARA EL QR
+========================================= */
+.qr-card {
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  background: rgba(184, 115, 51, 0.05); /* Tinte cobrizo ligero */
+  border: 1px solid rgba(184, 115, 51, 0.2);
+}
+
+.qr-card:hover {
+  background: rgba(184, 115, 51, 0.1);
+  border-color: rgba(184, 115, 51, 0.5);
+}
+
+.qr-image {
+  margin-top: 20px;
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+  background-color: white; /* Para que el QR sea legible */
+  padding: 10px;
+  transition: transform 0.4s ease;
+}
+
+.qr-card:hover .qr-image {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   ICONOS DE VIOLÍN EN LA BARRA DE NAVEGACIÓN
+========================================= */
+
+.nav-violin-icon {
+  /* Controlamos el tamaño desde la altura para no ensanchar la barra */
+  height: 32px; 
+  width: auto; /* Mantiene la proporción original de la imagen */
+  object-fit: contain; /* Evita que la imagen se deforme o estire */
+  display: block; 
+  
+  /* Opcional: Le da una pequeña sombra elegante para que resalte sobre el fondo */
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); 
+  transition: transform 0.3s ease;
+  transform: scale(1.5);
+}
+
+
+/* Aseguramos que los contenedores de los lados centren perfectamente los violines */
+.nav-logo, .nav-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CONTENEDOR INVISIBLE (Más alto para que sea fácil hacer clic/tocar) */
+.carousel-scrollbar-container {
+  width: 60%;
+  max-width: 600px;
+  margin: 40px auto 0 auto;
+  margin-bottom: 40px;
+  padding: 15px 0; /* Área de toque más amplia */
+  position: relative;
+  z-index: 10;
+}
+
+/* EL RIEL (La línea delgada de fondo) */
+.carousel-scrollbar-track {
+  width: 100%;
+  height: 7px; /* Riel delgado y elegante */
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  position: relative;
+}
+
+/* LA PÍLDORA (El botón que se arrastra) */
+.carousel-scrollbar-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  /* El transform alinea el centro de la píldora con el riel */
+  transform: translate(0px, -50%); 
+  height: 12px; /* Más gruesa que el riel */
+  width: 80px;  /* Ancho de la píldora */
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  cursor: grab; /* Muestra la manita abierta */
+  transition: background-color 0.2s ease;
+  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.5);
+}
+
+/* Cuando el usuario la está agarrando */
+.carousel-scrollbar-pill:active {
+  cursor: grabbing; /* Muestra la manita cerrada */
+  background-color: #EFEFEF;
+}

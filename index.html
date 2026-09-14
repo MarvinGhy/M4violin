@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miguel Valdés | Violinista</title>
+    <link rel="stylesheet" href="src/style.css">
+  </head>
+  <body>
+   <!-- Barra de Navegación Apple Glass -->
+    <header id="smart-nav" class="liquid-nav">
+      <div class="nav-container">
+        
+        <!-- ZONA 1: Violín Izquierdo (Reemplaza a "INICIO") -->
+        <div class="nav-logo">
+          <!-- Coloca la ruta real de tu imagen aquí -->
+          <img src="src/assets/violin-izquierda.png" alt="Violín Izquierdo" class="nav-violin-icon">
+        </div>
+
+        <!-- ZONA 2: Enlaces Principales -->
+        <nav class="nav-links">
+          <a href="#inicio" class="nav-link">Inicio</a>
+          <a href="#servicios" class="nav-link">Servicios</a>
+          <a href="#videos" class="nav-link">Videos</a>
+          <a href="#links" class="nav-link">Links</a>
+        </nav>
+
+        <!-- ZONA 3: Violín Derecho (Reemplaza al botón "Ocultar") -->
+        <div class="nav-action">
+           <!-- Coloca la ruta real de tu imagen aquí -->
+          <img src="src/assets/violin-derecha.png" alt="Violín Derecho" class="nav-violin-icon">
+        </div>
+
+      </div>
+    </header>
+
+
+   <section class="hero" id="inicio">
+  <!-- Tu imagen de fondo (el salón) -->
+  <img src="src/assets/iniciosinviolinista.jpg" alt="Fotografía principal" class="hero-image">
+  
+  <!-- CONTENEDOR DEL TEXTO Y VIOLÍN -->
+  <div class="hero-content layout-elegante">
+    
+    <!-- COLUMNA IZQUIERDA (Texto distanciado del borde) -->
+    <div class="text-column">
+      <h1 class="elegant-title">
+        <span class="line">MIGUEL ANGEL</span>
+        <span class="line">VALDES</span>
+        <span class="line">LONGORIA</span>
+      </h1>
+      
+      <div class="badge-container">
+        <div class="profession-badge">
+          VIOLINISTA
+        </div>
+      </div>
+    </div>
+    
+    <!-- COLUMNA DERECHA (La imagen del violín) -->
+    <div class="violin-column">
+      <!-- Pon aquí la ruta de tu violín recortado (.png o .webp) -->
+      
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider">
+  <!-- Puedes agregar una etiqueta <img> de fondo aquí si lo prefieres, o manejarlo por CSS -->
+  <h2 class="divider-text">Servicios</h2>
+</div>
+
+   <section id="servicios" class="services-section">
+      
+      <!-- TU IMAGEN DE FONDO -->
+      <img src="/src/assets/2.png" class="services-bg-image" alt="Fondo de servicios">
+
+      <!-- CONTENEDOR QUE PROTEGE TUS TARJETAS Y TÍTULOS -->
+      <div class="services-content-wrapper">
+        <div class="section-header">
+          
+          
+        
+        <div class="services-grid">
+          
+          <!-- Tarjeta 1: Bodas -->
+          <div class="service-card">
+            <h3>Bodas</h3>
+            <p>El toque perfecto y romántico para tu ceremonia o recepción.</p>
+          </div>
+
+          <!-- Tarjeta 2: Quinceaños -->
+          <div class="service-card">
+            <h3>Quinceaños</h3>
+            <p>Música elegante y majestuosa para una entrada triunfal o el momento del vals.</p>
+          </div>
+
+          <!-- Tarjeta 3: Aniversarios -->
+          <div class="service-card">
+            <h3>Aniversarios</h3>
+            <p>Una atmósfera íntima y sofisticada para celebrar el amor y renovar promesas.</p>
+          </div>
+
+          <!-- Tarjeta 4: Cumpleaños -->
+          <div class="service-card">
+            <h3>Cumpleaños</h3>
+            <p>Sorprende a tus invitados con música en vivo. Un show versátil que le dará un toque de distinción.</p>
+          </div>
+
+          <!-- Tarjeta 5: Graduaciones -->
+          <div class="service-card">
+            <h3>Graduaciones</h3>
+            <p>La amenización ideal para cenas de gala, brindis y recepciones.</p>
+          </div>
+
+          <!-- Tarjeta 6: Y mucho más -->
+          <div class="service-card">
+            <h3>Y mucho más...</h3>
+            <p>Eventos corporativos, pedidas de mano, cenas románticas o exposiciones de arte. La versatilidad del violín se adapta perfectamente a cualquier evento especial.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+<div class="section-divider">
+      <h2 class="divider-text">Videos</h2>
+    </div>
+
+   <!-- Sección de Videos -->
+    <section id="videos" class="videos-section">
+      <img src="/src/assets/7.png" class="services-bg-image" alt="Fondo de videos">
+      <!-- Contenedor principal del carrusel y los indicadores -->
+      <div class="carousel-container">
+        
+        <!-- BOTONES LATERALES INVISIBLES (Aparecen al acercar el mouse) -->
+        <button class="edge-nav-btn prev-btn">
+          <div class="arrow-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+              <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/>
+            </svg>
+          </div>
+        </button>
+        
+        <button class="edge-nav-btn next-btn">
+          <div class="arrow-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Carrusel deslizable -->
+        <div class="videos-carousel">
+          
+          <!-- Tarjeta de Video 1 -->
+          <div class="video-card">
+            <div class="thumbnail-container">
+              <!-- Overlay eliminado para mantener los colores originales -->
+              <img src="https://images.unsplash.com/photo-1460036521480-159ef5b15f50?q=80&w=1920&auto=format&fit=crop" class="video-thumb">
+              
+              <!-- El texto ahora está flotando ARRIBA dentro del video -->
+              <div class="video-info">
+                <h3>Recital como Solista</h3>
+                <p>Interpretación en evento de gala con repertorio clásico adaptado.</p>
+              </div>
+
+              <!-- Botón en el CENTRO -->
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Video 2 -->
+          <div class="video-card">
+            <div class="thumbnail-container">
+              <img src="https://images.unsplash.com/photo-1620023403207-16027aeb88e0?q=80&w=1920&auto=format&fit=crop" class="video-thumb">
+              
+              <div class="video-info">
+                <h3>Ensamble Acústico</h3>
+                <p>Acompañamiento en formato de cuarteto para recepción formal.</p>
+              </div>
+
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Tarjeta de Video 3 -->
+          <div class="video-card">
+            <div class="thumbnail-container">
+              <img src="https://images.unsplash.com/photo-1571257213813-8b776be2fc5e?q=80&w=1920&auto=format&fit=crop" class="video-thumb">
+              
+              <div class="video-info">
+                <h3>Ceremonia Nupcial</h3>
+                <p>Repertorio contemporáneo adaptado para el momento de los votos.</p>
+              </div>
+
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="thumbnail-container">
+              <img src="https://images.unsplash.com/photo-1571257213813-8b776be2fc5e?q=80&w=1920&auto=format&fit=crop" class="video-thumb">
+              
+              <div class="video-info">
+                <h3>Ceremonia Nupcial</h3>
+                <p>Repertorio contemporáneo adaptado para el momento de los votos.</p>
+              </div>
+
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="thumbnail-container">
+              <img src="https://images.unsplash.com/photo-1571257213813-8b776be2fc5e?q=80&w=1920&auto=format&fit=crop" class="video-thumb">
+              
+              <div class="video-info">
+                <h3>Ceremonia Nupcial</h3>
+                <p>Repertorio contemporáneo adaptado para el momento de los votos.</p>
+              </div>
+
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="thumbnail-container">
+              <img src="https://images.unsplash.com/photo-1571257213813-8b776be2fc5e?q=80&w=1920&auto=format&fit=crop" class="video-thumb">
+              
+              <div class="video-info">
+                <h3>Ceremonia Nupcial</h3>
+                <p>Repertorio contemporáneo adaptado para el momento de los votos.</p>
+              </div>
+
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="thumbnail-container">
+              <img src="https://images.unsplash.com/photo-1571257213813-8b776be2fc5e?q=80&w=1920&auto=format&fit=crop" class="video-thumb">
+              
+              <div class="video-info">
+                <h3>Ceremonia Nupcial</h3>
+                <p>Repertorio contemporáneo adaptado para el momento de los votos.</p>
+              </div>
+
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+            <!-- Barra Deslizante Interactiva (Track y Pill) -->
+    <div class="carousel-scrollbar-container">
+      <div class="carousel-scrollbar-track">
+        <!-- Esta es la píldora que el usuario arrastrará -->
+        <div class="carousel-scrollbar-pill"></div>
+      </div>
+    </div>
+        
+      </div>
+    </section>
+
+
+ 
+    
+<div class="section-divider">
+      <h1 class="divider-text">Conecta conmigo</h1>
+    </div>
+
+
+    <!-- SECCIÓN DE ENLACES (Estilo Glassmorphism) -->
+    <section id="links" class="links-section">
+      <div class="links-grid">
+        
+        <!-- Tarjeta 1: WhatsApp / Contrataciones -->
+        <a href="https://wa.me/529381688724" target="_blank" class="link-card">
+          <div class="link-icon">
+            <!-- Icono SVG de WhatsApp (puedes cambiarlo por una imagen <img>) -->
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </div>
+          <div class="link-text">
+            <h3>WhatsApp</h3>
+            <p>Reserva tu fecha en Ciudad del Carmen o solicita cotización.</p>
+          </div>
+        </a>
+
+        <!-- Tarjeta 2: YouTube / Canal -->
+        <a href="#" target="_blank" class="link-card">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </div>
+          <div class="link-text">
+            <h3>YouTube</h3>
+            <p>Escucha mis últimos recitales y ensambles acústicos.</p>
+          </div>
+        </a>
+
+        <!-- Tarjeta 3: Instagram -->
+        <a href="#" target="_blank" class="link-card">
+          <div class="link-icon">
+             <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" width="35" height="35">
+          </div>
+          <div class="link-text">
+            <h3>Instagram</h3>
+            <p>Sígueme para ver detrás de escena y eventos en vivo.</p>
+          </div>
+        </a>
+
+        <!-- Tarjeta 4: Tiktok -->
+        <a href="#" target="_blank" class="link-card">
+          <div class="link-icon">
+             <img src="src/assets/Tiktok.png" alt="Tiktok" width="35" height="35">
+          </div>
+          <div class="link-text">
+            <h3>TikTok</h3>
+            <p>Vive la parte mas imaginaria de mi.</p>
+          </div>
+        </a>
+
+        <!-- Tarjeta 5: Tarjeta Destacada con QR -->
+        <div class="link-card qr-card">
+          <h3>Guarda mi contacto</h3>
+          <p>Escanea este código para agregarme a tu agenda al instante.</p>
+          <!-- Sustituye esta imagen por tu código QR real -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="Código QR de Contacto" class="qr-image">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pie de página oscuro -->
+    <footer class="footer">
+      <p>&copy; 2026 Miguel Valdés. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/529381688724?text=Hola%20Miguel,%20me%20interesa%20cotizar%20tus%20servicios%20musicales" class="whatsapp-fab" target="_blank">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+      </svg>
+    </a>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
