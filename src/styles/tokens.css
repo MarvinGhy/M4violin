@@ -57,10 +57,10 @@
   --scrollbar-thumb: rgba(92, 80, 72, 0.28);
   --scrollbar-thumb-hover: rgba(154, 116, 50, 0.55);
 
-  /* Dynamic Typography (updated live by Font Lab) */
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  /* Official Locked Typography — 05 · Luthier Francés (DESIGN.md §7) */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
   /* Motion Grammar — Rubato */
   --ease-rubato: cubic-bezier(0.22, 1, 0.36, 1);

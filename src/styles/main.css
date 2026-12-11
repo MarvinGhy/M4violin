@@ -16,9 +16,9 @@
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
 
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
   --ease-rubato: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -35,6 +35,11 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+  }
+
+  /* Prevent native smooth-scroll from fighting Lenis on desktop fine-pointer devices */
+  html.lenis-active {
+    scroll-behavior: auto;
   }
 
   body {
@@ -107,20 +112,76 @@ html.theme-transitioning .btn-glass {
 }
 
 /* ==========================================================================
-   Ambient Radial Halo (Fixed GPU Layer — Zero Scroll Repaint Cost)
+   Ambient Radial Halo — Color-Scrubbing Fixed GPU Layers
+   (Zero scroll repaints: animates only opacity & transform)
    ========================================================================== */
 .ambient-halo {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(68vw 56vh at 82% 8%,
-      var(--ambient-glow) 0%,
-      transparent 68%),
-    radial-gradient(52vw 48vh at 14% 88%,
-      var(--ambient-glow-secondary) 0%,
-      transparent 70%);
+  overflow: hidden;
+}
+
+.ambient-halo-layer {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ambient-halo-warm {
+  opacity: 0.92;
+  background: radial-gradient(
+    54vw 48vh at 78% 16%,
+    var(--ambient-glow) 0%,
+    transparent 68%
+  );
+}
+
+.ambient-halo-burgundy {
+  opacity: 0.24;
+  background: radial-gradient(
+    58vw 52vh at 24% 80%,
+    var(--ambient-glow-secondary) 0%,
+    transparent 70%
+  );
+}
+
+[data-theme="night"] .ambient-halo-warm {
+  background: radial-gradient(
+    54vw 48vh at 78% 16%,
+    rgba(214, 180, 108, 0.11) 0%,
+    transparent 68%
+  );
+}
+
+[data-theme="night"] .ambient-halo-burgundy {
+  background: radial-gradient(
+    58vw 52vh at 24% 80%,
+    rgba(140, 33, 53, 0.28) 0%,
+    transparent 70%
+  );
+}
+
+/* ==========================================================================
+   Top Scroll Progress String (2px Champagne Gold Hairline)
+   ========================================================================== */
+.scroll-progress-string {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary) 0%,
+    var(--string-color-bright) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
 }
 
 /* ==========================================================================
@@ -211,58 +272,234 @@ html.theme-transitioning .btn-glass {
 }
 
 /* ==========================================================================
-   Architectural Signature: Las 4 Cuerdas (Sol · Re · La · Mi)
+   Smart Floating Navigation Bar & Mobile Liquid-Glass Drawer
    ========================================================================== */
-.violin-strings {
+.m4-nav-shell {
+  transition:
+    transform 420ms var(--ease-rubato),
+    opacity 320ms var(--ease-rubato);
+}
+
+.m4-nav-shell.is-nav-hidden {
+  transform: translateY(-130%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.m4-nav-capsule {
+  transition:
+    background-color var(--dur-micro) var(--ease-rubato),
+    border-color var(--dur-micro) var(--ease-rubato),
+    box-shadow var(--dur-micro) var(--ease-rubato);
+}
+
+.m4-nav-shell.is-scrolled .m4-nav-capsule {
+  border-color: var(--border-strong);
+}
+
+.m4-nav-link {
   position: relative;
-  display: grid;
-  gap: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  transition: color var(--dur-micro) var(--ease-rubato);
+}
+
+.m4-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.125rem;
+  height: 1px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur-micro) var(--ease-rubato);
+}
+
+.m4-nav-link:hover,
+.m4-nav-link.is-active {
+  color: var(--text-primary);
+}
+
+.m4-nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.m4-mobile-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-rubato);
+}
+
+.m4-mobile-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.m4-mobile-drawer {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 280ms var(--ease-rubato),
+    transform 340ms var(--ease-rubato),
+    visibility 280ms var(--ease-rubato);
+}
+
+.m4-mobile-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.m4-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0.75rem 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  color: var(--text-secondary);
+  transition: color var(--dur-micro) var(--ease-rubato);
+}
+
+.m4-mobile-link.is-active,
+.m4-mobile-link:hover {
+  color: var(--text-primary);
+}
+
+.m4-mobile-link.is-active .m4-mobile-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.m4-mobile-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity var(--dur-micro) var(--ease-rubato),
+    transform var(--dur-micro) var(--ease-rubato);
+}
+
+/* ==========================================================================
+   Hero 3D Violin Stage (Apple-Style Spatial Float & Counter-Gliding Bow)
+   ========================================================================== */
+.violin-stage-perspective {
+  perspective: 1100px;
+}
+
+.violin-tilt-frame {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.violin-aura {
+  position: absolute;
+  inset: 8% 12%;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    var(--ambient-glow) 0%,
+    transparent 70%
+  );
+  filter: blur(28px);
+}
+
+.violin-instrument-img {
+  filter: drop-shadow(0 28px 44px rgba(30, 24, 21, 0.22));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+[data-theme="night"] .violin-instrument-img {
+  filter: drop-shadow(0 30px 54px rgba(6, 3, 5, 0.72));
+}
+
+.violin-bow-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform: translateZ(34px);
+}
+
+.violin-bow-img {
+  transform: rotate(62deg) translate(-4%, 10%);
+  filter: drop-shadow(0 16px 26px rgba(20, 14, 12, 0.24));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+[data-theme="night"] .violin-bow-img {
+  filter: drop-shadow(0 18px 32px rgba(6, 3, 5, 0.65));
+}
+
+/* ==========================================================================
+   Brand Signature: Las 4 Cuerdas Vivas (Interactive DrawSVG + Pizzicato)
+   ========================================================================== */
+.living-strings-band {
+  position: relative;
   width: 100%;
 }
 
-.violin-string-row {
+.living-string-row {
   display: grid;
-  grid-template-columns: 2.25rem 1fr;
+  grid-template-columns: 3.25rem 1fr;
   align-items: center;
   gap: 1rem;
 }
 
-.violin-string-note {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.875rem;
-  color: var(--accent-primary);
-  letter-spacing: 0.04em;
-  user-select: none;
+@media (min-width: 640px) {
+  .living-string-row {
+    grid-template-columns: 4rem 1fr;
+    gap: 1.5rem;
+  }
 }
 
-.violin-string-line {
-  display: block;
+.living-string-hit {
+  position: relative;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.living-string-svg {
   width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg,
-      var(--string-color-bright) 0%,
-      var(--string-color) 48%,
-      transparent 100%);
-  transform-origin: left center;
-  transition: opacity var(--dur-micro) var(--ease-rubato);
+  height: 100%;
+  overflow: visible;
+  display: block;
 }
 
-.violin-string-row:nth-child(1) .violin-string-line {
-  opacity: 1;
+.living-string-path {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
 }
 
-.violin-string-row:nth-child(2) .violin-string-line {
-  opacity: 0.84;
-}
-
-.violin-string-row:nth-child(3) .violin-string-line {
-  opacity: 0.68;
-}
-
-.violin-string-row:nth-child(4) .violin-string-line {
-  opacity: 0.54;
-}
+.living-string-row:nth-child(1) .living-string-path { opacity: 0.96; }
+.living-string-row:nth-child(2) .living-string-path { opacity: 0.82; }
+.living-string-row:nth-child(3) .living-string-path { opacity: 0.68; }
+.living-string-row:nth-child(4) .living-string-path { opacity: 0.56; }
 
 /* ==========================================================================
    Editorial Button System (Tactile & AA-Verified in Both Themes)
@@ -358,33 +595,7 @@ html.theme-transitioning .btn-glass {
   animation-delay: var(--reveal-delay, 0ms);
 }
 
-/* ==========================================================================
-   Typography Lab Panel
-   ========================================================================== */
-.font-lab-panel {
-  width: min(22rem, calc(100vw - 2rem));
-  transition:
-    transform var(--dur-micro) var(--ease-rubato),
-    opacity var(--dur-micro) var(--ease-rubato);
-}
-
-.font-lab-select {
-  appearance: none;
-  background-color: var(--bg-surface-elevated);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 2.25rem 0.55rem 0.85rem;
-  font-size: 0.8125rem;
-  width: 100%;
-  cursor: pointer;
-  transition: border-color var(--dur-micro) var(--ease-rubato);
-}
-
-.font-lab-select:hover,
-.font-lab-select:focus-visible {
-  border-color: var(--accent-primary);
-}
+/* Removed temporary Typography Lab styles (retired in Session 2 — DESIGN.md §7) */
 
 /* ==========================================================================
    Strict Reduced Motion Accessibility
