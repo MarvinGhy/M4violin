@@ -203,5 +203,143 @@
             "body": "Jost",
             "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap"
         }
+    ],
+    "gallery": {
+        "eyebrow": "GALERÍA EN VIVO",
+        "title": "Momentos que resuenan",
+        "subtitle": "Un vistazo a ceremonias, galas y veladas privadas en Ciudad del Carmen.",
+        "ctaLabel": "Explorar álbumes",
+        "featuredStack": [
+            {
+                "src": "/media/img/galeria/stack-1.webp",
+                "alt": "Violín clásico en ceremonia",
+                "tone": "gold"
+            },
+            {
+                "src": "/media/img/galeria/stack-2.webp",
+                "alt": "Recepción al atardecer",
+                "tone": "amber"
+            },
+            {
+                "src": "/media/img/galeria/stack-hero.webp",
+                "alt": "M4 Violin en escenario",
+                "tone": "champagne",
+                "isCenter": true
+            },
+            {
+                "src": "/media/img/galeria/stack-4.webp",
+                "alt": "Gala nocturna con violín eléctrico",
+                "tone": "burgundy"
+            },
+            {
+                "src": "/media/img/galeria/stack-5.webp",
+                "alt": "Detalle del violín Mirecourt 1910",
+                "tone": "warm"
+            }
+        ],
+        "albums": [
+            {
+                "id": "ceremonias",
+                "name": "Ceremonias",
+                "photos": [
+                    {
+                        "src": "/media/img/galeria/ceremonia-01.webp",
+                        "title": "Entrada nupcial · Acústico 1910"
+                    },
+                    {
+                        "src": "/media/img/galeria/ceremonia-02.webp",
+                        "title": "Votos en jardín al atardecer"
+                    },
+                    {
+                        "src": "/media/img/galeria/ceremonia-03.webp",
+                        "title": "Brindis de ceremonia civil"
+                    }
+                ]
+            },
+            {
+                "id": "recepciones",
+                "name": "Recepciones y Cóctel",
+                "photos": [
+                    {
+                        "src": "/media/img/galeria/coctel-01.webp",
+                        "title": "Cóctel frente al mar"
+                    },
+                    {
+                        "src": "/media/img/galeria/coctel-02.webp",
+                        "title": "Atmósfera de bienvenida"
+                    },
+                    {
+                        "src": "/media/img/galeria/coctel-03.webp",
+                        "title": "Transición acústica a cena"
+                    }
+                ]
+            },
+            {
+                "id": "galas",
+                "name": "Galas y Nocturnos",
+                "photos": [
+                    {
+                        "src": "/media/img/galeria/gala-01.webp",
+                        "title": "Show nocturno · Violín eléctrico"
+                    },
+                    {
+                        "src": "/media/img/galeria/gala-02.webp",
+                        "title": "Cena de gala en salón"
+                    },
+                    {
+                        "src": "/media/img/galeria/gala-03.webp",
+                        "title": "Iluminación escénica en vivo"
+                    }
+                ]
+            },
+            {
+                "id": "instrumentos",
+                "name": "Retratos & Violines",
+                "photos": [
+                    {
+                        "src": "/media/img/galeria/retrato-01.webp",
+                        "title": "Violín francés Mirecourt (1910)"
+                    },
+                    {
+                        "src": "/media/img/galeria/retrato-02.webp",
+                        "title": "Violín eléctrico de escenario"
+                    }
+                ]
+            }
+        ]
+    },
+    "videoReels": [
+        {
+            "id": "reel-1",
+            "title": "Entrada Nupcial en Vivo",
+            "venue": "Ceremonia · Ciudad del Carmen",
+            "tag": "Acústico 1910",
+            "src": "/media/video/reel-1.mp4",
+            "poster": "/media/img/poster-reel-1.webp"
+        },
+        {
+            "id": "reel-2",
+            "title": "Atmósfera de Cóctel",
+            "venue": "Recepción al Atardecer",
+            "tag": "Pop & Cine",
+            "src": "/media/video/reel-2.mp4",
+            "poster": "/media/img/poster-reel-2.webp"
+        },
+        {
+            "id": "reel-3",
+            "title": "Momento de Gala Nocturna",
+            "venue": "Salón de Eventos · Gala",
+            "tag": "Violín Eléctrico",
+            "src": "/media/video/reel-3.mp4",
+            "poster": "/media/img/poster-reel-3.webp"
+        },
+        {
+            "id": "reel-4",
+            "title": "Velada Privada",
+            "venue": "Celebración Exclusiva",
+            "tag": "Repertorio a Medida",
+            "src": "/media/video/reel-4.mp4",
+            "poster": "/media/img/poster-reel-4.webp"
+        }
     ]
 }

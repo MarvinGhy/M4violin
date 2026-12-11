@@ -84,6 +84,7 @@ export function initWhatsappDock(siteConfig) {
       <button
         type="button"
         data-wa-dock-btn
+        data-liquid-glass
         aria-haspopup="dialog"
         aria-expanded="false"
         aria-controls="m4-program-drawer"

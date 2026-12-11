@@ -9,6 +9,9 @@ import { initHero, revertHeroSubtitleSplit } from './hero.js';
 import { initLivingStrings } from './strings.js';
 import { initRepertoire } from './repertoire.js';
 import { initWhatsappDock } from './whatsapp-dock.js';
+import { initLiquidGlass } from './liquid-glass.js';
+import { initGalleryModal } from './gallery-modal.js';
+import { initVideoCarousel } from './video-carousel.js';
 import { initSpotlight } from './spotlight.js';
 
 /**
@@ -119,13 +122,16 @@ async function bootstrap() {
     syncThemeUI(getCurrentTheme(), null);
   }
 
-  // 3. Initialize Session 2 & Session 3 interactive engines
-  // Mount WhatsApp dock before repertoire hydration so initial ?p=... / localStorage count renders immediately
+  // 3. Initialize Session 2, Session 3 & Session 4 interactive engines
+  // Mount WhatsApp dock before Liquid Glass so both floating capsules receive dynamic optical refraction
   initScroll();
   initNavbar();
   initHero();
   initLivingStrings();
   initWhatsappDock(siteConfig);
+  initLiquidGlass();
+  initGalleryModal(siteConfig);
+  initVideoCarousel(siteConfig);
   await initRepertoire();
   initSpotlight();
 }

@@ -81,3 +81,10 @@ Toda superficie translúcida (`.liquid-glass`) debe combinar obligatoriamente:
   - `--font-body`: `'Instrument Sans', system-ui, sans-serif` (pesos 400, 500, 600).
 - **Laboratorio Tipográfico:** Retirado a partir de la Sesión 2 (ya cumplió su función).
 - **Protección de Código Validado:** La lógica actual de onda circular (`View Transitions API`) en `src/js/theme.js` y sus reglas `::view-transition-*` en `src/styles/main.css` ya están probadas en móvil y escritorio. **NO sobrescribir ni alterar** su cálculo de radio ni su animación.
+
+## 8. Vidrio Óptico Real ("Optical Liquid Glass" — Sesión 4 v2)
+- Los elementos flotantes principales (cápsula de la barra superior y botón flotante `"Cotizar evento"` / `"Tu programa"`) deben replicar la física óptica de **iOS 26 Liquid Glass**:
+  - **En Chromium (Chrome / Brave / Edge):** `backdrop-filter: url(#liquid-glass-...)` usando un filtro SVG con `<feGaussianBlur>` (difuminado profundo que bloquea la lectura del texto trasero) + `<feDisplacementMap>` alimentado por un mapa de desplazamiento de bisel convexo generado dinámicamente en `<canvas>` al tamaño exacto del elemento (`ResizeObserver`) + `<feColorMatrix type="saturate">` para enriquecer los reflejos del fondo.
+  - **Borde especular (Rim Light):** Brillo fino direccional en el contorno exterior e interior (`inset 0 1px 1px`, `inset 0 -1px 1px`) más un tinte translúcido calibrado que garantiza contraste WCAG AA en Día y Noche sin verse jamás como un color plano sólido.
+  - **Fallback Safari / Firefox:** Detección automática para degradar a `backdrop-filter: blur(28px) saturate(210%)` + tinte translúcido denso y borde especular.
+  - **Cero `backdrop-filter` anidados** dentro de hijos de un contenedor que ya usa vidrio óptico.
