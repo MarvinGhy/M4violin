@@ -7,6 +7,8 @@ import { initScroll } from './scroll.js';
 import { initNavbar } from './navbar.js';
 import { initHero, revertHeroSubtitleSplit } from './hero.js';
 import { initLivingStrings } from './strings.js';
+import { initRepertoire } from './repertoire.js';
+import { initWhatsappDock } from './whatsapp-dock.js';
 import { initSpotlight } from './spotlight.js';
 
 /**
@@ -107,7 +109,7 @@ async function bootstrap() {
   // 1. Initialize core theme state (preserves validated View Transitions API in theme.js)
   initTheme();
 
-  // 2. Load configuration first so Hero SplitText splits the real hydrated subtitle
+  // 2. Load configuration first so Hero SplitText & WhatsApp Dock receive real data
   try {
     siteConfig = await loadSiteConfig();
     hydrateLandingCopy(siteConfig);
@@ -117,11 +119,14 @@ async function bootstrap() {
     syncThemeUI(getCurrentTheme(), null);
   }
 
-  // 3. Initialize Session 2 interactive engines
+  // 3. Initialize Session 2 & Session 3 interactive engines
+  // Mount WhatsApp dock before repertoire hydration so initial ?p=... / localStorage count renders immediately
   initScroll();
   initNavbar();
   initHero();
   initLivingStrings();
+  initWhatsappDock(siteConfig);
+  await initRepertoire();
   initSpotlight();
 }
 

@@ -1,9 +1,11 @@
 /**
  * M4 Violin — Smart Floating Liquid-Glass Navigation Bar
- * - Capsule bar fixed at top with hide-on-scroll-down (>120px) and instant reveal on scroll-up
+ * - Capsule bar fixed at top with reliable directional auto-hide (>96px down, >8px delta)
+ *   and instant reveal on upward scroll (>8px delta or <80px near top)
+ * - Works identically across 60Hz–240Hz Lenis desktop wheel and iOS/Android native touch scroll
  * - Scroll Spy powered by GSAP ScrollTrigger
  * - Accessible mobile liquid-glass menu drawer (aria-expanded, Escape close, outside click close)
- * - Connects theme button(s) directly to existing toggleTheme (preserving View Transitions API)
+ * - Connects theme button(s) directly to validated toggleTheme (preserving View Transitions API)
  */
 
 import gsap from 'gsap';
@@ -13,7 +15,9 @@ import { scrollToTarget } from './scroll.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HIDE_THRESHOLD_PX = 120;
+const HIDE_AFTER_Y = 96;
+const TOP_SAFE_ZONE_Y = 80;
+const DIRECTION_DELTA_PX = 8;
 const SECTION_IDS = ['inicio', 'repertorio', 'escenarios', 'paquetes'];
 
 /**
@@ -30,12 +34,14 @@ export function initNavbar() {
   const navThemeButtons = Array.from(document.querySelectorAll('[data-nav-theme-toggle]'));
 
   let isMenuOpen = false;
-  let lastScrollY = window.scrollY;
 
   // Bind theme switcher button(s) cleanly to the validated toggleTheme function
   navThemeButtons.forEach((btn) => {
     btn.addEventListener('click', (event) => {
       toggleTheme(event);
+      if (event.detail > 0 && btn instanceof HTMLElement) {
+        btn.blur();
+      }
     });
   });
 
@@ -113,6 +119,11 @@ export function initNavbar() {
         setMobileMenuOpen(false);
       }
 
+      // Release residual pointer focus so auto-hide is not blocked after mouse/tap click
+      if (event.detail > 0 && link instanceof HTMLElement) {
+        link.blur();
+      }
+
       const offset = href === '#inicio' ? 0 : -16;
       scrollToTarget(targetEl, { offset });
     });
@@ -146,27 +157,84 @@ export function initNavbar() {
     });
   });
 
-  // Smart hide-on-down / instant reveal-on-up scroll behavior
+  // Reliable directional auto-hide using accumulated window.scrollY travel + hysteresis
   if (navShell) {
-    ScrollTrigger.create({
-      start: 0,
-      end: 'max',
-      onUpdate: (self) => {
-        const currentY = self.scroll();
-        const delta = currentY - lastScrollY;
+    let lastY = Math.max(0, window.scrollY);
+    let anchorY = lastY;
+    let direction = 0; // 1 = down, -1 = up
+    let ticking = false;
 
-        navShell.classList.toggle('is-scrolled', currentY > 28);
+    const hasProtectedFocus = () => {
+      // Never hide if an element inside nav has active keyboard focus (:focus-visible)
+      // or an input/select inside nav is actively focused
+      if (navShell.querySelector(':focus-visible')) return true;
+      const active = document.activeElement;
+      if (active && navShell.contains(active) && /^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName)) {
+        return true;
+      }
+      return false;
+    };
 
-        if (isMenuOpen || currentY <= HIDE_THRESHOLD_PX || navShell.matches(':focus-within')) {
-          navShell.classList.remove('is-nav-hidden');
-        } else if (delta > 4) {
-          navShell.classList.add('is-nav-hidden');
-        } else if (delta < -3) {
-          navShell.classList.remove('is-nav-hidden');
+    const evaluateNavbarVisibility = () => {
+      ticking = false;
+
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      // Clamp rubber-band overscroll on iOS/Android at top and bottom bounds
+      const currentY = Math.min(Math.max(0, window.scrollY), maxScroll > 0 ? maxScroll : Infinity);
+      const stepDelta = currentY - lastY;
+
+      navShell.classList.toggle('is-scrolled', currentY > 28);
+
+      // Update directional anchor whenever scroll direction reverses
+      if (stepDelta > 0.5) {
+        if (direction !== 1) {
+          direction = 1;
+          anchorY = lastY;
         }
+      } else if (stepDelta < -0.5) {
+        if (direction !== -1) {
+          direction = -1;
+          anchorY = lastY;
+        }
+      }
 
-        lastScrollY = currentY;
+      lastY = currentY;
+      const travel = currentY - anchorY;
+
+      if (isMenuOpen || currentY < TOP_SAFE_ZONE_Y || hasProtectedFocus()) {
+        navShell.classList.remove('is-nav-hidden');
+        anchorY = currentY;
+        return;
+      }
+
+      if (currentY > HIDE_AFTER_Y && travel > DIRECTION_DELTA_PX) {
+        navShell.classList.add('is-nav-hidden');
+        anchorY = currentY;
+      } else if (travel < -DIRECTION_DELTA_PX) {
+        navShell.classList.remove('is-nav-hidden');
+        anchorY = currentY;
+      }
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(evaluateNavbarVisibility);
+        }
       },
+      { passive: true }
+    );
+
+    // Ensure keyboard Tab into a hidden navbar immediately reveals it
+    navShell.addEventListener('focusin', () => {
+      if (hasProtectedFocus()) {
+        navShell.classList.remove('is-nav-hidden');
+      }
     });
   }
 

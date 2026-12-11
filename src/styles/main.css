@@ -51,6 +51,10 @@
     caret-color: var(--accent-primary);
   }
 
+  body.is-drawer-open {
+    overflow: hidden;
+  }
+
   ::selection {
     background-color: var(--selection-bg);
     color: var(--selection-text);
@@ -275,15 +279,20 @@ html.theme-transitioning .btn-glass {
    Smart Floating Navigation Bar & Mobile Liquid-Glass Drawer
    ========================================================================== */
 .m4-nav-shell {
+  will-change: transform, opacity;
   transition:
-    transform 420ms var(--ease-rubato),
-    opacity 320ms var(--ease-rubato);
+    transform 360ms var(--ease-rubato),
+    opacity 360ms var(--ease-rubato);
 }
 
 .m4-nav-shell.is-nav-hidden {
-  transform: translateY(-130%);
+  transform: translateY(calc(-100% - 2rem));
   opacity: 0;
   pointer-events: none;
+}
+
+.m4-nav-shell.is-nav-hidden * {
+  pointer-events: none !important;
 }
 
 .m4-nav-capsule {
@@ -595,7 +604,493 @@ html.theme-transitioning .btn-glass {
   animation-delay: var(--reveal-delay, 0ms);
 }
 
-/* Removed temporary Typography Lab styles (retired in Session 2 — DESIGN.md §7) */
+/* ==========================================================================
+   Interactive Repertoire Section — Editorial Concert Program
+   ========================================================================== */
+.rep-control-input {
+  width: 100%;
+  min-height: 2.875rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  transition:
+    border-color var(--dur-micro) var(--ease-rubato),
+    background-color var(--dur-micro) var(--ease-rubato);
+}
+
+.rep-control-input::placeholder {
+  color: var(--text-muted);
+}
+
+.rep-control-input:hover,
+.rep-control-input:focus-visible {
+  border-color: var(--accent-primary);
+}
+
+.rep-moments-scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.125rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rep-moments-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.rep-moment-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 2.375rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-rubato),
+    border-color var(--dur-micro) var(--ease-rubato),
+    color var(--dur-micro) var(--ease-rubato),
+    transform var(--dur-micro) var(--ease-rubato);
+}
+
+.rep-moment-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.rep-moment-pill.is-active {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-border);
+}
+
+.repertoire-row {
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-rubato),
+    border-color var(--dur-micro) var(--ease-rubato);
+}
+
+.repertoire-row:first-child {
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .repertoire-row:hover {
+    background-color: var(--spotlight-fill);
+  }
+}
+
+.repertoire-row.is-selected {
+  background-color: var(--spotlight-fill);
+  border-bottom-color: var(--border-strong);
+}
+
+.repertoire-row-inner {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .repertoire-row-inner {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto auto;
+    gap: 1.25rem;
+    padding: 1.05rem 1rem;
+  }
+}
+
+.repertoire-code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  transition: color var(--dur-micro) var(--ease-rubato);
+}
+
+.repertoire-row.is-selected .repertoire-code {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.repertoire-title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--text-primary);
+}
+
+@media (min-width: 640px) {
+  .repertoire-title {
+    font-size: 1.1875rem;
+  }
+}
+
+.repertoire-featured-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.repertoire-artist {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: 0.125rem;
+}
+
+.repertoire-meta-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.3rem;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.repertoire-tags-col {
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.repertoire-tag-genre,
+.repertoire-tag-moment {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.6875rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.repertoire-tag-genre {
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  background-color: var(--bg-surface-elevated);
+}
+
+.repertoire-tag-moment {
+  color: var(--text-muted);
+}
+
+.repertoire-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    transform var(--dur-micro) var(--ease-rubato),
+    background-color var(--dur-micro) var(--ease-rubato),
+    border-color var(--dur-micro) var(--ease-rubato),
+    color var(--dur-micro) var(--ease-rubato);
+}
+
+.repertoire-toggle-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.repertoire-toggle-btn:active {
+  transform: scale(0.94);
+}
+
+.repertoire-row.is-selected .repertoire-toggle-btn {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-border);
+}
+
+/* ==========================================================================
+   Floating WhatsApp Dock, Odometer Counter & "Tu Programa Musical" Drawer
+   ========================================================================== */
+.m4-wa-dock-wrap {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  max-width: calc(100vw - 2rem);
+}
+
+@media (min-width: 640px) {
+  .m4-wa-dock-wrap {
+    right: 1.5rem;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.m4-wa-dock-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.125rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    transform var(--dur-micro) var(--ease-rubato),
+    border-color var(--dur-micro) var(--ease-rubato),
+    box-shadow var(--dur-micro) var(--ease-rubato);
+}
+
+.m4-wa-dock-btn.has-selection {
+  border-color: var(--border-strong);
+  padding-right: 0.75rem;
+}
+
+.m4-wa-dock-btn:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.m4-wa-dock-btn:active {
+  transform: scale(0.97);
+}
+
+/* Specular guiding pulse ("latido guía") when adding a song */
+.m4-wa-dock-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    var(--spotlight-color) 50%,
+    transparent 85%
+  );
+  transform: translateX(-110%);
+}
+
+@keyframes dock-specular-sweep {
+  0% {
+    opacity: 0.95;
+    transform: translateX(-110%);
+  }
+  65% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(115%);
+  }
+}
+
+@keyframes dock-guiding-breath {
+  0% {
+    transform: scale(1);
+    border-color: var(--accent-primary);
+  }
+  40% {
+    transform: scale(1.045);
+    border-color: var(--accent-primary);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.m4-wa-dock-btn.is-guiding-pulse {
+  animation: dock-guiding-breath 680ms var(--ease-rubato);
+}
+
+.m4-wa-dock-btn.is-guiding-pulse .m4-wa-dock-glow {
+  animation: dock-specular-sweep 760ms var(--ease-rubato);
+}
+
+/* Vertical Rolling Odometer Badge */
+.m4-wa-odometer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.875rem;
+  height: 1.875rem;
+  padding-inline: 0.45rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.m4-wa-odometer-track {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  height: 1.25rem;
+  line-height: 1.25rem;
+}
+
+.m4-odo-digit {
+  grid-area: 1 / 1;
+  display: block;
+}
+
+@keyframes odo-exit-up {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-105%); opacity: 0; }
+}
+
+@keyframes odo-enter-up {
+  from { transform: translateY(105%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes odo-exit-down {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(105%); opacity: 0; }
+}
+
+@keyframes odo-enter-down {
+  from { transform: translateY(-105%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.m4-odo-digit.is-exit-up {
+  animation: odo-exit-up 320ms var(--ease-rubato) forwards;
+}
+
+.m4-odo-digit.is-enter-up {
+  animation: odo-enter-up 320ms var(--ease-rubato) forwards;
+}
+
+.m4-odo-digit.is-exit-down {
+  animation: odo-exit-down 320ms var(--ease-rubato) forwards;
+}
+
+.m4-odo-digit.is-enter-down {
+  animation: odo-enter-down 320ms var(--ease-rubato) forwards;
+}
+
+/* Modal Drawer & Backdrop (Mobile Bottom-Sheet / Desktop Floating Side Panel) */
+.m4-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(13, 10, 11, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 340ms var(--ease-rubato);
+}
+
+.m4-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.m4-program-drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  max-height: 86svh;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background-color: var(--bg-surface-elevated);
+  background-image: linear-gradient(to bottom, var(--glass-bg), var(--bg-surface-elevated));
+  transform: translateY(104%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 440ms var(--ease-rubato),
+    opacity 320ms var(--ease-rubato),
+    visibility 340ms var(--ease-rubato);
+}
+
+.m4-program-drawer.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+  .m4-program-drawer {
+    top: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    left: auto;
+    width: min(27.5rem, calc(100vw - 2rem));
+    max-height: none;
+    border-radius: 1.75rem;
+    transform: translateX(calc(100% + 1.5rem));
+  }
+
+  .m4-program-drawer.is-open {
+    transform: translateX(0);
+  }
+}
+
+.m4-drawer-footer-safe {
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+.m4-drawer-input {
+  width: 100%;
+  min-height: 2.625rem;
+  padding: 0.55rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  transition: border-color var(--dur-micro) var(--ease-rubato);
+}
+
+.m4-drawer-input::placeholder {
+  color: var(--text-muted);
+}
+
+.m4-drawer-input:hover,
+.m4-drawer-input:focus-visible {
+  border-color: var(--accent-primary);
+}
 
 /* ==========================================================================
    Strict Reduced Motion Accessibility
