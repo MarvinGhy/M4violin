@@ -74,3 +74,10 @@ Toda superficie translúcida (`.liquid-glass`) debe combinar obligatoriamente:
 - **Stack:** Vite 8 (MPA: `index.html` + `live/index.html`), Tailwind CSS v4 (`@tailwindcss/vite`), Vanilla JS modular (ESM), GSAP 3.13+, Lenis, Phosphor Icons.
 - **Separación de Datos:** Ningún texto comercial, precio, número de WhatsApp o paquete va "hardcodeado" en el HTML cuando pueda leerse de `public/data/site.config.json` o `public/data/repertorio.json`.
 - **Restricción de Alcance por Sesión:** Cada sesión RUP implementa únicamente sus archivos asignados sin adelantarse a secciones futuras.
+
+## 7. Decisiones Bloqueadas (Hito LCO — Fase 1 Cerrada)
+- **Tipografía Oficial Definitiva:** `05 · Luthier Francés`
+  - `--font-display`: `'Fraunces', Georgia, serif` (pesos 300, 400, 500 + cursiva 400).
+  - `--font-body`: `'Instrument Sans', system-ui, sans-serif` (pesos 400, 500, 600).
+- **Laboratorio Tipográfico:** Retirado a partir de la Sesión 2 (ya cumplió su función).
+- **Protección de Código Validado:** La lógica actual de onda circular (`View Transitions API`) en `src/js/theme.js` y sus reglas `::view-transition-*` en `src/styles/main.css` ya están probadas en móvil y escritorio. **NO sobrescribir ni alterar** su cálculo de radio ni su animación.
