@@ -1,0 +1,1484 @@
+{
+  "version": "1.0",
+  "ultima_actualizacion": "2026-12-10",
+  "momentos": [
+    {
+      "id": "ceremonia",
+      "label": "Ceremonia & Entrada"
+    },
+    {
+      "id": "coctel",
+      "label": "Cóctel & Cena"
+    },
+    {
+      "id": "vals",
+      "label": "Vals / Momento Especial"
+    },
+    {
+      "id": "show",
+      "label": "Show & Recepción"
+    }
+  ],
+  "generos": [
+    "Pop & Actuales",
+    "Luis Miguel",
+    "Románticas & Español",
+    "Boleros & Clásicos",
+    "Cine & Soundtracks",
+    "Música Clásica"
+  ],
+  "canciones": [
+    {
+      "id": "P01",
+      "titulo": "Die With A Smile",
+      "artista": "Lady Gaga & Bruno Mars",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "P02",
+      "titulo": "Perfect",
+      "artista": "Ed Sheeran",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "P03",
+      "titulo": "Golden Hour",
+      "artista": "JVKE",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "P04",
+      "titulo": "Viva la Vida",
+      "artista": "Coldplay",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "P05",
+      "titulo": "Blinding Lights",
+      "artista": "The Weeknd",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "P06",
+      "titulo": "Levitating",
+      "artista": "Dua Lipa",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P07",
+      "titulo": "As It Was",
+      "artista": "Harry Styles",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P08",
+      "titulo": "Attention",
+      "artista": "Charlie Puth",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P09",
+      "titulo": "Bad Habits",
+      "artista": "Ed Sheeran",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P10",
+      "titulo": "Counting Stars",
+      "artista": "OneRepublic",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P11",
+      "titulo": "Cupid",
+      "artista": "FIFTY FIFTY",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P12",
+      "titulo": "Dance Monkey",
+      "artista": "Tones and I",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P13",
+      "titulo": "Don't Be Shy",
+      "artista": "Tiësto & Karol G",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P14",
+      "titulo": "Don't Start Now",
+      "artista": "Dua Lipa",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P15",
+      "titulo": "Easy On Me",
+      "artista": "Adele",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P16",
+      "titulo": "Feel",
+      "artista": "Robbie Williams",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P17",
+      "titulo": "Firework",
+      "artista": "Katy Perry",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P18",
+      "titulo": "Happier Than Ever",
+      "artista": "Billie Eilish",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P19",
+      "titulo": "Hey Look Ma, I Made It",
+      "artista": "Panic! At The Disco",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P20",
+      "titulo": "Flowers (I Can Buy Myself Flowers)",
+      "artista": "Miley Cyrus",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P21",
+      "titulo": "I Was Born To Love You",
+      "artista": "Queen",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P22",
+      "titulo": "Love Me Like You Do",
+      "artista": "Ellie Goulding",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P23",
+      "titulo": "Marry You",
+      "artista": "Bruno Mars",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "ceremonia",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P24",
+      "titulo": "New Rules",
+      "artista": "Dua Lipa",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P25",
+      "titulo": "Not Angry",
+      "artista": "Chris James",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P26",
+      "titulo": "Payphone",
+      "artista": "Maroon 5",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P27",
+      "titulo": "Play Date",
+      "artista": "Melanie Martinez",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P28",
+      "titulo": "Rolling in the Deep",
+      "artista": "Adele",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P29",
+      "titulo": "Safe and Sound",
+      "artista": "Capital Cities",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P30",
+      "titulo": "Save Your Tears",
+      "artista": "The Weeknd",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P31",
+      "titulo": "Señorita",
+      "artista": "Shawn Mendes & Camila Cabello",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P32",
+      "titulo": "Set Fire to the Rain",
+      "artista": "Adele",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P33",
+      "titulo": "Sign of the Times",
+      "artista": "Harry Styles",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P34",
+      "titulo": "Someone You Loved",
+      "artista": "Lewis Capaldi",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P35",
+      "titulo": "Talking to the Moon",
+      "artista": "Bruno Mars",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P36",
+      "titulo": "Thinking Out Loud",
+      "artista": "Ed Sheeran",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "P37",
+      "titulo": "We Don't Talk Anymore",
+      "artista": "Charlie Puth & Selena Gomez",
+      "genero": "Pop & Actuales",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L01",
+      "titulo": "La Incondicional",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "vals",
+        "show"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "L02",
+      "titulo": "Hasta que me olvides",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "L03",
+      "titulo": "La Bikina",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "L04",
+      "titulo": "Amarte es un placer",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L05",
+      "titulo": "Cuando calienta el sol",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L06",
+      "titulo": "Culpable o No",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L07",
+      "titulo": "Fría como el viento",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L08",
+      "titulo": "La Barca",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L09",
+      "titulo": "La Media Vuelta",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L10",
+      "titulo": "La Mentira",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L11",
+      "titulo": "México en la piel",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L12",
+      "titulo": "Perfume de Gardenias",
+      "artista": "Luis Miguel / La Sonora Santanera",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L13",
+      "titulo": "Sabes una cosa",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L14",
+      "titulo": "Si nos dejan",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L15",
+      "titulo": "Tengo todo excepto a ti",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "L16",
+      "titulo": "Usted",
+      "artista": "Luis Miguel",
+      "genero": "Luis Miguel",
+      "momentos": [
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R01",
+      "titulo": "Hasta la Raíz",
+      "artista": "Natalia Lafourcade",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "R02",
+      "titulo": "Eres",
+      "artista": "Café Tacvba",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "R03",
+      "titulo": "Brillas",
+      "artista": "León Larregui",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R04",
+      "titulo": "Cha Cha Cha",
+      "artista": "Jósean Log",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R05",
+      "titulo": "Color Esperanza",
+      "artista": "Diego Torres",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R06",
+      "titulo": "Hasta mi Final",
+      "artista": "Il Divo",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R07",
+      "titulo": "Luna",
+      "artista": "Zoé",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R08",
+      "titulo": "Me Voy",
+      "artista": "Julieta Venegas",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R09",
+      "titulo": "Mi Buen Amor",
+      "artista": "Mon Laferte",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R10",
+      "titulo": "Mi Persona Favorita",
+      "artista": "Río Roma",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R11",
+      "titulo": "No Hay Nadie Más",
+      "artista": "Sebastián Yatra",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R12",
+      "titulo": "Nunca es Suficiente",
+      "artista": "Natalia Lafourcade",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R13",
+      "titulo": "Rosa Pastel",
+      "artista": "Belanova",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R14",
+      "titulo": "Tacones Rojos",
+      "artista": "Sebastián Yatra",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R15",
+      "titulo": "Te Regalo",
+      "artista": "Carla Morrison",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "R16",
+      "titulo": "Tu Falta de Querer",
+      "artista": "Mon Laferte",
+      "genero": "Románticas & Español",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B01",
+      "titulo": "Can't Help Falling in Love",
+      "artista": "Elvis Presley",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "B02",
+      "titulo": "Bésame Mucho",
+      "artista": "Consuelo Velázquez",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "B03",
+      "titulo": "Africa",
+      "artista": "Toto",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B04",
+      "titulo": "Alejandra",
+      "artista": "Vicente Fernández / Enrique Mora",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B05",
+      "titulo": "Amor, Amor",
+      "artista": "José José",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B06",
+      "titulo": "Amor Eterno",
+      "artista": "Juan Gabriel",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B07",
+      "titulo": "Amor Grande, Amor Libre",
+      "artista": "Il Guardiano del Faro / José María Napoleón",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B08",
+      "titulo": "Caballo Viejo",
+      "artista": "Simón Díaz",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B09",
+      "titulo": "Can't Take My Eyes Off You",
+      "artista": "Frankie Valli",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B10",
+      "titulo": "Contigo Aprendí",
+      "artista": "Armando Manzanero",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B11",
+      "titulo": "Contigo en la Distancia",
+      "artista": "César Portillo de la Luz",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B12",
+      "titulo": "El Triste",
+      "artista": "José José",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B13",
+      "titulo": "I Will Survive",
+      "artista": "Gloria Gaynor",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B14",
+      "titulo": "La Nave del Olvido",
+      "artista": "José José",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B15",
+      "titulo": "My Way",
+      "artista": "Frank Sinatra",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B16",
+      "titulo": "Piel Canela",
+      "artista": "Bobby Capó / Los Panchos",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B17",
+      "titulo": "Sabor a Mí",
+      "artista": "Álvaro Carrillo",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B18",
+      "titulo": "Stand by Me",
+      "artista": "Ben E. King",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B19",
+      "titulo": "Take On Me",
+      "artista": "a-ha",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B20",
+      "titulo": "Te Lo Pido Por Favor",
+      "artista": "Juan Gabriel",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B21",
+      "titulo": "Unchained Melody",
+      "artista": "The Righteous Brothers",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "B22",
+      "titulo": "Words Don't Come Easy",
+      "artista": "F.R. David",
+      "genero": "Boleros & Clásicos",
+      "momentos": [
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "S01",
+      "titulo": "A Thousand Years",
+      "artista": "Christina Perri (Crepúsculo)",
+      "genero": "Cine & Soundtracks",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "S02",
+      "titulo": "Merry-Go-Round of Life",
+      "artista": "Joe Hisaishi (El increíble castillo vagabundo)",
+      "genero": "Cine & Soundtracks",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "S03",
+      "titulo": "Por una Cabeza",
+      "artista": "Carlos Gardel (Perfume de Mujer)",
+      "genero": "Cine & Soundtracks",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "S04",
+      "titulo": "Castillos de Hielo (Through the Eyes of Love)",
+      "artista": "Marvin Hamlisch",
+      "genero": "Cine & Soundtracks",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "S05",
+      "titulo": "City of Stars",
+      "artista": "Justin Hurwitz (La La Land)",
+      "genero": "Cine & Soundtracks",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "S06",
+      "titulo": "Mia & Sebastian's Theme",
+      "artista": "Justin Hurwitz (La La Land)",
+      "genero": "Cine & Soundtracks",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "S07",
+      "titulo": "My Heart Will Go On",
+      "artista": "James Horner / Céline Dion (Titanic)",
+      "genero": "Cine & Soundtracks",
+      "momentos": [
+        "ceremonia",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C01",
+      "titulo": "Canon en Re Mayor",
+      "artista": "Johann Pachelbel",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "C02",
+      "titulo": "Ave María",
+      "artista": "Franz Schubert",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "C03",
+      "titulo": "Primavera (Mov. 1) — Las Cuatro Estaciones",
+      "artista": "Antonio Vivaldi",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "C04",
+      "titulo": "Czardas",
+      "artista": "Vittorio Monti",
+      "genero": "Música Clásica",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": true,
+      "visible": true
+    },
+    {
+      "id": "C05",
+      "titulo": "Adagio en Sol menor",
+      "artista": "Tomaso Albinoni / Remo Giazotto",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C06",
+      "titulo": "Aire sobre la cuerda de Sol (BWV 1068)",
+      "artista": "Johann Sebastian Bach",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C07",
+      "titulo": "Concierto en La menor (BWV 1041)",
+      "artista": "Johann Sebastian Bach",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C08",
+      "titulo": "Concierto en La menor (Op. 3, No. 6)",
+      "artista": "Antonio Vivaldi",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C09",
+      "titulo": "Concierto en Si menor (Op. 35)",
+      "artista": "Oskar Rieding",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C10",
+      "titulo": "Concierto para dos violines en Re menor (BWV 1043)",
+      "artista": "Johann Sebastian Bach",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C11",
+      "titulo": "Invierno (Mov. 1) — Las Cuatro Estaciones",
+      "artista": "Antonio Vivaldi",
+      "genero": "Música Clásica",
+      "momentos": [
+        "coctel",
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C12",
+      "titulo": "Méditation de Thaïs",
+      "artista": "Jules Massenet",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia",
+        "coctel"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C13",
+      "titulo": "Salut d'Amour (Op. 12)",
+      "artista": "Edward Elgar",
+      "genero": "Música Clásica",
+      "momentos": [
+        "ceremonia",
+        "coctel",
+        "vals"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C14",
+      "titulo": "Tarantella",
+      "artista": "Tradicional / Clásica",
+      "genero": "Música Clásica",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    },
+    {
+      "id": "C15",
+      "titulo": "Verano (Mov. 1, 2 y 3) — Las Cuatro Estaciones",
+      "artista": "Antonio Vivaldi",
+      "genero": "Música Clásica",
+      "momentos": [
+        "show"
+      ],
+      "demo": null,
+      "destacada": false,
+      "visible": true
+    }
+  ]
+}
