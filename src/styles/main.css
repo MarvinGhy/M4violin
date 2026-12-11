@@ -1,0 +1,417 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ==========================================================================
+   Tailwind CSS v4 Theme Mapping
+   ========================================================================== */
+@theme {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --ease-rubato: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Base & Browser Surface Craft
+   ========================================================================== */
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100svh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    caret-color: var(--accent-primary);
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.28em;
+  }
+
+  /* Subtle themed scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* ==========================================================================
+   View Transitions API — Circular Theme Expansion
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Graceful fallback when View Transitions API is unavailable */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .liquid-glass,
+html.theme-transitioning .btn-primary,
+html.theme-transitioning .btn-glass {
+  transition:
+    background-color var(--dur-theme) var(--ease-rubato),
+    color var(--dur-theme) var(--ease-rubato),
+    border-color var(--dur-theme) var(--ease-rubato),
+    box-shadow var(--dur-theme) var(--ease-rubato);
+}
+
+/* ==========================================================================
+   Ambient Radial Halo (Fixed GPU Layer — Zero Scroll Repaint Cost)
+   ========================================================================== */
+.ambient-halo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      68vw 56vh at 82% 8%,
+      var(--ambient-glow) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      52vw 48vh at 14% 88%,
+      var(--ambient-glow-secondary) 0%,
+      transparent 70%
+    );
+}
+
+/* ==========================================================================
+   Liquid Glass Surface (DESIGN.md §4)
+   ========================================================================== */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+}
+
+/* ==========================================================================
+   Metallic 1px Border Spotlight Card (Desktop Fine Pointer Only)
+   ========================================================================== */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity var(--dur-micro) var(--ease-rubato);
+    background: radial-gradient(
+      260px circle at var(--mx, -999px) var(--my, -999px),
+      var(--spotlight-color),
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  .spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity var(--dur-micro) var(--ease-rubato);
+    background: radial-gradient(
+      340px circle at var(--mx, -999px) var(--my, -999px),
+      var(--spotlight-fill),
+      transparent 70%
+    );
+  }
+
+  .spotlight-card > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ==========================================================================
+   Typography Helpers
+   ========================================================================== */
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+.font-sans-editorial {
+  font-family: var(--font-body);
+}
+
+.type-micro {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Architectural Signature: Las 4 Cuerdas (Sol · Re · La · Mi)
+   ========================================================================== */
+.violin-strings {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  width: 100%;
+}
+
+.violin-string-row {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.violin-string-note {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--accent-primary);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.violin-string-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--string-color-bright) 0%,
+    var(--string-color) 48%,
+    transparent 100%
+  );
+  transform-origin: left center;
+  transition: opacity var(--dur-micro) var(--ease-rubato);
+}
+
+.violin-string-row:nth-child(1) .violin-string-line { opacity: 1; }
+.violin-string-row:nth-child(2) .violin-string-line { opacity: 0.84; }
+.violin-string-row:nth-child(3) .violin-string-line { opacity: 0.68; }
+.violin-string-row:nth-child(4) .violin-string-line { opacity: 0.54; }
+
+/* ==========================================================================
+   Editorial Button System (Tactile & AA-Verified in Both Themes)
+   ========================================================================== */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--dur-micro) var(--ease-rubato),
+    background-color var(--dur-micro) var(--ease-rubato),
+    border-color var(--dur-micro) var(--ease-rubato),
+    color var(--dur-micro) var(--ease-rubato),
+    opacity var(--dur-micro) var(--ease-rubato);
+}
+
+.btn-base:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-base:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: 0 10px 24px rgba(10, 6, 8, 0.14);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-bg-hover);
+  transform: translateY(-1px);
+}
+
+.btn-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glass-specular);
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  padding-inline: 0.75rem;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--accent-primary);
+  background: var(--spotlight-fill);
+}
+
+/* ==========================================================================
+   Subtle Entrance Motion (Respects prefers-reduced-motion)
+   ========================================================================== */
+@keyframes rubato-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-rubato {
+  animation: rubato-rise var(--dur-section) var(--ease-rubato) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* ==========================================================================
+   Typography Lab Panel
+   ========================================================================== */
+.font-lab-panel {
+  width: min(22rem, calc(100vw - 2rem));
+  transition:
+    transform var(--dur-micro) var(--ease-rubato),
+    opacity var(--dur-micro) var(--ease-rubato);
+}
+
+.font-lab-select {
+  appearance: none;
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 2.25rem 0.55rem 0.85rem;
+  font-size: 0.8125rem;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-rubato);
+}
+
+.font-lab-select:hover,
+.font-lab-select:focus-visible {
+  border-color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   Strict Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-rubato {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn-base:hover,
+  .btn-base:active {
+    transform: none !important;
+  }
+}

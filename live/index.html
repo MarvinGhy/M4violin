@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-MX" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M4 Violin · Live — Próximamente en Sesión 6</title>
+    <meta name="description" content="M4 Violin · Experiencia en vivo — Próximamente en Sesión 6." />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('m4-theme');
+          var theme =
+            saved === 'day' || saved === 'night'
+              ? saved
+              : new Date().getHours() >= 6 && new Date().getHours() < 19
+                ? 'day'
+                : 'night';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'day');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="min-h-[100svh] flex items-center justify-center px-6 py-12 relative">
+    <div class="ambient-halo" aria-hidden="true"></div>
+    <main class="relative z-10 max-w-lg w-full liquid-glass rounded-3xl p-8 sm:p-10 space-y-5">
+      <p class="type-micro text-[var(--accent-primary)]">M4 Violin · Live</p>
+      <h1 class="font-editorial text-3xl sm:text-4xl leading-tight text-[var(--text-primary)]">
+        M4 Violin · Live — Próximamente en Sesión 6
+      </h1>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        Esta entrada MPA queda reservada y verificada en el flujo de compilación de Vite para la experiencia
+        interactiva en vivo.
+      </p>
+      <div class="pt-2">
+        <a href="/" class="btn-base btn-glass text-xs">Volver al Atelier principal</a>
+      </div>
+    </main>
+  </body>
+</html>

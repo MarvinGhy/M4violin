@@ -1,0 +1,129 @@
+/* ==========================================================================
+   M4 VIOLIN — Design Tokens (DESIGN.md)
+   Dual Theme System: [data-theme="day"] Champagne & Luz
+                      [data-theme="night"] Obsidiana & Borgoña
+   ========================================================================== */
+
+:root,
+[data-theme="day"] {
+  color-scheme: light;
+
+  /* Surfaces & Canvas — Champagne & Luz (cero #FFFFFF clínico) */
+  --bg-canvas: #F7F3EC;
+  --bg-surface: #EFE8DC;
+  --bg-surface-elevated: #FAF7F2;
+
+  /* Ink & Hierarchy */
+  --text-primary: #1E1815;
+  --text-secondary: #5C5048;
+  --text-muted: #82746A;
+
+  /* Brand Accents */
+  --accent-primary: #9A7432;
+  --accent-secondary: #6E1E2B;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(30, 24, 21, 0.10);
+  --border-strong: rgba(154, 116, 50, 0.34);
+
+  /* Liquid Glass Physics */
+  --glass-bg: rgba(247, 243, 236, 0.62);
+  --glass-bg-hover: rgba(250, 247, 242, 0.78);
+  --glass-border: rgba(30, 24, 21, 0.11);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.80);
+  --glass-shadow: 0 14px 36px rgba(30, 24, 21, 0.08);
+
+  /* Ambient Lighting & Metallic Spotlight */
+  --ambient-glow: rgba(154, 116, 50, 0.12);
+  --ambient-glow-secondary: rgba(110, 30, 43, 0.06);
+  --spotlight-color: rgba(154, 116, 50, 0.45);
+  --spotlight-fill: rgba(154, 116, 50, 0.045);
+
+  /* Interactive Controls (WCAG AA >= 4.5:1) */
+  --btn-primary-bg: #6E1E2B;
+  --btn-primary-bg-hover: #581621;
+  --btn-primary-text: #FAF7F2;
+  --btn-primary-border: rgba(154, 116, 50, 0.38);
+
+  /* Strings (Sol · Re · La · Mi) */
+  --string-color: rgba(154, 116, 50, 0.42);
+  --string-color-bright: rgba(154, 116, 50, 0.72);
+
+  /* Browser Surfaces */
+  --selection-bg: rgba(154, 116, 50, 0.22);
+  --selection-text: #1E1815;
+  --focus-ring: #9A7432;
+  --scrollbar-track: #EFE8DC;
+  --scrollbar-thumb: rgba(92, 80, 72, 0.28);
+  --scrollbar-thumb-hover: rgba(154, 116, 50, 0.55);
+
+  /* Dynamic Typography (updated live by Font Lab) */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Motion Grammar — Rubato */
+  --ease-rubato: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 280ms;
+  --dur-section: 850ms;
+  --dur-theme: 650ms;
+
+  /* Spatial Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 9999px;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+
+  /* Surfaces & Canvas — Obsidiana & Borgoña (cero #000000 puro) */
+  --bg-canvas: #0D0A0B;
+  --bg-surface: #161012;
+  --bg-surface-elevated: #1F1619;
+
+  /* Ink & Hierarchy */
+  --text-primary: #F5EFE6;
+  --text-secondary: #B8ACA2;
+  --text-muted: #8A7E75;
+
+  /* Brand Accents */
+  --accent-primary: #D6B46C;
+  --accent-secondary: #8C2135;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(245, 239, 230, 0.10);
+  --border-strong: rgba(214, 180, 108, 0.36);
+
+  /* Liquid Glass Physics */
+  --glass-bg: rgba(22, 16, 18, 0.58);
+  --glass-bg-hover: rgba(31, 22, 25, 0.72);
+  --glass-border: rgba(214, 180, 108, 0.18);
+  --glass-specular: inset 0 1px 0 rgba(255, 245, 225, 0.18);
+  --glass-shadow: 0 14px 36px rgba(10, 6, 8, 0.28);
+
+  /* Ambient Lighting & Metallic Spotlight */
+  --ambient-glow: rgba(140, 33, 53, 0.22);
+  --ambient-glow-secondary: rgba(214, 180, 108, 0.08);
+  --spotlight-color: rgba(214, 180, 108, 0.55);
+  --spotlight-fill: rgba(214, 180, 108, 0.045);
+
+  /* Interactive Controls (WCAG AA >= 4.5:1) */
+  --btn-primary-bg: #D6B46C;
+  --btn-primary-bg-hover: #E1C280;
+  --btn-primary-text: #161012;
+  --btn-primary-border: rgba(255, 245, 225, 0.32);
+
+  /* Strings (Sol · Re · La · Mi) */
+  --string-color: rgba(214, 180, 108, 0.32);
+  --string-color-bright: rgba(214, 180, 108, 0.62);
+
+  /* Browser Surfaces */
+  --selection-bg: rgba(214, 180, 108, 0.26);
+  --selection-text: #F5EFE6;
+  --focus-ring: #D6B46C;
+  --scrollbar-track: #161012;
+  --scrollbar-thumb: rgba(184, 172, 162, 0.26);
+  --scrollbar-thumb-hover: rgba(214, 180, 108, 0.52);
+}
