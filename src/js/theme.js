@@ -148,35 +148,34 @@ export function setTheme(nextTheme, origin = null) {
   }
 
   const { x, y } = resolveOriginCoordinates(origin);
-  const endRadius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
+  const endRadius =
+    Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    ) * 1.28;
+
+  html.classList.add('is-theme-transitioning');
 
   const transition = document.startViewTransition(() => {
-    applyThemeToDOM(nextTheme);
-    emitThemeChange(nextTheme, 'manual');
+    apply();
   });
 
-  transition.ready
-    .then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: TRANSITION_DURATION_MS,
-          easing: RUBATO_EASING,
-          pseudoElement: '::view-transition-new(root)',
-        }
-      );
-    })
-    .catch(() => {
-      // If view transition was aborted by rapid consecutive clicks, DOM state is already updated.
-    });
+  transition.ready.then(() => {
+    html.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${endRadius}px at ${x}px ${y}px)`,
+        ],
+      },
+      {
+        duration: 650, // Más ágil y fluido
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)', // Velocidad constante sin quedarse "atorado" al final
+        fill: 'forwards', // Evita parpadeos al terminar la transición
+        pseudoElement: '::view-transition-new(root)',
+      }
+    );
+  });
 }
 
 /**
@@ -184,10 +183,74 @@ export function setTheme(nextTheme, origin = null) {
  * @param {MouseEvent | PointerEvent | HTMLElement | null} [origin]
  * @returns {'day' | 'night'}
  */
-export function toggleTheme(origin = null) {
-  const next = getCurrentTheme() === 'day' ? 'night' : 'day';
-  setTheme(next, origin);
-  return next;
+export function toggleTheme(event) {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme') || 'day';
+  const next = current === 'day' ? 'night' : 'day';
+
+  const apply = () => {
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('m4-theme', next);
+    window.dispatchEvent(new CustomEvent('m4:themechange', { detail: { theme: next } }));
+  };
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reducedMotion) {
+    apply();
+    return;
+  }
+
+  const rect = event?.currentTarget?.getBoundingClientRect?.();
+  const x = Math.round(event?.clientX || (rect ? rect.left + rect.width / 2 : window.innerWidth - 48));
+  const y = Math.round(event?.clientY || (rect ? rect.top + rect.height / 2 : 48));
+
+  // Radio generoso para cubrir cualquier esquina incluso con barras del navegador en móvil
+  const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+  const vh = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+  const endRadius = Math.ceil(
+    Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.15
+  );
+
+  html.classList.add('is-theme-transitioning');
+
+  let transition;
+  try {
+    transition = document.startViewTransition(() => {
+      apply();
+    });
+  } catch {
+    html.classList.remove('is-theme-transitioning');
+    apply();
+    return;
+  }
+
+  transition.ready
+    .then(() => {
+      const anim = html.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 500,
+          easing: 'ease-out',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+
+      anim.onfinish = () => {
+        html.classList.remove('is-theme-transitioning');
+      };
+    })
+    .catch(() => {
+      html.classList.remove('is-theme-transitioning');
+    });
+
+  transition.finished.finally(() => {
+    html.classList.remove('is-theme-transitioning');
+  });
 }
 
 /**

@@ -103,11 +103,7 @@ html.theme-transitioning body,
 html.theme-transitioning .liquid-glass,
 html.theme-transitioning .btn-primary,
 html.theme-transitioning .btn-glass {
-  transition:
-    background-color var(--dur-theme) var(--ease-rubato),
-    color var(--dur-theme) var(--ease-rubato),
-    border-color var(--dur-theme) var(--ease-rubato),
-    box-shadow var(--dur-theme) var(--ease-rubato);
+  transition-duration: 0ms !important;
 }
 
 /* ==========================================================================
@@ -119,16 +115,12 @@ html.theme-transitioning .btn-glass {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(
-      68vw 56vh at 82% 8%,
+    radial-gradient(68vw 56vh at 82% 8%,
       var(--ambient-glow) 0%,
-      transparent 68%
-    ),
-    radial-gradient(
-      52vw 48vh at 14% 88%,
+      transparent 68%),
+    radial-gradient(52vw 48vh at 14% 88%,
       var(--ambient-glow-secondary) 0%,
-      transparent 70%
-    );
+      transparent 70%);
 }
 
 /* ==========================================================================
@@ -161,11 +153,9 @@ html.theme-transitioning .btn-glass {
     z-index: 2;
     opacity: var(--spotlight-opacity, 0);
     transition: opacity var(--dur-micro) var(--ease-rubato);
-    background: radial-gradient(
-      260px circle at var(--mx, -999px) var(--my, -999px),
-      var(--spotlight-color),
-      transparent 72%
-    );
+    background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px),
+        var(--spotlight-color),
+        transparent 72%);
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
@@ -185,14 +175,12 @@ html.theme-transitioning .btn-glass {
     z-index: 0;
     opacity: var(--spotlight-opacity, 0);
     transition: opacity var(--dur-micro) var(--ease-rubato);
-    background: radial-gradient(
-      340px circle at var(--mx, -999px) var(--my, -999px),
-      var(--spotlight-fill),
-      transparent 70%
-    );
+    background: radial-gradient(340px circle at var(--mx, -999px) var(--my, -999px),
+        var(--spotlight-fill),
+        transparent 70%);
   }
 
-  .spotlight-card > * {
+  .spotlight-card>* {
     position: relative;
     z-index: 1;
   }
@@ -252,20 +240,29 @@ html.theme-transitioning .btn-glass {
   display: block;
   width: 100%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--string-color-bright) 0%,
-    var(--string-color) 48%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      var(--string-color-bright) 0%,
+      var(--string-color) 48%,
+      transparent 100%);
   transform-origin: left center;
   transition: opacity var(--dur-micro) var(--ease-rubato);
 }
 
-.violin-string-row:nth-child(1) .violin-string-line { opacity: 1; }
-.violin-string-row:nth-child(2) .violin-string-line { opacity: 0.84; }
-.violin-string-row:nth-child(3) .violin-string-line { opacity: 0.68; }
-.violin-string-row:nth-child(4) .violin-string-line { opacity: 0.54; }
+.violin-string-row:nth-child(1) .violin-string-line {
+  opacity: 1;
+}
+
+.violin-string-row:nth-child(2) .violin-string-line {
+  opacity: 0.84;
+}
+
+.violin-string-row:nth-child(3) .violin-string-line {
+  opacity: 0.68;
+}
+
+.violin-string-row:nth-child(4) .violin-string-line {
+  opacity: 0.54;
+}
 
 /* ==========================================================================
    Editorial Button System (Tactile & AA-Verified in Both Themes)
@@ -349,6 +346,7 @@ html.theme-transitioning .btn-glass {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
