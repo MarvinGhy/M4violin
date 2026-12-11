@@ -1,0 +1,207 @@
+{
+    "brand": {
+        "name": "M4 Violin",
+        "artist": "Miguel Valdés",
+        "signature": "por Miguel Valdés",
+        "city": "Ciudad del Carmen, Campeche",
+        "coverageRadiusKm": 10,
+        "eventsCount": "200+",
+        "instruments": {
+            "acoustic": "Violín acústico francés Mirecourt (1910)",
+            "electric": "Violín eléctrico profesional con procesamiento de escenario"
+        }
+    },
+    "contact": {
+        "whatsappNumber": "529380000000",
+        "whatsappNote": "REEMPLAZAR por tu número dedicado de WhatsApp Business antes de lanzar",
+        "email": "contacto@m4violin.com",
+        "instagram": "https://instagram.com/m4violin",
+        "tiktok": "https://tiktok.com/@m4violin",
+        "youtube": "https://youtube.com/@m4violin",
+        "vcardPath": "/m4violin.vcf"
+    },
+    "themes": {
+        "day": {
+            "label": "Día · Champagne",
+            "shortLabel": "Día",
+            "heroSubtitle": "Luz, tradición y elegancia para ceremonias, recepciones y celebraciones de día.",
+            "attire": "Atuendo Día Champagne (marfil, arena y lino/sastrería clara)"
+        },
+        "night": {
+            "label": "Noche · Borgoña",
+            "shortLabel": "Noche",
+            "heroSubtitle": "Atmósfera, intensidad y gala para bodas, cenas y eventos nocturnos inolvidables.",
+            "attire": "Atuendo Noche Borgoña (etiqueta oscura con acentos vino y oro)"
+        }
+    },
+    "packages": [
+        {
+            "id": "preludio",
+            "name": "Preludio",
+            "tag": "Esencial",
+            "featured": false,
+            "startingPriceMxn": 850,
+            "priceDisplay": "Desde $850 MXN",
+            "options": [
+                {
+                    "duration": "30 minutos continuos",
+                    "price": "$850 MXN"
+                },
+                {
+                    "duration": "1 hora continua",
+                    "price": "$1,600 MXN"
+                }
+            ],
+            "splitNote": "División en 2 bloques (ventana máx. 2 hrs): +$200 MXN",
+            "instrument": "Violín clásico francés de 1910 (o violín eléctrico si el evento cuenta con sonido profesional).",
+            "attire": "Atuendo formal elegante seleccionado por el músico.",
+            "highlights": [
+                "Ideal para ceremonias civiles, entradas, pedidas de mano o brindis",
+                "Selección curada del catálogo de 113 obras",
+                "Violín clásico 1910 o eléctrico (con audio profesional del evento)"
+            ]
+        },
+        {
+            "id": "gala",
+            "name": "Gala",
+            "tag": "Más solicitado",
+            "featured": true,
+            "startingPriceMxn": 1910,
+            "priceDisplay": "$1,910 – $3,500 MXN",
+            "options": [
+                {
+                    "duration": "1 hora",
+                    "price": "$1,910 MXN"
+                },
+                {
+                    "duration": "2 horas",
+                    "price": "$3,500 MXN"
+                },
+                {
+                    "duration": "3 a 4 horas",
+                    "price": "Bajo cotización"
+                }
+            ],
+            "splitNote": "División flexible de bloques incluida según el itinerario de tu evento.",
+            "instrument": "Violín clásico francés 1910 o violín eléctrico profesional.",
+            "attire": "Elección de código de vestuario: Día Champagne o Noche Borgoña.",
+            "highlights": [
+                "Ajustes a tu playlist personalizada hasta 1 mes antes del evento",
+                "1 canción especial fuera de catálogo incluida",
+                "División flexible de bloques para ceremonia, cóctel y cena",
+                "Elección de vestuario Día Champagne o Noche Borgoña"
+            ]
+        },
+        {
+            "id": "magistral",
+            "name": "Magistral",
+            "tag": "Producción Total",
+            "featured": false,
+            "startingPriceMxn": 5000,
+            "priceDisplay": "Desde $5,000 MXN",
+            "options": [
+                {
+                    "duration": "Formato abierto / Convenio",
+                    "price": "Bajo cotización"
+                }
+            ],
+            "splitNote": "Acompañamiento integral coordinado directamente con tu wedding planner.",
+            "instrument": "Formato dual en vivo: violín clásico francés de 1910 + violín eléctrico.",
+            "attire": "Vestuario de etiqueta a la medida de la paleta del evento.",
+            "highlights": [
+                "Ambos violines integrados en distintos momentos de la velada",
+                "Repertorio a la medida y montaje de piezas especiales bajo acuerdo",
+                "Coordinación directa con producción, DJ o ingeniero de audio",
+                "Disponible para bodas de gran formato y galas corporativas"
+            ]
+        }
+    ],
+    "audioDisclaimer": {
+        "title": "Requerimiento de Audio y Fidelidad",
+        "summary": "Mi servicio corresponde exclusivamente a la interpretación musical en vivo (violín clásico francés de 1910 o violín eléctrico). No incluye renta de equipo de sonido profesional ni operación de DJ.",
+        "professionalAudio": "Para garantizar la proyección y fidelidad acústica que tu evento merece en salones medianos o grandes, requiero conectarme al sistema de audio profesional o consola del DJ contratado (llevo mis propios cables, receptor inalámbrico y adaptadores listos).",
+        "intimateFallback": "En celebraciones íntimas o espacios pequeños donde no cuenten con equipo de audio, puedo proponer el uso de una bocina portátil de apoyo como alternativa práctica, revisándolo previamente contigo para confirmar que cubre adecuadamente el tamaño y ambiente del lugar."
+    },
+    "fontPairings": [
+        {
+            "id": "paris-clasico",
+            "name": "01 · París Clásico",
+            "mood": "Editorial europeo y romántico de alta costura",
+            "display": "Cormorant Garamond",
+            "body": "Plus Jakarta Sans",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        },
+        {
+            "id": "opera-viena",
+            "name": "02 · Ópera de Viena",
+            "mood": "Majestuoso, clásico y arquitectónico",
+            "display": "Cinzel",
+            "body": "Manrope",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap"
+        },
+        {
+            "id": "vogue-editorial",
+            "name": "03 · Vogue Editorial",
+            "mood": "Alto contraste, moderno y sofisticado",
+            "display": "Bodoni Moda",
+            "body": "DM Sans",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+        },
+        {
+            "id": "salon-contemporaneo",
+            "name": "04 · Salón Contemporáneo",
+            "mood": "Cálido, atemporal y muy legible en móvil",
+            "display": "Playfair Display",
+            "body": "Plus Jakarta Sans",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        },
+        {
+            "id": "luthier-frances",
+            "name": "05 · Luthier Francés",
+            "mood": "Artesanal, orgánico y con carácter propio",
+            "display": "Fraunces",
+            "body": "Instrument Sans",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap"
+        },
+        {
+            "id": "gala-minimalista",
+            "name": "06 · Gala Minimalista",
+            "mood": "Limpio, estilizado, estilo galería de arte",
+            "display": "Instrument Serif",
+            "body": "Outfit",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap"
+        },
+        {
+            "id": "haute-horlogerie",
+            "name": "07 · Haute Horlogerie",
+            "mood": "Líneas ultrafinas inspiradas en relojería suiza",
+            "display": "Italiana",
+            "body": "Manrope",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600&display=swap"
+        },
+        {
+            "id": "cuarteto-moderno",
+            "name": "08 · Cuarteto Moderno",
+            "mood": "Equilibrio exacto entre violín clásico y eléctrico",
+            "display": "Prata",
+            "body": "Sora",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Prata&family=Sora:wght@300;400;500;600&display=swap"
+        },
+        {
+            "id": "recital-nocturno",
+            "name": "09 · Recital Nocturno",
+            "mood": "Sólido, tradicional y de altísima legibilidad",
+            "display": "Libre Baskerville",
+            "body": "Figtree",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Figtree:wght@300;400;500;600&display=swap"
+        },
+        {
+            "id": "firma-neoclasica",
+            "name": "10 · Firma Neoclásica",
+            "mood": "Geométrico-clásico, sobrio y memorable",
+            "display": "Marcellus",
+            "body": "Jost",
+            "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap"
+        }
+    ]
+}
