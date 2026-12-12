@@ -108,7 +108,7 @@ export function initNavbar() {
   // Smooth anchor scrolling across desktop (Lenis) and mobile (native)
   scrollLinks.forEach((link) => {
     link.addEventListener('click', (event) => {
-      const href = link.getAttribute('href');
+      const href = link.getAttribute('href') || link.getAttribute('data-scroll-target');
       if (!href || !href.startsWith('#')) return;
 
       const targetEl = document.querySelector(href);

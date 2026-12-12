@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="15" fill="#0D0A0B" stroke="#D6B46C" stroke-opacity="0.48" stroke-width="1.5" />
+  <rect x="5.25" y="5.25" width="53.5" height="53.5" rx="11.25" stroke="#D6B46C" stroke-opacity="0.18" stroke-width="0.85" />
+  <!-- Editorial Serif/Geometric Monogram: M -->
+  <path
+    d="M12.5 43.5H17.5 M15 43.5V20.5L23.25 36.75L31.5 20.5V43.5 M29 43.5H34 M12.5 20.5H16.25 M30.25 20.5H34"
+    stroke="#D6B46C"
+    stroke-width="2.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Editorial Serif/Geometric Monogram: 4 -->
+  <path
+    d="M47.25 43.5V20.5L36.75 35.75H51.5 M44.5 43.5H50"
+    stroke="#D6B46C"
+    stroke-width="2.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

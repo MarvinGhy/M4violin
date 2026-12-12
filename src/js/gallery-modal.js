@@ -122,7 +122,7 @@ function renderEditorialMotifSvg(tone) {
         </svg>
       `;
     case 'gold':
-      // Classic Mirecourt 1910 f-hole curve
+      // Classic acoustic violin f-hole curve
       return `
         <svg viewBox="0 0 160 220" fill="none" class="m4-art-motif" aria-hidden="true">
           <path d="M 96 54 C 84 48 74 60 76 76 L 84 144 C 86 160 76 172 64 166" stroke="currentColor" stroke-width="1" stroke-opacity="0.7" stroke-linecap="round" />
@@ -179,7 +179,7 @@ function normalizeFanCards(rawStack) {
       alt: 'Gala nocturna con violín eléctrico',
       tone: 'burgundy',
     },
-    { src: '/media/img/galeria/stack-5.webp', alt: 'Detalle del violín Mirecourt 1910', tone: 'warm' },
+    { src: '/media/img/galeria/stack-5.webp', alt: 'Violín clásico acústico', tone: 'warm' },
   ];
 
   if (!Array.isArray(rawStack) || rawStack.length === 0) {

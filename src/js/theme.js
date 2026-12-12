@@ -48,6 +48,17 @@ export function getCurrentTheme() {
 }
 
 /**
+ * Synchronizes browser chrome <meta name="theme-color"> with active palette canvas.
+ * @param {'day' | 'night'} theme
+ */
+function syncThemeColorMeta(theme) {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', theme === 'night' ? '#0D0A0B' : '#F7F3EC');
+  }
+}
+
+/**
  * Applies theme attributes to <html> immediately.
  * @param {'day' | 'night'} theme
  */
@@ -55,6 +66,7 @@ function applyThemeToDOM(theme) {
   const root = document.documentElement;
   root.setAttribute('data-theme', theme);
   root.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+  syncThemeColorMeta(theme);
 }
 
 /**
@@ -190,6 +202,8 @@ export function toggleTheme(event) {
 
   const apply = () => {
     html.setAttribute('data-theme', next);
+    html.style.colorScheme = next === 'night' ? 'dark' : 'light';
+    syncThemeColorMeta(next);
     localStorage.setItem('m4-theme', next);
     window.dispatchEvent(new CustomEvent('m4:themechange', { detail: { theme: next } }));
   };

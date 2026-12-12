@@ -1,49 +1,208 @@
 <!doctype html>
 <html lang="es-MX" data-theme="day">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>M4 Violin · Live — Próximamente en Sesión 6</title>
-    <meta name="description" content="M4 Violin · Experiencia en vivo — Próximamente en Sesión 6." />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('m4-theme');
-          var theme =
-            saved === 'day' || saved === 'night'
-              ? saved
-              : new Date().getHours() >= 6 && new Date().getHours() < 19
-                ? 'day'
-                : 'night';
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'day');
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>M4 Violin · por Miguel Valdés — Tarjeta de Contacto</title>
+  <meta name="description"
+    content="Contacto directo, WhatsApp y repertorio interactivo de M4 Violin por Miguel Valdés en Ciudad del Carmen, Campeche." />
+  <meta name="theme-color" content="#F7F3EC" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://m4violin.com/live" />
+
+  <!-- OpenGraph & Social Preview (WhatsApp / iMessage / Redes) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="M4 Violin" />
+  <meta property="og:title" content="M4 Violin · Tarjeta de Contacto" />
+  <meta property="og:description"
+    content="Violín acústico de concierto y violín eléctrico en vivo para bodas, galas y eventos en Ciudad del Carmen." />
+  <meta property="og:url" content="https://m4violin.com/live" />
+  <meta property="og:image" content="https://m4violin.com/media/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="M4 Violin por Miguel Valdés — Tarjeta de Contacto" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="M4 Violin · Tarjeta de Contacto" />
+  <meta name="twitter:description"
+    content="Violín acústico de concierto y violín eléctrico en vivo para bodas, galas y eventos en Ciudad del Carmen." />
+  <meta name="twitter:image" content="https://m4violin.com/media/img/og-cover.jpg" />
+
+  <!-- Synchronous Anti-FOUC Theme & Browser Chrome Color Detection -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('m4-theme');
+        var theme =
+          saved === 'day' || saved === 'night'
+            ? saved
+            : new Date().getHours() >= 6 && new Date().getHours() < 19
+              ? 'day'
+              : 'night';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'night' ? '#0D0A0B' : '#F7F3EC');
         }
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap"
-    />
-    <link rel="stylesheet" href="/src/styles/main.css" />
-  </head>
-  <body class="min-h-[100svh] flex items-center justify-center px-6 py-12 relative">
-    <div class="ambient-halo" aria-hidden="true"></div>
-    <main class="relative z-10 max-w-lg w-full liquid-glass rounded-3xl p-8 sm:p-10 space-y-5">
-      <p class="type-micro text-[var(--accent-primary)]">M4 Violin · Live</p>
-      <h1 class="font-editorial text-3xl sm:text-4xl leading-tight text-[var(--text-primary)]">
-        M4 Violin · Live — Próximamente en Sesión 6
-      </h1>
-      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-        Esta entrada MPA queda reservada y verificada en el flujo de compilación de Vite para la experiencia
-        interactiva en vivo.
-      </p>
-      <div class="pt-2">
-        <a href="/" class="btn-base btn-glass text-xs">Volver al Atelier principal</a>
-      </div>
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'day');
+        document.documentElement.style.colorScheme = 'light';
+      }
+    })();
+  </script>
+
+  <!-- Official Typography: Fraunces + Instrument Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" />
+</head>
+
+<body class="relative antialiased selection:bg-[var(--selection-bg)] selection:text-[var(--selection-text)]">
+  <!-- Ambient Radial Lighting -->
+  <div class="ambient-halo" aria-hidden="true">
+    <div class="ambient-halo-layer ambient-halo-warm"></div>
+    <div class="ambient-halo-layer ambient-halo-burgundy"></div>
+  </div>
+
+  <div class="m4-live-shell relative z-10 w-full max-w-md mx-auto min-h-[100svh] flex flex-col justify-between px-5 pt-4">
+    <!-- Top Minimal Header: Brand Wordmark + Compact Circular-Wave Theme Toggle -->
+    <header class="flex items-center justify-between gap-3">
+      <a href="/" aria-label="Visitar sitio principal de M4 Violin"
+        class="inline-flex items-center min-h-[40px] focus-visible:rounded-full">
+        <span data-brand-name
+          class="font-editorial text-[0.9375rem] tracking-[0.14em] uppercase text-[var(--text-primary)]">
+          M4 VIOLIN
+        </span>
+      </a>
+
+      <button type="button" data-live-theme-toggle aria-pressed="false"
+        aria-label="Cambiar entre Día Champagne y Noche Borgoña"
+        class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] active:scale-[0.97] transition cursor-pointer shrink-0">
+        <i data-live-theme-icon class="ph-thin ph-sun text-base text-[var(--accent-primary)]" aria-hidden="true"></i>
+        <span data-live-theme-short class="tracking-[0.02em]">Día</span>
+      </button>
+    </header>
+
+    <!-- Main One-Thumb NFC Card Content -->
+    <main class="w-full py-3 space-y-6">
+      <!-- Compact Dual Portrait + Editorial Signature -->
+      <section aria-labelledby="live-card-heading" class="flex flex-col items-center text-center">
+        <div class="m4-live-portrait-frame relative w-full max-w-[215px] mx-auto flex items-center justify-center">
+          <div class="hero-portrait-aura" aria-hidden="true"></div>
+          <div class="m4-live-portrait-stack relative z-10 w-full">
+            <img data-live-portrait="day" src="/media/img/hero-day.png" alt="Miguel Valdés — M4 Violin" width="1752"
+              height="2336" loading="eager" decoding="async" fetchpriority="high"
+              class="m4-live-portrait-img hero-portrait-day" />
+            <img data-live-portrait="night" src="/media/img/hero-night.png" alt="Miguel Valdés — M4 Violin"
+              width="1752" height="2336" loading="eager" decoding="async" fetchpriority="high" aria-hidden="true"
+              class="m4-live-portrait-img hero-portrait-night" />
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <h1 id="live-card-heading"
+            class="font-editorial font-normal tracking-[-0.02em] leading-[0.96] text-[2.15rem] sm:text-[2.35rem] text-[var(--text-primary)]">
+            <span data-brand-name class="block">M4 VIOLIN</span>
+            <span data-brand-signature
+              class="block italic font-normal text-[0.52em] tracking-[0.01em] leading-[1.25] text-[var(--accent-primary)] mt-1">
+              por Miguel Valdés
+            </span>
+          </h1>
+          <p data-brand-city class="mt-1.5 text-xs tracking-[0.03em] text-[var(--text-muted)]">
+            Ciudad del Carmen, Campeche
+          </p>
+        </div>
+      </section>
+
+      <!-- 1-Tap Conversion Actions (hydrated from site.config.json) -->
+      <nav aria-label="Acciones rápidas de contacto" class="space-y-2.5">
+        <a href="/m4violin.vcf" download="M4-Violin-Miguel-Valdes.vcf" data-live-vcard
+          class="btn-base btn-primary w-full min-h-[50px]">
+          <i class="ph-thin ph-user-plus text-lg shrink-0" aria-hidden="true"></i>
+          <span>Guardar contacto</span>
+        </a>
+
+        <a href="https://wa.me/528147951132" target="_blank" rel="noopener noreferrer" data-live-whatsapp
+          class="btn-base btn-glass w-full min-h-[50px]">
+          <i class="ph-thin ph-whatsapp-logo text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+          <span>Cotizar por WhatsApp</span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-3 pt-0.5">
+          <a href="/#repertorio" class="m4-live-shortcut liquid-glass">
+            <i class="ph-thin ph-music-notes text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+            <span>Repertorio</span>
+          </a>
+
+          <a href="/#paquetes" class="m4-live-shortcut liquid-glass">
+            <i class="ph-thin ph-cards text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+            <span>Paquetes</span>
+          </a>
+        </div>
+
+        <div class="pt-1 flex justify-center">
+          <a href="/" class="m4-live-site-link">
+            <span>Visitar m4violin.com</span>
+            <i class="ph-thin ph-arrow-up-right text-base text-[var(--accent-primary)]" aria-hidden="true"></i>
+          </a>
+        </div>
+      </nav>
     </main>
-  </body>
+
+    <!-- Bottom Socials, Email, Native Share & Copyright -->
+    <footer class="border-t border-[var(--border-subtle)] pt-5 space-y-4">
+      <!-- 4 Circular Social Buttons (48x48px, identical to main landing footer) -->
+      <div class="flex items-center justify-center gap-3" aria-label="Redes sociales de M4 Violin">
+        <a href="https://instagram.com/m4violin" target="_blank" rel="noopener noreferrer" data-contact-instagram
+          aria-label="Instagram de M4 Violin" title="Instagram" class="m4-footer-circle liquid-glass">
+          <i class="ph-thin ph-instagram-logo text-[1.35rem]" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://www.facebook.com/share/1GvmrgRMtF/" target="_blank" rel="noopener noreferrer"
+          data-contact-facebook aria-label="Facebook de M4 Violin" title="Facebook"
+          class="m4-footer-circle liquid-glass">
+          <i class="ph-thin ph-facebook-logo text-[1.35rem]" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://www.youtube.com/@m4violin" target="_blank" rel="noopener noreferrer" data-contact-youtube
+          aria-label="YouTube de M4 Violin" title="YouTube" class="m4-footer-circle liquid-glass">
+          <i class="ph-thin ph-youtube-logo text-[1.35rem]" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://tiktok.com/@m4violin" target="_blank" rel="noopener noreferrer" data-contact-tiktok
+          aria-label="TikTok de M4 Violin" title="TikTok" class="m4-footer-circle liquid-glass">
+          <i class="ph-thin ph-tiktok-logo text-[1.35rem]" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <!-- Direct Email Capsule + Share Card Trigger -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a href="mailto:miguelvlmusic@gmail.com" data-contact-email
+          aria-label="Enviar correo a miguelvlmusic@gmail.com" class="m4-footer-pill liquid-glass max-w-full">
+          <i class="ph-thin ph-envelope-simple text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+          <span data-contact-email-label class="truncate">miguelvlmusic@gmail.com</span>
+        </a>
+
+        <button type="button" data-live-share aria-live="polite" class="m4-footer-pill liquid-glass cursor-pointer">
+          <i data-live-share-icon class="ph-thin ph-share-network text-lg text-[var(--accent-primary)] shrink-0"
+            aria-hidden="true"></i>
+          <span data-live-share-label>Compartir tarjeta</span>
+        </button>
+      </div>
+
+      <p class="text-center text-xs text-[var(--text-muted)] tabular-nums">
+        © <span data-copyright-year>2026</span> <span data-brand-display>M4 Violin</span>
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/js/live.js"></script>
+</body>
+
 </html>

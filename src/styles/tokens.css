@@ -57,7 +57,7 @@
   --scrollbar-thumb: rgba(92, 80, 72, 0.28);
   --scrollbar-thumb-hover: rgba(154, 116, 50, 0.55);
 
-  /* Official Locked Typography — 05 · Luthier Francés (DESIGN.md §7) */
+  /* Official Locked Typography — Fraunces + Instrument Sans (DESIGN.md §7) */
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;

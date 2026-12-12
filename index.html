@@ -1,802 +1,578 @@
 <!doctype html>
 <html lang="es-MX" data-theme="day">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>M4 Violin · por Miguel Valdés — Violín de Concierto en Ciudad del Carmen</title>
-    <meta
-      name="description"
-      content="M4 Violin por Miguel Valdés — Violín acústico francés de 1910 y violín eléctrico profesional para bodas, galas y eventos corporativos en Ciudad del Carmen, Campeche."
-    />
 
-    <!-- Anti-FOUC Theme Detection (executes synchronously before first paint) -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('m4-theme');
-          var theme =
-            saved === 'day' || saved === 'night'
-              ? saved
-              : new Date().getHours() >= 6 && new Date().getHours() < 19
-                ? 'day'
-                : 'night';
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'day');
-          document.documentElement.style.colorScheme = 'light';
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M4 Violin · por Miguel Valdés — Violín de Concierto en Ciudad del Carmen</title>
+  <meta name="description"
+    content="M4 Violin por Miguel Valdés — Violín acústico de concierto y violín eléctrico profesional para bodas, galas y eventos corporativos en Ciudad del Carmen, Campeche." />
+  <meta name="theme-color" content="#F7F3EC" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href="https://m4violin.com/" />
+
+  <!-- OpenGraph (WhatsApp / Facebook / iMessage) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="M4 Violin" />
+  <meta property="og:url" content="https://m4violin.com/" />
+  <meta property="og:title" content="M4 Violin · por Miguel Valdés" />
+  <meta property="og:description"
+    content="Violín acústico de concierto y violín eléctrico profesional en vivo para bodas, galas y eventos privados en Ciudad del Carmen, Campeche." />
+  <meta property="og:image" content="https://m4violin.com/media/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="M4 Violin por Miguel Valdés — Violinista en Ciudad del Carmen" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="M4 Violin · por Miguel Valdés" />
+  <meta name="twitter:description"
+    content="Violín acústico de concierto y violín eléctrico profesional en vivo para bodas, galas y eventos privados en Ciudad del Carmen, Campeche." />
+  <meta name="twitter:image" content="https://m4violin.com/media/img/og-cover.jpg" />
+
+  <!-- Anti-FOUC Theme Detection (executes synchronously before first paint) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('m4-theme');
+        var theme =
+          saved === 'day' || saved === 'night'
+            ? saved
+            : new Date().getHours() >= 6 && new Date().getHours() < 19
+              ? 'day'
+              : 'night';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'night' ? '#0D0A0B' : '#F7F3EC');
         }
-      })();
-    </script>
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'day');
+        document.documentElement.style.colorScheme = 'light';
+      }
+    })();
+  </script>
 
-    <!-- Official Locked Typography: 05 · Luthier Francés (Fraunces + Instrument Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap"
-    />
-  </head>
+  <!-- Official Locked Typography: Fraunces + Instrument Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" />
 
-  <body class="relative antialiased selection:bg-[var(--selection-bg)] selection:text-[var(--selection-text)]">
-    <!-- Top 2px Champagne-Gold Scroll Progress String -->
-    <div class="scroll-progress-string" data-scroll-progress aria-hidden="true"></div>
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MusicGroup", "LocalBusiness"],
+      "name": "M4 Violin",
+      "alternateName": "M4 Violin por Miguel Valdés",
+      "description": "Violín acústico de concierto y violín eléctrico profesional en vivo para bodas, galas y eventos corporativos en Ciudad del Carmen, Campeche.",
+      "url": "https://m4violin.com/",
+      "image": "https://m4violin.com/media/img/og-cover.jpg",
+      "email": "miguelvlmusic@gmail.com",
+      "telephone": "+528147951132",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ciudad del Carmen",
+        "addressRegion": "Campeche",
+        "addressCountry": "MX"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Ciudad del Carmen, Campeche, MX"
+      },
+      "member": {
+        "@type": "Person",
+        "name": "Miguel Valdés",
+        "jobTitle": "Violinista de Concierto"
+      },
+      "sameAs": [
+        "https://instagram.com/m4violin",
+        "https://www.facebook.com/share/1GvmrgRMtF/",
+        "https://www.youtube.com/@m4violin",
+        "https://tiktok.com/@m4violin"
+      ]
+    }
+  </script>
+</head>
 
-    <!-- Ambient Light Color-Scrubbing (Warm Champagne -> Intimate Burgundy) -->
-    <div class="ambient-halo" aria-hidden="true">
-      <div class="ambient-halo-layer ambient-halo-warm" data-ambient-warm></div>
-      <div class="ambient-halo-layer ambient-halo-burgundy" data-ambient-burgundy></div>
-    </div>
+<body class="relative antialiased selection:bg-[var(--selection-bg)] selection:text-[var(--selection-text)]">
+  <!-- Top 2px Champagne-Gold Scroll Progress String -->
+  <div class="scroll-progress-string" data-scroll-progress aria-hidden="true"></div>
 
-    <!-- Mobile Drawer Backdrop -->
-    <div
-      data-mobile-backdrop
-      class="m4-mobile-backdrop fixed inset-0 z-30 bg-[var(--bg-canvas)]/65 backdrop-blur-sm md:hidden"
-      aria-hidden="true"
-    ></div>
+  <!-- Ambient Light Color-Scrubbing (Warm Champagne -> Intimate Burgundy) -->
+  <div class="ambient-halo" aria-hidden="true">
+    <div class="ambient-halo-layer ambient-halo-warm" data-ambient-warm></div>
+    <div class="ambient-halo-layer ambient-halo-burgundy" data-ambient-burgundy></div>
+  </div>
 
-    <!-- ===================================================================
+  <!-- Mobile Drawer Backdrop -->
+  <div data-mobile-backdrop
+    class="m4-mobile-backdrop fixed inset-0 z-30 bg-[var(--bg-canvas)]/65 backdrop-blur-sm md:hidden"
+    aria-hidden="true"></div>
+
+  <!-- ===================================================================
          SMART FLOATING NAVIGATION BAR (.liquid-glass)
          =================================================================== -->
-    <header
-      data-nav-shell
-      class="m4-nav-shell fixed top-0 inset-x-0 z-40 px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5 pointer-events-none"
-    >
-      <div class="max-w-5xl mx-auto pointer-events-auto relative">
-        <nav
-          aria-label="Navegación principal"
-          data-liquid-glass
-          class="m4-nav-capsule liquid-glass rounded-full px-4 sm:px-5 lg:px-6 py-2.5 flex items-center justify-between gap-3"
-        >
-          <!-- Left: Textual Wordmark -->
-          <a
-            href="#inicio"
-            data-scroll-link
-            class="inline-flex items-center gap-2 focus-visible:rounded-full shrink-0"
-            aria-label="M4 Violin, volver al inicio"
-          >
-            <span
-              data-brand-name
-              class="font-editorial text-base sm:text-lg tracking-[0.15em] uppercase text-[var(--text-primary)] whitespace-nowrap"
-            >
-              M4 VIOLIN
+  <header data-nav-shell class="m4-nav-shell fixed top-0 z-40 sm:px-6 lg:px-10 pt-3 sm:pt-5 pointer-events-none">
+    <div class="w-full max-w-5xl mx-auto pointer-events-auto relative min-w-0">
+      <nav aria-label="Navegación principal"
+        class="m4-nav-capsule liquid-glass rounded-full px-3.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+        <!-- Left: Textual Wordmark -->
+        <a href="#inicio" data-scroll-link class="inline-flex items-center gap-2 focus-visible:rounded-full min-w-0"
+          aria-label="M4 Violin, volver al inicio">
+          <span data-brand-name
+            class="font-editorial text-[0.9375rem] sm:text-lg tracking-[0.12em] sm:tracking-[0.15em] uppercase text-[var(--text-primary)] whitespace-nowrap truncate">
+            M4 VIOLIN
+          </span>
+        </a>
+
+        <!-- Center: Desktop Anchor Links with Scroll Spy -->
+        <ul class="hidden md:flex items-center gap-1 lg:gap-2 min-w-0" role="list">
+          <li>
+            <a href="#inicio" data-nav-link="inicio" data-scroll-link class="m4-nav-link is-active">
+              Inicio
+            </a>
+          </li>
+          <li>
+            <a href="#repertorio" data-nav-link="repertorio" data-scroll-link class="m4-nav-link">
+              Repertorio
+            </a>
+          </li>
+          <li>
+            <a href="#escenarios" data-nav-link="escenarios" data-scroll-link class="m4-nav-link">
+              Escenarios
+            </a>
+          </li>
+          <li>
+            <a href="#paquetes" data-nav-link="paquetes" data-scroll-link class="m4-nav-link">
+              Paquetes
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right: Theme Switcher + Mobile Menu Trigger -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
+          <!-- Dual Theme Toggle (Día · Champagne ⇄ Noche · Borgoña) -->
+          <button type="button" data-nav-theme-toggle aria-pressed="false"
+            aria-label="Cambiar entre Día Champagne y Noche Borgoña"
+            class="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[40px] min-w-[40px] px-2.5 sm:px-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] active:scale-[0.98] transition cursor-pointer shrink-0">
+            <i data-theme-icon class="ph-thin ph-sun text-base text-[var(--accent-primary)]" aria-hidden="true"></i>
+            <span data-theme-label class="hidden lg:inline whitespace-nowrap tracking-[0.02em]">
+              Día · Champagne
             </span>
-          </a>
+            <span data-theme-short-label class="lg:hidden whitespace-nowrap tracking-[0.02em]">
+              Día
+            </span>
+          </button>
 
-          <!-- Center: Desktop Anchor Links with Scroll Spy -->
-          <ul class="hidden md:flex items-center gap-1 lg:gap-2" role="list">
-            <li>
-              <a href="#inicio" data-nav-link="inicio" data-scroll-link class="m4-nav-link is-active">
-                Inicio
-              </a>
-            </li>
-            <li>
-              <a href="#repertorio" data-nav-link="repertorio" data-scroll-link class="m4-nav-link">
-                Repertorio
-              </a>
-            </li>
-            <li>
-              <a href="#escenarios" data-nav-link="escenarios" data-scroll-link class="m4-nav-link">
-                Escenarios
-              </a>
-            </li>
-            <li>
-              <a href="#paquetes" data-nav-link="paquetes" data-scroll-link class="m4-nav-link">
-                Paquetes
-              </a>
-            </li>
-          </ul>
+          <!-- Mobile Hamburger Button -->
+          <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-controls="m4-mobile-menu"
+            aria-label="Abrir menú de navegación"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] active:scale-[0.97] transition cursor-pointer shrink-0">
+            <i data-mobile-menu-icon class="ph-thin ph-list text-xl" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
 
-          <!-- Right: Theme Switcher + Mobile Menu Trigger -->
-          <div class="flex items-center gap-2 shrink-0">
-            <!-- Dual Theme Toggle (Día · Champagne ⇄ Noche · Borgoña) -->
-            <button
-              type="button"
-              data-nav-theme-toggle
-              aria-pressed="false"
-              aria-label="Cambiar entre Día Champagne y Noche Borgoña"
-              class="inline-flex items-center justify-center gap-2 min-h-[40px] min-w-[40px] px-3 sm:px-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] active:scale-[0.98] transition cursor-pointer"
-            >
-              <i
-                data-theme-icon
-                class="ph-thin ph-sun text-base text-[var(--accent-primary)]"
-                aria-hidden="true"
-              ></i>
-              <span data-theme-label class="hidden lg:inline whitespace-nowrap tracking-[0.02em]">
-                Día · Champagne
-              </span>
-              <span data-theme-short-label class="lg:hidden whitespace-nowrap tracking-[0.02em]">
-                Día
-              </span>
-            </button>
+      <!-- Accessible Mobile Liquid-Glass Navigation Panel -->
+      <div id="m4-mobile-menu" data-mobile-menu aria-hidden="true"
+        class="m4-mobile-drawer md:hidden mt-2.5 liquid-glass rounded-3xl px-6 py-5">
+        <ul class="divide-y divide-[var(--border-subtle)]" role="list">
+          <li>
+            <a href="#inicio" data-nav-link="inicio" data-scroll-link class="m4-mobile-link is-active">
+              <span>Inicio</span>
+              <span class="m4-mobile-dot" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#repertorio" data-nav-link="repertorio" data-scroll-link class="m4-mobile-link">
+              <span>Repertorio</span>
+              <span class="m4-mobile-dot" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#escenarios" data-nav-link="escenarios" data-scroll-link class="m4-mobile-link">
+              <span>Escenarios</span>
+              <span class="m4-mobile-dot" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#paquetes" data-nav-link="paquetes" data-scroll-link class="m4-mobile-link">
+              <span>Paquetes</span>
+              <span class="m4-mobile-dot" aria-hidden="true"></span>
+            </a>
+          </li>
+        </ul>
 
-            <!-- Mobile Hamburger Button -->
-            <button
-              type="button"
-              data-mobile-menu-toggle
-              aria-expanded="false"
-              aria-controls="m4-mobile-menu"
-              aria-label="Abrir menú de navegación"
-              class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] active:scale-[0.97] transition cursor-pointer"
-            >
-              <i data-mobile-menu-icon class="ph-thin ph-list text-xl" aria-hidden="true"></i>
-            </button>
-          </div>
-        </nav>
-
-        <!-- Accessible Mobile Liquid-Glass Navigation Panel -->
         <div
-          id="m4-mobile-menu"
-          data-mobile-menu
-          aria-hidden="true"
-          class="m4-mobile-drawer md:hidden mt-2.5 liquid-glass rounded-3xl px-6 py-5"
-        >
-          <ul class="divide-y divide-[var(--border-subtle)]" role="list">
-            <li>
-              <a href="#inicio" data-nav-link="inicio" data-scroll-link class="m4-mobile-link is-active">
-                <span>Inicio</span>
-                <span class="m4-mobile-dot" aria-hidden="true"></span>
-              </a>
-            </li>
-            <li>
-              <a href="#repertorio" data-nav-link="repertorio" data-scroll-link class="m4-mobile-link">
-                <span>Repertorio</span>
-                <span class="m4-mobile-dot" aria-hidden="true"></span>
-              </a>
-            </li>
-            <li>
-              <a href="#escenarios" data-nav-link="escenarios" data-scroll-link class="m4-mobile-link">
-                <span>Escenarios</span>
-                <span class="m4-mobile-dot" aria-hidden="true"></span>
-              </a>
-            </li>
-            <li>
-              <a href="#paquetes" data-nav-link="paquetes" data-scroll-link class="m4-mobile-link">
-                <span>Paquetes</span>
-                <span class="m4-mobile-dot" aria-hidden="true"></span>
-              </a>
-            </li>
-          </ul>
+          class="mt-4 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+          <span data-theme-label class="tracking-[0.04em]">Día · Champagne</span>
+          <span data-brand-city class="text-[var(--text-muted)]">Ciudad del Carmen, Campeche</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-          <div class="mt-4 pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
-            <span data-theme-label class="tracking-[0.04em]">Día · Champagne</span>
-            <span data-brand-city class="text-[var(--text-muted)]">Ciudad del Carmen, Campeche</span>
+  <main class="relative z-10">
+    <!-- =================================================================
+           SECTION 1: EDITORIAL MAGAZINE-COVER HERO + DUAL PORTRAIT STAGE
+           ================================================================= -->
+    <section id="inicio" aria-labelledby="hero-heading"
+      class="relative lg:min-h-[92svh] flex flex-col justify-start lg:flex-row lg:items-center overflow-x-clip max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-[5.65rem] pb-3 sm:pt-24 sm:pb-6 lg:pt-24 lg:pb-8">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-center">
+        <!-- Left Editorial Column (~58% = 7 cols) -->
+        <div class="lg:col-span-7 min-w-0">
+          <h1 id="hero-heading" data-hero-split-title
+            class="font-editorial font-normal tracking-[-0.025em] leading-[0.94] text-[clamp(2.55rem,10.2vw,5.75rem)] text-[var(--text-primary)]">
+            <span data-brand-name class="block">M4 VIOLIN</span>
+            <span data-brand-signature
+              class="block italic font-normal text-[0.44em] lg:text-[0.42em] tracking-[0.01em] leading-[1.25] text-[var(--accent-primary)] mt-1.5 sm:mt-2.5">
+              por Miguel Valdés
+            </span>
+          </h1>
+
+          <p data-theme-subtitle data-hero-split-subtitle
+            class="mt-3 lg:mt-5 max-w-[48ch] text-[0.9375rem] sm:text-lg lg:text-[1.1875rem] leading-[1.52] sm:leading-[1.62] text-[var(--text-secondary)]">
+            Luz, tradición y elegancia para ceremonias, recepciones y celebraciones de día.
+          </p>
+
+          <!-- Discreet Integrated Trajectory Note -->
+          <div data-hero-fade
+            class="mt-3 lg:mt-5 flex items-center gap-2.5 text-xs sm:text-[0.8125rem] tracking-[0.03em] text-[var(--text-secondary)]">
+            <span class="block w-5 h-px bg-[var(--border-strong)]" aria-hidden="true"></span>
+            <span data-brand-events class="font-medium text-[var(--text-primary)] tabular-nums">
+              +200 eventos
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Editorial Dual Portrait Stage (~42% = 5 cols, Día ⇄ Noche View Transitions Sync) -->
+        <div data-hero-stage-entry
+          class="lg:col-span-5 min-w-0 hero-portrait-stage relative flex items-center justify-center mt-1 sm:mt-2 lg:mt-0">
+          <div data-hero-portrait-frame
+            class="hero-portrait-frame relative w-full max-w-[330px] sm:max-w-[390px] lg:max-w-[475px] mx-auto flex items-center justify-center">
+            <!-- Subtle Ambient Radial Aura (Warm Champagne in Day, Soft Burgundy/Gold in Night) -->
+            <div class="hero-portrait-aura" aria-hidden="true"></div>
+
+            <!-- Scroll Parallax Layer (subtle vertical glide + 1 -> 1.03 scale, zero harsh rotation) -->
+            <div data-hero-portrait-layer class="hero-portrait-stack relative z-10 w-full">
+              <img data-hero-portrait="day" src="/media/img/hero-day.png" alt="Miguel Valdés — M4 Violin" width="1752"
+                height="2336" loading="eager" decoding="async" fetchpriority="high"
+                class="hero-portrait-img hero-portrait-day" />
+              <img data-hero-portrait="night" src="/media/img/hero-night.png" alt="Miguel Valdés — M4 Violin"
+                width="1752" height="2336" loading="eager" decoding="async" fetchpriority="high" aria-hidden="true"
+                class="hero-portrait-img hero-portrait-night" />
+            </div>
           </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main class="relative z-10">
-      <!-- =================================================================
-           SECTION 1: ASYMMETRIC EDITORIAL HERO + 3D VIOLIN STAGE (100svh)
-           ================================================================= -->
-      <section
-        id="inicio"
-        aria-labelledby="hero-heading"
-        class="relative min-h-[100svh] flex items-center overflow-x-clip max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-28 lg:pb-12"
-      >
-        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          <!-- Left Editorial Column (~58% = 7 cols) -->
-          <div class="lg:col-span-7 space-y-7 sm:space-y-8">
-            <p
-              data-hero-micro
-              data-hero-city-tag
-              class="type-micro text-[var(--accent-primary)]"
-            >
-              CIUDAD DEL CARMEN · VIOLÍN DE CONCIERTO
-            </p>
-
-            <h1
-              id="hero-heading"
-              data-hero-split-title
-              class="font-editorial font-normal tracking-[-0.025em] leading-[0.94] text-[clamp(3.25rem,8.4vw,5.85rem)] text-[var(--text-primary)]"
-            >
-              <span data-brand-name class="block">M4 VIOLIN</span>
-              <span
-                data-brand-signature
-                class="block italic font-normal text-[0.42em] tracking-[0.01em] leading-[1.35] text-[var(--accent-primary)] mt-2.5 sm:mt-3"
-              >
-                por Miguel Valdés
-              </span>
-            </h1>
-
-            <p
-              data-theme-subtitle
-              data-hero-split-subtitle
-              class="max-w-[50ch] text-base sm:text-lg lg:text-[1.1875rem] leading-[1.65] text-[var(--text-secondary)]"
-            >
-              Luz, tradición y elegancia para ceremonias, recepciones y celebraciones de día.
-            </p>
-
-            <!-- Hierarchical CTAs -->
-            <div data-hero-fade class="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1">
-              <a href="#repertorio" data-scroll-link class="btn-base btn-primary">
-                <i class="ph-thin ph-music-notes text-base" aria-hidden="true"></i>
-                <span>Explorar repertorio</span>
-              </a>
-
-              <a href="#paquetes" data-scroll-link class="btn-base btn-glass">
-                <span>Ver paquetes</span>
-                <i class="ph-thin ph-arrow-down text-base text-[var(--accent-primary)]" aria-hidden="true"></i>
-              </a>
-            </div>
-
-            <!-- Quiet Authority Footer -->
-            <div
-              data-hero-fade
-              class="pt-6 sm:pt-8 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[0.8125rem] text-[var(--text-secondary)]"
-            >
-              <span class="inline-flex items-center gap-2 font-medium text-[var(--text-primary)] tabular-nums">
-                <i class="ph-thin ph-sparkle text-sm text-[var(--accent-primary)]" aria-hidden="true"></i>
-                <span data-brand-events>+200 eventos</span>
-              </span>
-              <span class="text-[var(--border-strong)]" aria-hidden="true">·</span>
-              <span data-brand-instruments>Violín francés de 1910 &amp; Eléctrico</span>
-            </div>
-          </div>
-
-          <!-- Right 3D Violin Visual Stage (~42% = 5 cols) -->
-          <div
-            data-violin-stage-entry
-            class="lg:col-span-5 violin-stage-perspective relative flex items-center justify-center min-h-[370px] sm:min-h-[460px] lg:min-h-[560px]"
-          >
-            <div data-violin-tilt class="violin-tilt-frame relative w-full max-w-[380px] lg:max-w-[440px] flex items-center justify-center">
-              <!-- Subtle ambient aura behind instrument -->
-              <div class="violin-aura" aria-hidden="true"></div>
-
-              <!-- Real PNG 3D Composition (violin-1910.png + independent arco.png) -->
-              <div
-                data-violin-real-stage
-                class="relative w-full flex items-center justify-center py-4"
-              >
-                <div data-violin-scroll-layer class="relative z-10 flex items-center justify-center">
-                  <img
-                    data-violin-img
-                    src="/media/img/violin-1910.png"
-                    alt="Violín acústico francés Mirecourt de 1910 de M4 Violin"
-                    width="248"
-                    height="720"
-                    decoding="async"
-                    fetchpriority="high"
-                    class="violin-instrument-img h-[330px] sm:h-[430px] lg:h-[520px] w-auto object-contain"
-                  />
-                </div>
-
-                <!-- Independent Bow Layer for Counter-Motion on Scroll -->
-                <div data-bow-scroll-layer class="violin-bow-layer z-20">
-                  <img
-                    data-bow-img
-                    src="/media/img/arco.png"
-                    alt=""
-                    aria-hidden="true"
-                    width="1087"
-                    height="1087"
-                    decoding="async"
-                    class="violin-bow-img w-[320px] sm:w-[410px] lg:w-[480px] max-w-none h-auto object-contain opacity-95"
-                  />
-                </div>
-
-                <!-- Quiet Heritage Tag -->
-                <p
-                  class="pointer-events-none absolute -bottom-2 right-2 sm:right-4 z-30 flex items-center gap-2.5 text-xs text-[var(--text-muted)]"
-                >
-                  <span class="block w-6 h-px bg-[var(--border-strong)]" aria-hidden="true"></span>
-                  <span class="font-editorial italic text-sm text-[var(--accent-primary)]">Mirecourt · 1910</span>
-                </p>
-              </div>
-
-              <!-- Automatic Luxury SVG Fallback (shown seamlessly if violin-1910.png is unavailable) -->
-              <div
-                data-violin-fallback
-                class="hidden relative w-full flex flex-col items-center justify-center py-8"
-              >
-                <svg
-                  viewBox="0 0 220 520"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-[340px] sm:h-[420px] lg:h-[480px] w-auto text-[var(--accent-primary)]"
-                  role="img"
-                  aria-label="Silueta minimalista de violín francés Mirecourt 1910"
-                >
-                  <!-- Scroll & Pegbox -->
-                  <path
-                    d="M110 22 C102 22 98 28 100 35 C102 42 114 42 117 34 C120 24 111 16 104 20 M103 44 L101 88 M117 44 L119 88"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                  />
-                  <!-- Pegs -->
-                  <line x1="82" y1="54" x2="101" y2="56" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
-                  <line x1="119" y1="62" x2="138" y2="60" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
-                  <line x1="84" y1="74" x2="101" y2="75" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
-                  <line x1="119" y1="80" x2="136" y2="78" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
-                  <!-- Fingerboard -->
-                  <path
-                    d="M102 88 L98 292 L122 292 L118 88 Z"
-                    stroke="currentColor"
-                    stroke-width="0.9"
-                    stroke-opacity="0.72"
-                  />
-                  <!-- Violin Body Contour -->
-                  <path
-                    d="M102 184 C72 186 48 214 52 252 C55 278 72 288 78 300 C82 310 74 328 60 338 C42 352 34 388 42 424 C50 462 78 486 110 486 C142 486 170 462 178 424 C186 388 178 352 160 338 C146 328 138 310 142 300 C148 288 165 278 168 252 C172 214 148 186 118 184"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                  />
-                  <!-- F-holes -->
-                  <path
-                    d="M84 316 C78 326 78 356 72 368"
-                    stroke="currentColor"
-                    stroke-width="0.9"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M136 316 C142 326 142 356 148 368"
-                    stroke="currentColor"
-                    stroke-width="0.9"
-                    stroke-linecap="round"
-                  />
-                  <!-- Bridge & 4 Fine Strings -->
-                  <line x1="94" y1="354" x2="126" y2="354" stroke="currentColor" stroke-width="1" />
-                  <line x1="104" y1="88" x2="102" y2="412" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.7" />
-                  <line x1="108" y1="88" x2="107" y2="412" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.7" />
-                  <line x1="112" y1="88" x2="113" y2="412" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.7" />
-                  <line x1="116" y1="88" x2="118" y2="412" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.7" />
-                  <!-- Tailpiece -->
-                  <path
-                    d="M99 412 L121 412 L114 474 L106 474 Z"
-                    stroke="currentColor"
-                    stroke-width="0.9"
-                    stroke-opacity="0.8"
-                  />
-                </svg>
-                <p class="mt-4 font-editorial italic text-sm tracking-[0.06em] text-[var(--accent-primary)]">
-                  Mirecourt · 1910
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           BRAND SIGNATURE: LAS 4 CUERDAS VIVAS (DrawSVG + Pizzicato)
-           ================================================================= -->
-      <section
-        data-living-strings
-        aria-label="Las cuatro cuerdas del violín: Sol, Re, La, Mi — interactivas al cruzar el puntero"
-        class="living-strings-band py-10 sm:py-14 lg:py-16"
-      >
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-1">
-          <div class="flex items-center justify-between pb-3 text-[10px] uppercase tracking-[0.22em] text-[var(--text-muted)]">
-            <span>Afinación de Concierto</span>
-            <span class="hidden sm:inline">Cruza o desliza sobre las cuerdas</span>
-          </div>
-
-          <div class="space-y-0.5">
-            <!-- String 1: SOL -->
-            <div data-string-row class="living-string-row">
-              <span data-string-note class="type-micro text-[var(--accent-primary)] select-none">SOL</span>
-              <div data-string-hit class="living-string-hit">
-                <svg class="living-string-svg" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
-                  <path data-string-path class="living-string-path" d="M 0 28 Q 500 28 1000 28" />
-                </svg>
-              </div>
-            </div>
-
-            <!-- String 2: RE -->
-            <div data-string-row class="living-string-row">
-              <span data-string-note class="type-micro text-[var(--accent-primary)] select-none">RE</span>
-              <div data-string-hit class="living-string-hit">
-                <svg class="living-string-svg" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
-                  <path data-string-path class="living-string-path" d="M 0 28 Q 500 28 1000 28" />
-                </svg>
-              </div>
-            </div>
-
-            <!-- String 3: LA -->
-            <div data-string-row class="living-string-row">
-              <span data-string-note class="type-micro text-[var(--accent-primary)] select-none">LA</span>
-              <div data-string-hit class="living-string-hit">
-                <svg class="living-string-svg" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
-                  <path data-string-path class="living-string-path" d="M 0 28 Q 500 28 1000 28" />
-                </svg>
-              </div>
-            </div>
-
-            <!-- String 4: MI -->
-            <div data-string-row class="living-string-row">
-              <span data-string-note class="type-micro text-[var(--accent-primary)] select-none">MI</span>
-              <div data-string-hit class="living-string-hit">
-                <svg class="living-string-svg" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
-                  <path data-string-path class="living-string-path" d="M 0 28 Q 500 28 1000 28" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
+    <!-- =================================================================
            SECTION 2: INTERACTIVE REPERTOIRE ENGINE (113 WORKS + GSAP FLIP)
            ================================================================= -->
-      <section
-        id="repertorio"
-        aria-labelledby="repertorio-heading"
-        class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28"
-      >
-        <div class="border-t border-[var(--border-subtle)] pt-12 sm:pt-16 space-y-8 sm:space-y-10">
-          <!-- Editorial Concert-Program Header -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
-            <div class="lg:col-span-7 space-y-3">
-              <p class="type-micro text-[var(--accent-primary)]">
-                REPERTORIO EN VIVO · <span data-rep-total-count>113</span> OBRAS
-              </p>
-              <h2
-                id="repertorio-heading"
-                class="font-editorial font-normal text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)] text-balance"
-              >
-                Diseña la banda sonora de tu evento
-              </h2>
-            </div>
+    <section id="repertorio" aria-labelledby="repertorio-heading"
+      class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-16 sm:pt-10 sm:pb-24 lg:pt-12 lg:pb-28">
+      <div class="border-t border-[var(--border-subtle)] pt-8 sm:pt-10 space-y-6 sm:space-y-8">
+        <!-- Editorial Concert-Program Header (Sobriedad Anti-IA: solo titular limpio) -->
+        <div>
+          <h2 id="repertorio-heading"
+            class="font-editorial font-normal text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)]">
+            Repertorio
+          </h2>
+        </div>
 
-            <div class="lg:col-span-5">
-              <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] max-w-[52ch]">
-                Explora por atmósfera o género, selecciona tus piezas favoritas con un toque y envía tu
-                programa personalizado directamente por WhatsApp.
-              </p>
-            </div>
+        <!-- Discreet Shared URL Program Notice (?p=...) -->
+        <div data-rep-shared-banner role="status" aria-live="polite"
+          class="hidden liquid-glass rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <i class="ph-thin ph-music-notes text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+            <p data-rep-shared-text class="text-xs sm:text-sm font-medium text-[var(--text-primary)] truncate">
+              Programa compartido cargado
+            </p>
           </div>
 
-          <!-- Discreet Shared URL Program Notice (?p=...) -->
-          <div
-            data-rep-shared-banner
-            role="status"
-            aria-live="polite"
-            class="hidden liquid-glass rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
-          >
-            <div class="flex items-center gap-2.5 min-w-0">
-              <i class="ph-thin ph-sparkle text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
-              <p data-rep-shared-text class="text-xs sm:text-sm font-medium text-[var(--text-primary)] truncate">
-                Programa compartido cargado
-              </p>
-            </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-rep-shared-open
+              class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition cursor-pointer">
+              <span>Ver o editar programa</span>
+              <i class="ph-thin ph-arrow-up-right text-sm text-[var(--accent-primary)]" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-rep-shared-dismiss aria-label="Ocultar aviso de programa compartido"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+              <i class="ph-thin ph-x text-base" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
 
-            <div class="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                data-rep-shared-open
-                class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition cursor-pointer"
-              >
-                <span>Ver o editar programa</span>
-                <i class="ph-thin ph-arrow-up-right text-sm text-[var(--accent-primary)]" aria-hidden="true"></i>
-              </button>
-              <button
-                type="button"
-                data-rep-shared-dismiss
-                aria-label="Ocultar aviso de programa compartido"
-                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
-              >
+        <!-- Compact Control Panel (.liquid-glass) -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-6 space-y-4 min-w-0">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 min-w-0">
+            <!-- Instant Accent-Insensitive Search -->
+            <div class="md:col-span-8 relative min-w-0">
+              <label for="m4-rep-search" class="sr-only">
+                Buscar obra por título, artista o código
+              </label>
+              <i class="ph-thin ph-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-[var(--text-muted)]"
+                aria-hidden="true"></i>
+              <input id="m4-rep-search" type="search" data-rep-search autocomplete="off" spellcheck="false"
+                placeholder="Buscar por título, artista o código (ej. Canon, Luis Miguel, C01)…"
+                class="rep-control-input pl-11 pr-11" />
+              <button type="button" data-rep-search-clear aria-label="Limpiar texto de búsqueda"
+                class="hidden absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
                 <i class="ph-thin ph-x text-base" aria-hidden="true"></i>
               </button>
             </div>
-          </div>
 
-          <!-- Compact Control Panel (.liquid-glass) -->
-          <div class="liquid-glass rounded-3xl p-4 sm:p-6 space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-              <!-- Instant Accent-Insensitive Search -->
-              <div class="md:col-span-8 relative">
-                <label for="m4-rep-search" class="sr-only">
-                  Buscar obra por título, artista o código
-                </label>
-                <i
-                  class="ph-thin ph-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-[var(--text-muted)]"
-                  aria-hidden="true"
-                ></i>
-                <input
-                  id="m4-rep-search"
-                  type="search"
-                  data-rep-search
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="Buscar por título, artista o código (ej. Canon, Luis Miguel, C01)…"
-                  class="rep-control-input pl-11 pr-11"
-                />
-                <button
-                  type="button"
-                  data-rep-search-clear
-                  aria-label="Limpiar texto de búsqueda"
-                  class="hidden absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
-                >
-                  <i class="ph-thin ph-x text-base" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Dynamic Genre Selector -->
-              <div class="md:col-span-4 relative">
-                <label for="m4-rep-genre" class="sr-only">Filtrar por género musical</label>
-                <i
-                  class="ph-thin ph-sliders-horizontal pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-[var(--accent-primary)]"
-                  aria-hidden="true"
-                ></i>
-                <select
-                  id="m4-rep-genre"
-                  data-rep-genre
-                  class="rep-control-input appearance-none pl-10 pr-10 cursor-pointer"
-                >
-                  <option value="all">Todos los géneros</option>
-                </select>
-                <i
-                  class="ph-thin ph-caret-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-[var(--text-secondary)]"
-                  aria-hidden="true"
-                ></i>
-              </div>
-            </div>
-
-            <!-- Horizontal Scrollable Moment Pills + Results Counter -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
-              <div
-                data-rep-moments
-                role="group"
-                aria-label="Filtrar por momento del evento"
-                class="rep-moments-scroll"
-              ></div>
-
-              <div class="flex items-center justify-between lg:justify-end gap-4 text-xs text-[var(--text-secondary)] shrink-0">
-                <p data-rep-counter aria-live="polite" class="tabular-nums">
-                  Mostrando 18 de 113 obras
-                </p>
-                <button
-                  type="button"
-                  data-rep-reset
-                  class="hidden inline-flex items-center gap-1.5 font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
-                >
-                  <i class="ph-thin ph-x text-xs" aria-hidden="true"></i>
-                  <span>Limpiar filtros</span>
-                </button>
-              </div>
+            <!-- Dynamic Genre Selector -->
+            <div class="md:col-span-4 relative min-w-0">
+              <label for="m4-rep-genre" class="sr-only">Filtrar por género musical</label>
+              <i class="ph-thin ph-sliders-horizontal pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-[var(--accent-primary)]"
+                aria-hidden="true"></i>
+              <select id="m4-rep-genre" data-rep-genre
+                class="rep-control-input appearance-none pl-10 pr-10 cursor-pointer">
+                <option value="all">Todos los géneros</option>
+              </select>
+              <i class="ph-thin ph-caret-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-[var(--text-secondary)]"
+                aria-hidden="true"></i>
             </div>
           </div>
 
-          <!-- Load Error Fallback -->
-          <div
-            data-rep-error
-            role="alert"
-            class="hidden rounded-2xl border border-[var(--accent-secondary)] bg-[var(--bg-surface-elevated)] px-5 py-4 text-sm text-[var(--text-primary)]"
-          ></div>
+          <!-- Horizontal Scrollable Moment Pills + Results Counter -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 min-w-0">
+            <div data-rep-moments role="group" aria-label="Filtrar por momento del evento"
+              class="rep-moments-scroll min-w-0"></div>
 
-          <!-- Editorial Concert-Program Song List -->
-          <div>
-            <ul
-              data-rep-list
-              aria-label="Catálogo de obras musicales"
-              class="space-y-0"
-            ></ul>
-
-            <!-- Empty Search / Filter State -->
             <div
-              data-rep-empty
-              class="hidden py-14 px-6 text-center rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/50 space-y-4"
-            >
-              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] text-[var(--accent-primary)] mx-auto">
-                <i class="ph-thin ph-music-note text-2xl" aria-hidden="true"></i>
-              </span>
-              <div class="space-y-1.5 max-w-md mx-auto">
-                <p class="font-editorial text-xl text-[var(--text-primary)]">
-                  No encontramos coincidencias con esos filtros
-                </p>
-                <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Prueba con otro término o restablece los filtros. Si tienes una pieza especial fuera de
-                  catálogo, también podemos contemplarla en tu cotización.
-                </p>
-              </div>
-              <div class="pt-1">
-                <button type="button" data-rep-empty-reset class="btn-base btn-glass text-xs">
-                  <span>Limpiar filtros y ver catálogo</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Expand / Collapse Full 113-Work Catalog Button -->
-            <div data-rep-expand-wrap class="hidden pt-8 flex justify-center">
-              <button
-                type="button"
-                data-rep-expand-btn
-                class="btn-base btn-glass text-xs sm:text-sm"
-              >
-                <i class="ph-thin ph-playlist text-base text-[var(--accent-primary)]" aria-hidden="true"></i>
-                <span data-rep-expand-label>Explorar el catálogo completo</span>
+              class="flex items-center justify-between lg:justify-end gap-4 text-xs text-[var(--text-secondary)] shrink-0">
+              <p data-rep-counter aria-live="polite" class="tabular-nums">
+                Mostrando 7 de 113 obras
+              </p>
+              <button type="button" data-rep-reset
+                class="hidden inline-flex items-center gap-1.5 font-medium text-[var(--accent-primary)] hover:underline cursor-pointer">
+                <i class="ph-thin ph-x text-xs" aria-hidden="true"></i>
+                <span>Limpiar filtros</span>
               </button>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- =================================================================
+        <!-- Load Error Fallback -->
+        <div data-rep-error role="alert"
+          class="hidden rounded-2xl border border-[var(--accent-secondary)] bg-[var(--bg-surface-elevated)] px-5 py-4 text-sm text-[var(--text-primary)]">
+        </div>
+
+        <!-- Editorial Concert-Program Song List -->
+        <div class="w-full min-w-0">
+          <ul data-rep-list aria-label="Catálogo de obras musicales" class="w-full space-y-0"></ul>
+
+          <!-- Empty Search / Filter State -->
+          <div data-rep-empty
+            class="hidden py-14 px-6 text-center rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/50 space-y-4">
+            <span
+              class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] text-[var(--accent-primary)] mx-auto">
+              <i class="ph-thin ph-music-note text-2xl" aria-hidden="true"></i>
+            </span>
+            <div class="space-y-1.5 max-w-md mx-auto">
+              <p class="font-editorial text-xl text-[var(--text-primary)]">
+                No encontramos coincidencias con esos filtros
+              </p>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                Prueba con otro término o restablece los filtros. Si tienes una pieza especial fuera de
+                catálogo, también podemos contemplarla en tu cotización.
+              </p>
+            </div>
+            <div class="pt-1">
+              <button type="button" data-rep-empty-reset class="btn-base btn-glass text-xs">
+                <span>Limpiar filtros y ver catálogo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Expand / Collapse Full 113-Work Catalog Button -->
+          <div data-rep-expand-wrap class="hidden pt-6 flex justify-center">
+            <button type="button" data-rep-expand-btn class="btn-base btn-glass text-xs sm:text-sm">
+              <i class="ph-thin ph-playlist text-base text-[var(--accent-primary)]" aria-hidden="true"></i>
+              <span data-rep-expand-label>Explorar el catálogo completo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
            SECTION 3: ESCENARIOS EN VIVO — ALBUM FAN COLLAGE & VIDEO REELS
            ================================================================= -->
-      <section
-        id="escenarios"
-        aria-labelledby="escenarios-anchor-title"
-        class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24"
-      >
-        <div class="border-t border-[var(--border-subtle)] pt-12 sm:pt-16 space-y-14 sm:space-y-20">
-          <!-- BLOCK 1: Central Compact 5-Card Album Fan Collage + Lightbox Trigger -->
-          <div class="flex flex-col items-center text-center space-y-6 sm:space-y-7">
-            <div class="space-y-2.5 max-w-2xl mx-auto">
-              <p data-gallery-eyebrow class="type-micro text-[var(--accent-primary)]">
-                GALERÍA EN VIVO
-              </p>
-              <h2
-                id="escenarios-anchor-title"
-                data-gallery-title
-                class="font-editorial font-normal text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)] text-balance"
-              >
-                Momentos que resuenan
-              </h2>
-              <p
-                data-gallery-subtitle
-                class="text-sm sm:text-base text-[var(--text-secondary)] max-w-[58ch] mx-auto"
-              >
-                Un vistazo a ceremonias, galas y veladas privadas en Ciudad del Carmen.
-              </p>
-            </div>
+    <section id="escenarios" aria-labelledby="escenarios-anchor-title"
+      class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-4 sm:pt-20 sm:pb-7 lg:pt-24 lg:pb-8">
+      <div class="border-t border-[var(--border-subtle)] pt-12 sm:pt-16 space-y-14 sm:space-y-20">
+        <!-- BLOCK 1: Central Compact 5-Card Album Fan Collage + Lightbox Trigger -->
+        <div class="flex flex-col items-center text-center space-y-6 sm:space-y-7">
+          <h2 id="escenarios-anchor-title" data-gallery-title
+            class="font-editorial font-normal text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)] text-balance">
+            Momentos que resuenan
+          </h2>
 
-            <!-- Interactive 5-Card Vertical Fan Deck + Warm Diffused Sunlight / Stage Aura -->
-            <div
-              data-gallery-fan-wrap
-              data-gallery-open
-              role="button"
-              tabindex="0"
-              aria-haspopup="dialog"
-              aria-controls="m4-gallery-lightbox"
-              aria-label="Abrir galería de álbumes fotográficos en pantalla completa"
-              class="m4-fan-stage-wrap"
-            >
-              <div class="m4-fan-sunlight-aura" aria-hidden="true"></div>
-              <div class="m4-fan-sunlight-flare" aria-hidden="true"></div>
-              <div data-gallery-fan class="m4-fan-deck"></div>
-            </div>
-
-            <!-- Primary Album Exploration CTA + Dynamic Photo/Album Counter -->
-            <div class="flex flex-col items-center gap-2.5 pt-1">
-              <button
-                type="button"
-                data-gallery-open
-                aria-haspopup="dialog"
-                aria-controls="m4-gallery-lightbox"
-                class="btn-base btn-glass"
-              >
-                <i class="ph-thin ph-images text-lg text-[var(--accent-primary)]" aria-hidden="true"></i>
-                <span data-gallery-cta-label>Explorar álbumes</span>
-              </button>
-              <p
-                data-gallery-meta-count
-                class="text-xs tracking-[0.04em] text-[var(--text-muted)] tabular-nums"
-              >
-                11 fotografías · 4 álbumes
-              </p>
-            </div>
+          <!-- Interactive 5-Card Vertical Fan Deck + Warm Diffused Sunlight / Stage Aura -->
+          <div data-gallery-fan-wrap data-gallery-open role="button" tabindex="0" aria-haspopup="dialog"
+            aria-controls="m4-gallery-lightbox" aria-label="Abrir galería de álbumes fotográficos en pantalla completa"
+            class="m4-fan-stage-wrap">
+            <div class="m4-fan-sunlight-aura" aria-hidden="true"></div>
+            <div class="m4-fan-sunlight-flare" aria-hidden="true"></div>
+            <div data-gallery-fan class="m4-fan-deck"></div>
           </div>
 
-          <!-- BLOCK 2: Direct Vertical Video Reels Carousel (1910 Acoustic & Electric Violin) -->
-          <div class="border-t border-[var(--border-subtle)] pt-12 sm:pt-14 space-y-6 sm:space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div class="space-y-2">
-                <h3
-                  class="font-editorial font-normal text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.12] tracking-[-0.02em] text-[var(--text-primary)] text-balance"
-                >
-                  En vivo · Escucha y siente el escenario
-                </h3>
-                <p class="text-sm sm:text-base text-[var(--text-secondary)] max-w-[58ch]">
-                  Fragmentos reales interpretados con el violín francés Mirecourt de 1910 y el violín eléctrico de escenario.
-                </p>
-              </div>
-
-              <!-- Minimalist Desktop Carousel Controls + Tabular Counter -->
-              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                <span
-                  data-reels-counter
-                  aria-live="polite"
-                  class="font-mono text-xs tracking-[0.08em] text-[var(--text-secondary)] tabular-nums"
-                >
-                  01 / 04
-                </span>
-                <div class="hidden sm:flex items-center gap-2">
-                  <button
-                    type="button"
-                    data-reels-prev
-                    aria-label="Deslizar al video anterior"
-                    class="m4-reels-nav-btn"
-                  >
-                    <i class="ph-thin ph-arrow-left text-lg" aria-hidden="true"></i>
-                  </button>
-                  <button
-                    type="button"
-                    data-reels-next
-                    aria-label="Deslizar al siguiente video"
-                    class="m4-reels-nav-btn"
-                  >
-                    <i class="ph-thin ph-arrow-right text-lg" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Horizontal Snap Carousel (~1.2 cards on mobile, 3–3.5 cards on desktop) -->
-            <div
-              data-reels-track
-              aria-label="Videos en vivo de M4 Violin"
-              class="m4-reels-track"
-            ></div>
+          <!-- Primary Album Exploration CTA -->
+          <div class="pt-1">
+            <button type="button" data-gallery-open aria-haspopup="dialog" aria-controls="m4-gallery-lightbox"
+              class="btn-base btn-glass">
+              <i class="ph-thin ph-images text-lg text-[var(--accent-primary)]" aria-hidden="true"></i>
+              <span data-gallery-cta-label>Explorar álbumes</span>
+            </button>
           </div>
         </div>
-      </section>
 
-      <section
-        id="paquetes"
-        aria-labelledby="paquetes-anchor-title"
-        class="min-h-[55svh] flex items-center max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24"
-      >
-        <div class="w-full border-t border-[var(--border-subtle)] pt-10 sm:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 space-y-2.5">
-            <p class="type-micro text-[var(--accent-primary)]">Sesión 5 · Próximo Módulo</p>
-            <h2 id="paquetes-anchor-title" class="font-editorial text-3xl sm:text-4xl tracking-[-0.02em] text-[var(--text-primary)]">
-              Paquetes y Reservación
-            </h2>
+        <!-- BLOCK 2: Direct Vertical Video Reels Carousel (Acoustic & Electric Violin) -->
+        <div class="border-t border-[var(--border-subtle)] pt-12 sm:pt-14 space-y-6 sm:space-y-8 min-w-0">
+          <div class="flex items-center justify-between gap-4">
+            <h3
+              class="font-editorial font-normal text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.12] tracking-[-0.02em] text-[var(--text-primary)]">
+              En vivo
+            </h3>
+
+            <!-- Minimalist Desktop Carousel Controls -->
+            <div class="hidden sm:flex items-center gap-2 shrink-0">
+              <button type="button" data-reels-prev aria-label="Deslizar al video anterior" class="m4-reels-nav-btn">
+                <i class="ph-thin ph-arrow-left text-lg" aria-hidden="true"></i>
+              </button>
+              <button type="button" data-reels-next aria-label="Deslizar al siguiente video" class="m4-reels-nav-btn">
+                <i class="ph-thin ph-arrow-right text-lg" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
-          <div class="lg:col-span-7">
-            <p class="max-w-[58ch] text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-              Aquí presentaremos los formatos Preludio, Gala y Magistral, el requerimiento de audio y
-              fidelidad acústica y la solicitud directa de fecha.
+
+          <!-- Horizontal Snap Carousel (~1.2 cards on mobile, 3–3.5 cards on desktop) -->
+          <div data-reels-track aria-label="Videos en vivo de M4 Violin" class="m4-reels-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+           SECTION 4: PAQUETES (PRELUDIO · GALA · MAGISTRAL) + AUDIO ATELIER NOTE
+           ================================================================= -->
+    <section id="paquetes" aria-labelledby="paquetes-anchor-title"
+      class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-3 pb-8 sm:pt-6 sm:pb-12 lg:pt-8 lg:pb-14">
+      <div class="border-t border-[var(--border-subtle)] pt-8 sm:pt-11 space-y-8 sm:space-y-10">
+        <h2 id="paquetes-anchor-title"
+          class="font-editorial font-normal text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)]">
+          Paquetes
+        </h2>
+
+        <!-- Dynamic 3-Tier Editorial Grid (hydrated from site.config.json -> packages) -->
+        <div data-packages-grid class="m4-packages-grid"></div>
+
+        <!-- Atelier Technical Note: Requerimiento de Audio y Fidelidad -->
+        <aside data-audio-disclaimer aria-labelledby="audio-req-title" class="m4-audio-atelier-note space-y-4">
+          <div class="flex items-center gap-3">
+            <i class="ph-thin ph-speaker-high text-xl text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+            <h3 id="audio-req-title" data-audio-title
+              class="font-editorial font-normal text-xl sm:text-2xl leading-snug text-[var(--text-primary)]">
+              Requerimiento de Audio y Fidelidad
+            </h3>
+          </div>
+
+          <p data-audio-summary
+            class="text-sm sm:text-[0.9375rem] leading-relaxed text-[var(--text-primary)] max-w-[74ch]"></p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-3 border-t border-[var(--border-subtle)]">
+            <p data-audio-professional
+              class="text-xs sm:text-[0.84375rem] leading-relaxed text-[var(--text-secondary)]"></p>
+            <p data-audio-intimate class="text-xs sm:text-[0.84375rem] leading-relaxed text-[var(--text-secondary)]">
             </p>
           </div>
-        </div>
-      </section>
-    </main>
+        </aside>
+      </div>
+    </section>
 
-    <!-- Quiet Architectural Footer (generous bottom clearance for floating WhatsApp Dock) -->
-    <footer class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-24 sm:pb-28 pt-6">
+    <!-- =================================================================
+           SECTION 5: PREGUNTAS FRECUENTES (COMPACT EDITORIAL ACCORDION)
+           ================================================================= -->
+    <section id="faq" aria-labelledby="faq-heading"
+      class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-8 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
       <div
-        class="border-t border-[var(--border-subtle)] pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-muted)]"
-      >
-        <p>
-          <span data-brand-name class="font-editorial tracking-[0.12em] text-[var(--text-primary)]">M4 VIOLIN</span>
-          <span class="mx-2 text-[var(--border-strong)]" aria-hidden="true">·</span>
-          <span data-brand-city>Ciudad del Carmen, Campeche</span>
-        </p>
-        <a
-          href="/live/"
-          class="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
-        >
-          <span>M4 Violin · Live</span>
-          <i class="ph-thin ph-arrow-up-right text-sm" aria-hidden="true"></i>
+        class="border-t border-[var(--border-subtle)] pt-8 sm:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+        <div class="lg:col-span-4">
+          <h2 id="faq-heading"
+            class="font-editorial font-normal text-3xl sm:text-4xl leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)]">
+            Preguntas frecuentes
+          </h2>
+        </div>
+
+        <div class="lg:col-span-8 min-w-0">
+          <div data-faq-list class="m4-faq-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+         MINIMALIST EDITORIAL FOOTER (pb-24 / sm:pb-28 clearance for WhatsApp Dock)
+         =================================================================== -->
+  <footer class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-2 pb-24 sm:pt-4 sm:pb-28">
+    <!-- Editorial Band: "Mis Redes Sociales" framed between two 1px hairline rules -->
+    <div class="border-t border-b border-[var(--border-subtle)] py-4 sm:py-5">
+      <p class="font-editorial font-normal text-lg sm:text-xl tracking-[-0.01em] text-[var(--text-primary)]">
+        Mis Redes Sociales
+      </p>
+    </div>
+
+    <div class="pt-6 sm:pt-7 space-y-5">
+      <!-- 4 Circular Social Icon Buttons (48x48px, icon only) -->
+      <div class="flex items-center gap-3 sm:gap-3.5" aria-label="Redes sociales de M4 Violin">
+        <a href="https://instagram.com/m4violin" target="_blank" rel="noopener noreferrer" data-contact-instagram
+          aria-label="Instagram de M4 Violin" title="Instagram" class="m4-footer-circle liquid-glass">
+          <i class="ph-thin ph-instagram-logo text-[1.35rem]" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://facebook.com/m4violin" target="_blank" rel="noopener noreferrer" data-contact-facebook
+          aria-label="Facebook de M4 Violin" title="Facebook" class="m4-footer-circle liquid-glass">
+          <i class="ph-thin ph-facebook-logo text-[1.35rem]" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://youtube.com/@m4violin" target="_blank" rel="noopener noreferrer" data-contact-youtube
+          aria-label="YouTube de M4 Violin" title="YouTube" class="m4-footer-circle liquid-glass">
+          <i class="ph-thin ph-youtube-logo text-[1.35rem]" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://tiktok.com/@m4violin" target="_blank" rel="noopener noreferrer" data-contact-tiktok
+          aria-label="TikTok de M4 Violin" title="TikTok" class="m4-footer-circle liquid-glass">
+          <i class="ph-thin ph-tiktok-logo text-[1.35rem]" aria-hidden="true"></i>
         </a>
       </div>
-    </footer>
 
-    <script type="module" src="/src/js/main.js"></script>
-  </body>
+      <!-- Direct Email Capsule + Minimalist Copyright -->
+      <div class="space-y-4">
+        <div>
+          <a href="mailto:miguelvlmusic@gmail.com" data-contact-email aria-label="Enviar correo a miguelvlmusic@gmail.com"
+            class="m4-footer-pill liquid-glass max-w-full">
+            <i class="ph-thin ph-envelope-simple text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+            <span data-contact-email-label class="truncate">miguelvlmusic@gmail.com</span>
+          </a>
+        </div>
+
+        <p class="text-xs text-[var(--text-muted)] tabular-nums">
+          © <span data-copyright-year>2026</span> <span data-brand-display>M4 Violin</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+
 </html>

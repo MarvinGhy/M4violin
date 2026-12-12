@@ -21,8 +21,14 @@ import {
 gsap.registerPlugin(Flip, ScrollTrigger);
 
 const REPERTOIRE_URL = '/data/repertorio.json';
-const INITIAL_SLICE_COUNT = 18;
+const INITIAL_VISIBLE_COUNT = 7;
 const MAX_FLIP_ANIMATED_NODES = 42;
+
+/**
+ * Curated cross-genre opening selection (Classical, Romantic/Bolero, Luis Miguel,
+ * Modern Pop, Cinema, and Spanish Favorites) for high-impact initial preview.
+ */
+const CURATED_OPENING_IDS = ['C01', 'B01', 'L01', 'P01', 'S01', 'R02', 'P04'];
 
 let cachedRepertoire = null;
 
@@ -118,16 +124,57 @@ export async function initRepertoire() {
   const generosList = Array.isArray(data.generos) ? data.generos : [];
   const momentLabelById = new Map(momentosList.map((m) => [m.id, m.label]));
 
-  // Filter visible works and sort featured ("destacada") essentials first so the initial
-  // 18-work slice presents a balanced cross-genre concert program (Pop, Luis Miguel, Cine, Clásica, etc.)
+  // Build a high-impact cross-genre opening order so the initial 7-work preview mixes
+  // recognizable classics, romantic standards, Luis Miguel, modern pop, and cinema
   const rawVisibleSongs = (Array.isArray(data.canciones) ? data.canciones : []).filter(
     (song) => song && song.visible !== false
   );
 
-  const allSongs = [
-    ...rawVisibleSongs.filter((s) => s.destacada === true),
-    ...rawVisibleSongs.filter((s) => s.destacada !== true),
-  ].map((song) => {
+  const rawById = new Map(rawVisibleSongs.map((s) => [s.id, s]));
+  const orderedSongs = [];
+  const usedIds = new Set();
+
+  // 1. Explicit curated cross-genre signature openers
+  for (const id of CURATED_OPENING_IDS) {
+    const match = rawById.get(id);
+    if (match && !usedIds.has(match.id)) {
+      orderedSongs.push(match);
+      usedIds.add(match.id);
+    }
+  }
+
+  // 2. Interleave remaining featured ("destacada") works round-robin across genres
+  const remainingFeatured = rawVisibleSongs.filter(
+    (s) => s.destacada === true && !usedIds.has(s.id)
+  );
+  const featuredByGenre = new Map();
+  for (const song of remainingFeatured) {
+    const g = song.genero || 'Otros';
+    if (!featuredByGenre.has(g)) featuredByGenre.set(g, []);
+    featuredByGenre.get(g).push(song);
+  }
+  let addedInPass = true;
+  while (addedInPass) {
+    addedInPass = false;
+    for (const queue of featuredByGenre.values()) {
+      if (queue.length > 0) {
+        const nextSong = queue.shift();
+        orderedSongs.push(nextSong);
+        usedIds.add(nextSong.id);
+        addedInPass = true;
+      }
+    }
+  }
+
+  // 3. Append the remaining catalog in original JSON order
+  for (const song of rawVisibleSongs) {
+    if (!usedIds.has(song.id)) {
+      orderedSongs.push(song);
+      usedIds.add(song.id);
+    }
+  }
+
+  const allSongs = orderedSongs.map((song) => {
     const momentLabels = Array.isArray(song.momentos)
       ? song.momentos.map((mId) => momentLabelById.get(mId) || mId)
       : [];
@@ -252,14 +299,7 @@ export async function initRepertoire() {
         </div>
 
         <div class="repertoire-main-col min-w-0">
-          <div class="flex items-center gap-2 min-w-0">
-            <h3 class="repertoire-title truncate">${escapeHtml(song.titulo)}</h3>
-            ${
-              song.destacada
-                ? '<span class="repertoire-featured-dot" title="Obra destacada del repertorio" aria-label="Obra destacada"></span>'
-                : ''
-            }
-          </div>
+          <h3 class="repertoire-title truncate">${escapeHtml(song.titulo)}</h3>
           <p class="repertoire-artist truncate">${escapeHtml(song.artista)}</p>
           <div class="repertoire-meta-mobile sm:hidden">
             <span>${escapeHtml(song.genero)}</span>
@@ -267,7 +307,7 @@ export async function initRepertoire() {
           </div>
         </div>
 
-        <div class="repertoire-tags-col hidden sm:flex">
+        <div class="repertoire-tags-col">
           <span class="repertoire-tag-genre">${escapeHtml(song.genero)}</span>
           ${
             momentSummary
@@ -353,9 +393,10 @@ export async function initRepertoire() {
       return true;
     });
 
-    // When no filter/search is active and catalog is collapsed, show manageable initial slice (18 works)
-    const shouldSlice = !hasActiveFilter && !isCatalogExpanded && matched.length > INITIAL_SLICE_COUNT;
-    const visibleSongs = shouldSlice ? matched.slice(0, INITIAL_SLICE_COUNT) : matched;
+    // When no filter/search is active and catalog is collapsed, show curated initial sample (7 works)
+    const shouldSlice =
+      !hasActiveFilter && !isCatalogExpanded && matched.length > INITIAL_VISIBLE_COUNT;
+    const visibleSongs = shouldSlice ? matched.slice(0, INITIAL_VISIBLE_COUNT) : matched;
     const remainingCount = matched.length - visibleSongs.length;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -428,10 +469,10 @@ export async function initRepertoire() {
 
     if (expandWrap && expandLabel) {
       if (shouldSlice && remainingCount > 0) {
-        expandLabel.textContent = `Explorar el catálogo completo (mostrar las ${remainingCount} restantes)`;
+        expandLabel.textContent = `Explorar el catálogo completo (+${remainingCount} piezas)`;
         expandWrap.classList.remove('hidden');
-      } else if (!hasActiveFilter && isCatalogExpanded && matched.length > INITIAL_SLICE_COUNT) {
-        expandLabel.textContent = `Contraer vista inicial (mostrar selección esencial de ${INITIAL_SLICE_COUNT} obras)`;
+      } else if (!hasActiveFilter && isCatalogExpanded && matched.length > INITIAL_VISIBLE_COUNT) {
+        expandLabel.textContent = `Contraer vista inicial (mostrar ${INITIAL_VISIBLE_COUNT} destacadas)`;
         expandWrap.classList.remove('hidden');
       } else {
         expandWrap.classList.add('hidden');

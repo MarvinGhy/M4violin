@@ -6,12 +6,13 @@ import { initTheme, getCurrentTheme } from './theme.js';
 import { initScroll } from './scroll.js';
 import { initNavbar } from './navbar.js';
 import { initHero, revertHeroSubtitleSplit } from './hero.js';
-import { initLivingStrings } from './strings.js';
 import { initRepertoire } from './repertoire.js';
 import { initWhatsappDock } from './whatsapp-dock.js';
 import { initLiquidGlass } from './liquid-glass.js';
 import { initGalleryModal } from './gallery-modal.js';
 import { initVideoCarousel } from './video-carousel.js';
+import { initPackages } from './packages.js';
+import { initFaq } from './faq.js';
 import { initSpotlight } from './spotlight.js';
 
 /**
@@ -23,6 +24,20 @@ function setTextAll(selector, value) {
   if (typeof value !== 'string') return;
   document.querySelectorAll(selector).forEach((el) => {
     el.textContent = value;
+  });
+}
+
+/**
+ * Safely updates href on all anchor nodes matching a selector.
+ * @param {string} selector
+ * @param {string} href
+ */
+function setHrefAll(selector, href) {
+  if (typeof href !== 'string' || !href.trim()) return;
+  document.querySelectorAll(selector).forEach((el) => {
+    if (el instanceof HTMLAnchorElement) {
+      el.href = href;
+    }
   });
 }
 
@@ -72,10 +87,14 @@ function syncThemeUI(theme, config) {
  * @param {Record<string, any>} config
  */
 function hydrateLandingCopy(config) {
-  const brand = config.brand ?? {};
+  const brand = config?.brand ?? {};
+  const contact = config?.contact ?? {};
+
+  setTextAll('[data-copyright-year]', String(new Date().getFullYear()));
 
   if (brand.name) {
     setTextAll('[data-brand-name]', brand.name.toUpperCase());
+    setTextAll('[data-brand-display]', brand.name);
   }
 
   if (brand.signature) {
@@ -90,18 +109,42 @@ function hydrateLandingCopy(config) {
   }
 
   if (brand.city) {
-    const cityShort = brand.city.split(',')[0]?.trim().toUpperCase() || 'CIUDAD DEL CARMEN';
-    setTextAll('[data-hero-city-tag]', `${cityShort} · VIOLÍN DE CONCIERTO`);
     setTextAll('[data-brand-city]', brand.city);
   }
 
-  if (brand.instruments?.acoustic && brand.instruments?.electric) {
-    setTextAll('[data-brand-instruments]', 'Violín francés de 1910 & Eléctrico');
+  if (contact.instagram) {
+    setHrefAll('[data-contact-instagram]', contact.instagram);
+  }
+
+  if (contact.facebook) {
+    setHrefAll('[data-contact-facebook]', contact.facebook);
+  }
+
+  if (contact.youtube) {
+    setHrefAll('[data-contact-youtube]', contact.youtube);
+  }
+
+  if (contact.tiktok) {
+    setHrefAll('[data-contact-tiktok]', contact.tiktok);
+  }
+
+  if (contact.email) {
+    setHrefAll('[data-contact-email]', `mailto:${contact.email}`);
+    setTextAll('[data-contact-email-label]', contact.email);
+  }
+
+  if (contact.whatsappNumber) {
+    const digits = String(contact.whatsappNumber).replace(/\D/g, '');
+    if (digits) {
+      setHrefAll('[data-contact-whatsapp]', `https://wa.me/${digits}`);
+    }
   }
 }
 
 async function bootstrap() {
   let siteConfig = null;
+
+  setTextAll('[data-copyright-year]', String(new Date().getFullYear()));
 
   // Subscribe before initTheme emits the initial theme state
   window.addEventListener('m4:themechange', (event) => {
@@ -112,7 +155,7 @@ async function bootstrap() {
   // 1. Initialize core theme state (preserves validated View Transitions API in theme.js)
   initTheme();
 
-  // 2. Load configuration first so Hero SplitText & WhatsApp Dock receive real data
+  // 2. Load configuration first so Hero SplitText, Packages, FAQ, Footer & WhatsApp Dock receive real data
   try {
     siteConfig = await loadSiteConfig();
     hydrateLandingCopy(siteConfig);
@@ -122,12 +165,13 @@ async function bootstrap() {
     syncThemeUI(getCurrentTheme(), null);
   }
 
-  // 3. Initialize Session 2, Session 3 & Session 4 interactive engines
+  // 3. Initialize interactive engines (render Packages & FAQ before Navbar ScrollTrigger setup)
   // Mount WhatsApp dock before Liquid Glass so both floating capsules receive dynamic optical refraction
   initScroll();
+  initPackages(siteConfig);
+  initFaq(siteConfig);
   initNavbar();
   initHero();
-  initLivingStrings();
   initWhatsappDock(siteConfig);
   initLiquidGlass();
   initGalleryModal(siteConfig);

@@ -7,17 +7,18 @@
         "coverageRadiusKm": 10,
         "eventsCount": "200+",
         "instruments": {
-            "acoustic": "Violín acústico francés Mirecourt (1910)",
+            "acoustic": "Violín acústico de concierto",
             "electric": "Violín eléctrico profesional con procesamiento de escenario"
         }
     },
     "contact": {
-        "whatsappNumber": "529380000000",
-        "whatsappNote": "REEMPLAZAR por tu número dedicado de WhatsApp Business antes de lanzar",
-        "email": "contacto@m4violin.com",
+        "whatsappNumber": "528147951132",
+        "whatsappNote": "528147951132",
+        "email": "miguelvlmusic@gmail.com",
         "instagram": "https://instagram.com/m4violin",
+        "facebook": "https://www.facebook.com/share/1GvmrgRMtF/",
+        "youtube": "https://www.youtube.com/@m4violin",
         "tiktok": "https://tiktok.com/@m4violin",
-        "youtube": "https://youtube.com/@m4violin",
         "vcardPath": "/m4violin.vcf"
     },
     "themes": {
@@ -53,12 +54,12 @@
                 }
             ],
             "splitNote": "División en 2 bloques (ventana máx. 2 hrs): +$200 MXN",
-            "instrument": "Violín clásico francés de 1910 (o violín eléctrico si el evento cuenta con sonido profesional).",
+            "instrument": "Violín clásico acústico (o violín eléctrico si el evento cuenta con sonido profesional).",
             "attire": "Atuendo formal elegante seleccionado por el músico.",
             "highlights": [
                 "Ideal para ceremonias civiles, entradas, pedidas de mano o brindis",
                 "Selección curada del catálogo de 113 obras",
-                "Violín clásico 1910 o eléctrico (con audio profesional del evento)"
+                "Violín clásico acústico o eléctrico (con audio profesional del evento)"
             ]
         },
         {
@@ -83,7 +84,7 @@
                 }
             ],
             "splitNote": "División flexible de bloques incluida según el itinerario de tu evento.",
-            "instrument": "Violín clásico francés 1910 o violín eléctrico profesional.",
+            "instrument": "Violín clásico acústico o violín eléctrico profesional.",
             "attire": "Elección de código de vestuario: Día Champagne o Noche Borgoña.",
             "highlights": [
                 "Ajustes a tu playlist personalizada hasta 1 mes antes del evento",
@@ -106,7 +107,7 @@
                 }
             ],
             "splitNote": "Acompañamiento integral coordinado directamente con tu wedding planner.",
-            "instrument": "Formato dual en vivo: violín clásico francés de 1910 + violín eléctrico.",
+            "instrument": "Formato dual en vivo: violín clásico acústico + violín eléctrico.",
             "attire": "Vestuario de etiqueta a la medida de la paleta del evento.",
             "highlights": [
                 "Ambos violines integrados en distintos momentos de la velada",
@@ -118,7 +119,7 @@
     ],
     "audioDisclaimer": {
         "title": "Requerimiento de Audio y Fidelidad",
-        "summary": "Mi servicio corresponde exclusivamente a la interpretación musical en vivo (violín clásico francés de 1910 o violín eléctrico). No incluye renta de equipo de sonido profesional ni operación de DJ.",
+        "summary": "Mi servicio corresponde exclusivamente a la interpretación musical en vivo (violín acústico o violín eléctrico). No incluye renta de equipo de sonido profesional ni operación de DJ.",
         "professionalAudio": "Para garantizar la proyección y fidelidad acústica que tu evento merece en salones medianos o grandes, requiero conectarme al sistema de audio profesional o consola del DJ contratado (llevo mis propios cables, receptor inalámbrico y adaptadores listos).",
         "intimateFallback": "En celebraciones íntimas o espacios pequeños donde no cuenten con equipo de audio, puedo proponer el uso de una bocina portátil de apoyo como alternativa práctica, revisándolo previamente contigo para confirmar que cubre adecuadamente el tamaño y ambiente del lugar."
     },
@@ -156,8 +157,8 @@
             "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
         },
         {
-            "id": "luthier-frances",
-            "name": "05 · Luthier Francés",
+            "id": "atelier-editorial",
+            "name": "05 · Atelier Editorial",
             "mood": "Artesanal, orgánico y con carácter propio",
             "display": "Fraunces",
             "body": "Instrument Sans",
@@ -233,7 +234,7 @@
             },
             {
                 "src": "/media/img/galeria/stack-5.webp",
-                "alt": "Detalle del violín Mirecourt 1910",
+                "alt": "Violín clásico acústico",
                 "tone": "warm"
             }
         ],
@@ -244,7 +245,7 @@
                 "photos": [
                     {
                         "src": "/media/img/galeria/ceremonia-01.webp",
-                        "title": "Entrada nupcial · Acústico 1910"
+                        "title": "Entrada nupcial · Violín Acústico"
                     },
                     {
                         "src": "/media/img/galeria/ceremonia-02.webp",
@@ -298,7 +299,7 @@
                 "photos": [
                     {
                         "src": "/media/img/galeria/retrato-01.webp",
-                        "title": "Violín francés Mirecourt (1910)"
+                        "title": "Violín clásico acústico"
                     },
                     {
                         "src": "/media/img/galeria/retrato-02.webp",
@@ -313,7 +314,7 @@
             "id": "reel-1",
             "title": "Entrada Nupcial en Vivo",
             "venue": "Ceremonia · Ciudad del Carmen",
-            "tag": "Acústico 1910",
+            "tag": "Violín Acústico",
             "src": "/media/video/reel-1.mp4",
             "poster": "/media/img/poster-reel-1.webp"
         },
@@ -340,6 +341,33 @@
             "tag": "Repertorio a Medida",
             "src": "/media/video/reel-4.mp4",
             "poster": "/media/img/poster-reel-4.webp"
+        }
+    ],
+    "faq": [
+        {
+            "id": "anticipacion",
+            "question": "¿Con cuánto tiempo de anticipación debo apartar mi fecha?",
+            "answer": "Se recomienda apartar entre 2 semanas y 3 meses antes del evento. La fecha queda reservada formalmente con anticipo y confirmación de itinerario por WhatsApp."
+        },
+        {
+            "id": "cobertura",
+            "question": "¿Cuál es la zona de cobertura?",
+            "answer": "Ciudad del Carmen, Campeche, dentro de un radio de 10 km. Los eventos fuera de esta zona se atienden bajo cotización de viáticos de traslado."
+        },
+        {
+            "id": "cancion-especial",
+            "question": "¿Puedo pedir una canción que no esté en las 113 del repertorio?",
+            "answer": "Sí. El paquete Gala incluye el montaje de 1 canción especial fuera de catálogo solicitada con al menos 1 mes de anticipación, y en el paquete Magistral se acuerdan piezas a la medida."
+        },
+        {
+            "id": "equipo-audio",
+            "question": "¿Qué pasa si mi evento no cuenta con equipo de audio o DJ?",
+            "answer": "Para salones medianos o grandes me conecto directamente al sistema de sonido profesional o consola del DJ del evento. En celebraciones íntimas o espacios pequeños sin audio contratado, podemos acordar previamente el uso de una bocina portátil de apoyo."
+        },
+        {
+            "id": "programa-vestuario",
+            "question": "¿Cómo elegimos las canciones y el vestuario?",
+            "answer": "Puedes armar tu programa musical directamente aquí en el catálogo interactivo y enviarlo por WhatsApp. En el paquete Gala eliges el código de vestuario Día Champagne o Noche Borgoña."
         }
     ]
 }

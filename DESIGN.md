@@ -88,3 +88,9 @@ Toda superficie translúcida (`.liquid-glass`) debe combinar obligatoriamente:
   - **Borde especular (Rim Light):** Brillo fino direccional en el contorno exterior e interior (`inset 0 1px 1px`, `inset 0 -1px 1px`) más un tinte translúcido calibrado que garantiza contraste WCAG AA en Día y Noche sin verse jamás como un color plano sólido.
   - **Fallback Safari / Firefox:** Detección automática para degradar a `backdrop-filter: blur(28px) saturate(210%)` + tinte translúcido denso y borde especular.
   - **Cero `backdrop-filter` anidados** dentro de hijos de un contenedor que ya usa vidrio óptico.
+
+## 9. Sobriedad Editorial Anti-IA (Sesión 5)
+Para preservar una dirección de arte genuinamente humana, sobria y de atelier europeo —libre de los patrones repetitivos de plantillas generadas por IA—, rigen las siguientes reglas permanentes:
+1. **Cero micro-etiquetas (*eyebrows*) en mayúsculas sobre titulares principales:** Ningún `<h1>`, `<h2>` o `<h3>` de sección lleva cejas descriptivas en mayúsculas encima (eliminados patrones tipo `CIUDAD DEL CARMEN · VIOLÍN DE CONCIERTO`, `REPERTORIO EN VIVO` o `GALERÍA EN VIVO`). El titular en `Fraunces` entra directo con autoridad propia.
+2. **Cero subtextos explicativos de relleno bajo titulares:** Cuando la pieza visual o la interfaz interactiva se explica por sí misma (buscador de repertorio, abanico fotográfico, carrusel de videos en vivo, paquetes o preguntas frecuentes), se omiten párrafos introductorios obvios y contadores decorativos innecesarios.
+3. **Cero ornamentos superfluos junto a datos reales:** Las cifras de trayectoria (`+200 eventos`), los títulos de obras del repertorio y las opciones de paquetes se presentan limpios, sin estrellas decorativas (`ph-sparkle`), sin puntos dorados pegados al final de cada canción y sin tarjetas anidadas dentro de tarjetas.

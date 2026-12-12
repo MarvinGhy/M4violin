@@ -5,7 +5,7 @@
  * - Editorial minimalist overlay controls:
  *   - Translucent glass central Play/Pause button
  *   - Discreet Sound/Mute button (ph-speaker-simple-high / ph-speaker-simple-slash)
- *   - Title, venue & instrument tag ("Acústico 1910" / "Violín Eléctrico")
+ *   - Title, venue & instrument tag ("Violín Acústico" / "Violín Eléctrico")
  * - Single-video orchestrator:
  *   - Playing one reel automatically pauses any other active reel
  *   - IntersectionObserver pauses any video scrolling out of viewport
@@ -106,7 +106,7 @@ function resolveReelCoverArt(tag = '', idx = 0) {
     };
   }
 
-  if (normalized.includes('1910') || normalized.includes('acústico') || normalized.includes('acustico')) {
+  if (normalized.includes('acústico') || normalized.includes('acustico')) {
     return {
       tone: 'champagne',
       svg: `
@@ -156,7 +156,7 @@ export function initVideoCarousel(siteConfig) {
           id: 'reel-1',
           title: 'Entrada Nupcial en Vivo',
           venue: 'Ceremonia · Ciudad del Carmen',
-          tag: 'Acústico 1910',
+          tag: 'Violín Acústico',
           src: '/media/video/reel-1.mp4',
           poster: '/media/img/poster-reel-1.webp',
         },
@@ -238,7 +238,7 @@ export function initVideoCarousel(siteConfig) {
             <button
               type="button"
               data-reel-mute-btn
-              aria-label="Activar sonido en ${escapeHtml(reel.title)}"
+              aria-label="Activar sonido"
               aria-pressed="false"
               class="m4-reel-mute-btn"
             >
@@ -365,11 +365,9 @@ export function initVideoCarousel(siteConfig) {
     }
 
     if (item.muteBtn) {
+      item.muteBtn.classList.toggle('is-unmuted', !isMuted);
       item.muteBtn.setAttribute('aria-pressed', String(!isMuted));
-      item.muteBtn.setAttribute(
-        'aria-label',
-        `${isMuted ? 'Activar sonido en' : 'Silenciar'} ${item.title}`
-      );
+      item.muteBtn.setAttribute('aria-label', isMuted ? 'Activar sonido' : 'Silenciar');
     }
   }
 
@@ -387,6 +385,22 @@ export function initVideoCarousel(siteConfig) {
   }
 
   /**
+   * Enforces strict audio exclusivity: silences all reels except the target reel
+   * and synchronizes their mute button UI immediately.
+   * @param {typeof controllers[number] | null} [exceptItem]
+   */
+  function muteAllReels(exceptItem = null) {
+    controllers.forEach((other) => {
+      if (other !== exceptItem && other.video instanceof HTMLVideoElement) {
+        if (!other.video.muted) {
+          other.video.muted = true;
+        }
+        syncCardControlsUI(other);
+      }
+    });
+  }
+
+  /**
    * Pauses a single reel cleanly.
    * @param {typeof controllers[number]} item
    */
@@ -398,12 +412,15 @@ export function initVideoCarousel(siteConfig) {
   }
 
   /**
-   * Pauses all reels across the carousel.
+   * Pauses (and mutes) all other reels across the carousel so only one video plays or emits sound.
    * @param {typeof controllers[number] | null} [exceptItem]
    */
   function pauseAllReels(exceptItem = null) {
     controllers.forEach((item) => {
       if (item !== exceptItem) {
+        if (item.video instanceof HTMLVideoElement && !item.video.muted) {
+          item.video.muted = true;
+        }
         pauseReel(item);
       }
     });
@@ -422,10 +439,12 @@ export function initVideoCarousel(siteConfig) {
       return;
     }
 
-    // Pause any other active reel before starting this one
+    // Pause and silence any other active reel before starting this one
     pauseAllReels(item);
 
     if (item.unavailable || !item.src) {
+      item.video.muted = true;
+      syncCardControlsUI(item);
       showComingSoonNotice(item);
       return;
     }
@@ -434,6 +453,8 @@ export function initVideoCarousel(siteConfig) {
       const exists = await probeMediaExists(item.src, 'video/');
       if (!exists) {
         item.unavailable = true;
+        item.video.muted = true;
+        syncCardControlsUI(item);
         showComingSoonNotice(item);
         return;
       }
@@ -445,6 +466,7 @@ export function initVideoCarousel(siteConfig) {
         'error',
         () => {
           item.unavailable = true;
+          item.video.muted = true;
           item.video.removeAttribute('src');
           item.video.load();
           syncCardControlsUI(item);
@@ -455,11 +477,11 @@ export function initVideoCarousel(siteConfig) {
     }
 
     // On direct user play gesture, unmute unless user explicitly muted this reel
-    if (item.userMutedPref === null) {
-      item.video.muted = false;
-    } else {
-      item.video.muted = item.userMutedPref;
+    const targetMuted = item.userMutedPref === null ? false : item.userMutedPref;
+    if (!targetMuted) {
+      muteAllReels(item);
     }
+    item.video.muted = targetMuted;
 
     try {
       await item.video.play();
@@ -474,6 +496,7 @@ export function initVideoCarousel(siteConfig) {
         syncCardControlsUI(item);
       } catch {
         item.unavailable = true;
+        item.video.muted = true;
         syncCardControlsUI(item);
         showComingSoonNotice(item);
       }
@@ -493,12 +516,20 @@ export function initVideoCarousel(siteConfig) {
       if (!(item.video instanceof HTMLVideoElement)) return;
 
       if (item.unavailable) {
+        item.video.muted = true;
+        syncCardControlsUI(item);
         showComingSoonNotice(item);
         return;
       }
 
       const nextMuted = !item.video.muted;
       item.userMutedPref = nextMuted;
+
+      if (!nextMuted) {
+        // Exclusive audio: silence every other reel and update their buttons before unmuting this one
+        muteAllReels(item);
+      }
+
       item.video.muted = nextMuted;
       syncCardControlsUI(item);
 
@@ -523,10 +554,20 @@ export function initVideoCarousel(siteConfig) {
 
     item.video?.addEventListener('play', () => {
       pauseAllReels(item);
+      if (!item.video.muted) {
+        muteAllReels(item);
+      }
       syncCardControlsUI(item);
     });
 
     item.video?.addEventListener('pause', () => {
+      syncCardControlsUI(item);
+    });
+
+    item.video?.addEventListener('volumechange', () => {
+      if (!item.video.muted) {
+        muteAllReels(item);
+      }
       syncCardControlsUI(item);
     });
   });
