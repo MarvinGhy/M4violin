@@ -1,10 +1,13 @@
 /**
- * M4 Violin — Interactive Repertoire Engine (113 Works + GSAP Flip)
+ * M4Violin — Interactive Repertoire Engine (113 Works + Audio Previews + GSAP Flip)
  * - Loads /data/repertorio.json (momentos, generos, canciones)
  * - Accent-insensitive instant search (.normalize('NFD')) across title, artist, ID, and genre
- * - Dynamic horizontal moment pills + genre selector
- * - Editorial concert-program rows with >=44x44px add/remove controls and desktop spotlight hover
- * - Mobile-friendly 60fps initial slice (18 works) + full-catalog expansion + GSAP Flip transitions
+ * - Dynamic horizontal moment pills (46px touch height) + genre selector
+ * - Clean editorial concert-program rows:
+ *   - Compact monospace code (left) + 1-line truncated Fraunces title & artist (center)
+ *   - Matched circular Preview button (SVG 1.5px progress ring) + Add/Remove button (right)
+ *   - Zero tags cluttering song rows; full-bleed selection background on mobile
+ * - Non-blocking GSAP Flip transitions with strict tween cleanup & clearProps on completion
  * - Shared URL (?p=...) banner notification with one-tap program review
  */
 
@@ -17,6 +20,10 @@ import {
   toggleSong,
   getSelectedIds,
 } from './playlist-store.js';
+import {
+  initAudioPreviewExclusivity,
+  toggleSongAudioPreview,
+} from './audio-preview.js';
 
 gsap.registerPlugin(Flip, ScrollTrigger);
 
@@ -86,6 +93,8 @@ export async function initRepertoire() {
   const section = document.getElementById('repertorio');
   if (!section) return;
 
+  initAudioPreviewExclusivity();
+
   const listEl = section.querySelector('[data-rep-list]');
   const searchInput = section.querySelector('[data-rep-search]');
   const clearSearchBtn = section.querySelector('[data-rep-search-clear]');
@@ -111,7 +120,7 @@ export async function initRepertoire() {
   try {
     data = await loadRepertoireData();
   } catch (error) {
-    console.error('[M4 Repertorio] No se pudo cargar el catálogo:', error);
+    console.error('[M4Violin Repertorio] No se pudo cargar el catálogo:', error);
     if (errorEl) {
       errorEl.textContent =
         'No fue posible cargar el catálogo interactivo en este momento. Puedes cotizar directamente desde el botón de WhatsApp.';
@@ -188,6 +197,7 @@ export async function initRepertoire() {
     };
   });
 
+  const songMap = new Map(allSongs.map((s) => [s.id, s]));
   const totalCount = allSongs.length;
   totalBadgeEls.forEach((el) => {
     el.textContent = String(totalCount);
@@ -223,6 +233,7 @@ export async function initRepertoire() {
   let searchQuery = '';
   let isCatalogExpanded = false;
   let refreshTimer = null;
+  let activeFlipAnimation = null;
 
   /** @type {Map<string, HTMLLIElement>} Cached row elements by song.id for 60fps Flip & zero GC thrash */
   const rowCache = new Map();
@@ -287,39 +298,47 @@ export async function initRepertoire() {
     li.dataset.songId = song.id;
     li.dataset.flipId = song.id;
 
-    const primaryMoment = song._momentLabels[0] || '';
-    const extraMomentsCount = Math.max(0, song._momentLabels.length - 1);
-    const momentSummary =
-      extraMomentsCount > 0 ? `${primaryMoment} +${extraMomentsCount}` : primaryMoment;
+    const safeId = escapeHtml(song.id);
+    const safeTitle = escapeHtml(song.titulo);
+    const safeArtist = escapeHtml(song.artista);
 
     li.innerHTML = `
       <div class="repertoire-row-inner">
         <div class="repertoire-code-col">
-          <span class="repertoire-code tabular-nums">${escapeHtml(song.id)}</span>
+          <span class="repertoire-code tabular-nums">${safeId}</span>
         </div>
 
-        <div class="repertoire-main-col min-w-0">
-          <h3 class="repertoire-title truncate">${escapeHtml(song.titulo)}</h3>
-          <p class="repertoire-artist truncate">${escapeHtml(song.artista)}</p>
-          <div class="repertoire-meta-mobile sm:hidden">
-            <span>${escapeHtml(song.genero)}</span>
-            ${momentSummary ? `<span aria-hidden="true">·</span><span>${escapeHtml(momentSummary)}</span>` : ''}
-          </div>
-        </div>
-
-        <div class="repertoire-tags-col">
-          <span class="repertoire-tag-genre">${escapeHtml(song.genero)}</span>
-          ${
-            momentSummary
-              ? `<span class="repertoire-tag-moment">${escapeHtml(momentSummary)}</span>`
-              : ''
-          }
+        <div class="repertoire-main-col">
+          <h3 class="repertoire-title" title="${safeTitle}">${safeTitle}</h3>
+          <p class="repertoire-artist" title="${safeArtist}">${safeArtist}</p>
         </div>
 
         <div class="repertoire-action-col">
           <button
             type="button"
-            data-toggle-song="${escapeHtml(song.id)}"
+            data-rep-preview-btn="${safeId}"
+            aria-pressed="false"
+            aria-label="Escuchar fragmento de ${safeTitle}"
+            title="Escuchar fragmento"
+            class="repertoire-preview-btn"
+          >
+            <svg class="repertoire-preview-ring" viewBox="0 0 44 44" aria-hidden="true">
+              <circle
+                class="repertoire-preview-ring-progress"
+                cx="22"
+                cy="22"
+                r="20.5"
+                fill="none"
+                stroke-width="1.5"
+              />
+            </svg>
+            <i data-preview-icon class="ph-thin ph-play text-base" aria-hidden="true"></i>
+          </button>
+
+          <button
+            type="button"
+            data-rep-toggle-btn="${safeId}"
+            data-toggle-song="${safeId}"
             aria-pressed="false"
             class="repertoire-toggle-btn"
           >
@@ -328,6 +347,14 @@ export async function initRepertoire() {
         </div>
       </div>
     `;
+
+    const previewBtn = li.querySelector('[data-rep-preview-btn]');
+    if (previewBtn instanceof HTMLButtonElement) {
+      previewBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        toggleSongAudioPreview(song, previewBtn);
+      });
+    }
 
     rowCache.set(song.id, li);
     syncRowSelectionState(li, song, hasSong(song.id));
@@ -343,7 +370,7 @@ export async function initRepertoire() {
   function syncRowSelectionState(li, song, selected) {
     li.classList.toggle('is-selected', selected);
 
-    const btn = li.querySelector('[data-toggle-song]');
+    const btn = li.querySelector('[data-rep-toggle-btn]');
     const icon = li.querySelector('[data-toggle-icon]');
 
     if (btn) {
@@ -367,10 +394,31 @@ export async function initRepertoire() {
   }
 
   /**
+   * Cancels any in-flight Flip / entrance tweens on cached rows and restores clean inline props
+   * so rapid filter taps or scroll reversals never leave stale transform/pointerEvents matrices.
+   */
+  function cleanupActiveRowAnimations() {
+    if (activeFlipAnimation) {
+      activeFlipAnimation.kill();
+      activeFlipAnimation = null;
+    }
+
+    const cachedNodes = Array.from(rowCache.values());
+    if (cachedNodes.length > 0) {
+      gsap.killTweensOf(cachedNodes);
+      gsap.set(cachedNodes, {
+        clearProps: 'transform,opacity,pointerEvents',
+      });
+    }
+  }
+
+  /**
    * Computes filtered list and updates DOM cleanly with GSAP Flip (respecting reduced-motion & mobile 60fps).
    * @param {{ animateFlip?: boolean }} [options]
    */
   function renderList({ animateFlip = false } = {}) {
+    cleanupActiveRowAnimations();
+
     const normalizedQuery = normalizeText(searchQuery);
     const hasActiveFilter =
       normalizedQuery.length > 0 || activeMoment !== 'all' || activeGenre !== 'all';
@@ -420,10 +468,18 @@ export async function initRepertoire() {
 
     listEl.replaceChildren(fragment);
 
-    // Animate transition
+    const clearRenderedRowProps = () => {
+      const rows = Array.from(listEl.querySelectorAll('.repertoire-row'));
+      if (rows.length > 0) {
+        gsap.set(rows, { clearProps: 'transform,opacity,pointerEvents' });
+      }
+      activeFlipAnimation = null;
+    };
+
+    // Animate transition without blocking pointer events
     if (flipState) {
-      Flip.from(flipState, {
-        duration: 0.42,
+      activeFlipAnimation = Flip.from(flipState, {
+        duration: 0.4,
         ease: 'power3.out',
         stagger: 0.012,
         prune: true,
@@ -431,16 +487,34 @@ export async function initRepertoire() {
           gsap.fromTo(
             elements,
             { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.32, stagger: 0.012, ease: 'power3.out' }
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.3,
+              stagger: 0.012,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,pointerEvents',
+            }
           ),
+        onComplete: clearRenderedRowProps,
+        onInterrupt: clearRenderedRowProps,
       });
     } else if (animateFlip && !prefersReducedMotion && visibleSongs.length > 0) {
       // Lightweight GPU entrance for large expansions (>42 items) to keep 60fps on mobile phones
       const newlyShown = Array.from(listEl.children).slice(0, 24);
-      gsap.fromTo(
+      activeFlipAnimation = gsap.fromTo(
         newlyShown,
         { opacity: 0, y: 8 },
-        { opacity: 1, y: 0, duration: 0.32, stagger: 0.01, ease: 'power3.out', clearProps: 'transform,opacity' }
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.3,
+          stagger: 0.01,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,pointerEvents',
+          onComplete: clearRenderedRowProps,
+          onInterrupt: clearRenderedRowProps,
+        }
       );
     }
 
@@ -486,19 +560,33 @@ export async function initRepertoire() {
     }, 180);
   }
 
-  // 4. Delegated click interaction on song list (button or convenient row click)
-  const songMap = new Map(allSongs.map((s) => [s.id, s]));
-
+  // 4. Delegated click interaction on song list
   listEl.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
 
-    // Avoid toggling when the user is highlighting text to copy
-    const selection = window.getSelection?.();
-    if (selection && selection.toString().trim().length > 0) return;
+    // Never toggle playlist selection when tapping the Audio Preview button
+    if (target.closest('[data-rep-preview-btn]')) {
+      return;
+    }
 
     const row = target.closest('.repertoire-row');
     if (!row) return;
+
+    // If tapping row text (not the explicit + button), avoid toggling only if the user
+    // actively selected text inside this specific row
+    const tappedToggleBtn = Boolean(target.closest('[data-rep-toggle-btn]'));
+    if (!tappedToggleBtn) {
+      const selection = window.getSelection?.();
+      if (
+        selection &&
+        selection.toString().trim().length > 0 &&
+        selection.anchorNode &&
+        row.contains(selection.anchorNode)
+      ) {
+        return;
+      }
+    }
 
     const songId = row.getAttribute('data-song-id');
     if (!songId) return;
@@ -559,7 +647,7 @@ export async function initRepertoire() {
       isCatalogExpanded = !isCatalogExpanded;
       renderList({ animateFlip: true });
 
-      // If collapsing back to 18 items while scrolled deep down, keep #repertorio comfortably in view
+      // If collapsing back to 7 items while scrolled deep down, keep #repertorio comfortably in view
       if (wasExpanded && !isCatalogExpanded) {
         const rect = section.getBoundingClientRect();
         if (rect.top < -120) {

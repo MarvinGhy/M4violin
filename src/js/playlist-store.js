@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Centralized Playlist Store ("Tu Programa Musical")
+ * M4Violin — Centralized Playlist Store ("Tu Programa Musical")
  * - Single source of truth for selected repertoire works
  * - Syncs compact shareable URL parameter (?p=P01,L01,C01) via history.replaceState
  * - Persists backup in localStorage ('m4-playlist'); URL ?p=... takes priority on entry

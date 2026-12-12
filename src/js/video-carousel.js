@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Direct Vertical Video Reels Carousel (#escenarios Block 2)
+ * M4Violin — Direct Vertical Video Reels Carousel (#escenarios Block 2)
  * - Hydrates vertical 9:16 video cards dynamically from site.config.json -> videoReels
  * - Native CSS scroll-snap-type: x mandatory (~1.2 cards on mobile, 3–3.5 cards on desktop)
  * - Editorial minimalist overlay controls:
@@ -439,8 +439,13 @@ export function initVideoCarousel(siteConfig) {
       return;
     }
 
-    // Pause and silence any other active reel before starting this one
+    // Pause and silence any other active reel (and repertoire audio preview) before starting this one
     pauseAllReels(item);
+    window.dispatchEvent(
+      new CustomEvent('m4:media-play', {
+        detail: { source: 'video', reelId: item.card.dataset.reelId || '' },
+      })
+    );
 
     if (item.unavailable || !item.src) {
       item.video.muted = true;
@@ -526,8 +531,13 @@ export function initVideoCarousel(siteConfig) {
       item.userMutedPref = nextMuted;
 
       if (!nextMuted) {
-        // Exclusive audio: silence every other reel and update their buttons before unmuting this one
+        // Exclusive audio: silence every other reel and active repertoire preview before unmuting
         muteAllReels(item);
+        window.dispatchEvent(
+          new CustomEvent('m4:media-play', {
+            detail: { source: 'video', reelId: item.card.dataset.reelId || '' },
+          })
+        );
       }
 
       item.video.muted = nextMuted;
@@ -557,6 +567,11 @@ export function initVideoCarousel(siteConfig) {
       if (!item.video.muted) {
         muteAllReels(item);
       }
+      window.dispatchEvent(
+        new CustomEvent('m4:media-play', {
+          detail: { source: 'video', reelId: item.card.dataset.reelId || '' },
+        })
+      );
       syncCardControlsUI(item);
     });
 
@@ -567,6 +582,11 @@ export function initVideoCarousel(siteConfig) {
     item.video?.addEventListener('volumechange', () => {
       if (!item.video.muted) {
         muteAllReels(item);
+        window.dispatchEvent(
+          new CustomEvent('m4:media-play', {
+            detail: { source: 'video', reelId: item.card.dataset.reelId || '' },
+          })
+        );
       }
       syncCardControlsUI(item);
     });
@@ -591,7 +611,12 @@ export function initVideoCarousel(siteConfig) {
     controllers.forEach((item) => visibilityObserver.observe(item.card));
   }
 
-  // Pause active video immediately if user opens Gallery Lightbox or switches browser tab
+  // Pause active video immediately if user plays a repertoire audio preview, opens Gallery Lightbox, or switches tab
+  window.addEventListener('m4:media-play', (event) => {
+    if (event.detail?.source !== 'video') {
+      pauseAllReels();
+    }
+  });
   window.addEventListener('m4:gallery-open', () => pauseAllReels());
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {

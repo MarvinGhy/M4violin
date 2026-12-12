@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Lightweight High-Speed NFC Digital Card (/live)
+ * M4Violin — Lightweight High-Speed NFC Digital Card (/live)
  * - Zero heavy runtime dependencies (no GSAP, no Lenis, no 113-song JSON, no video carousel)
  * - Shares m4-theme localStorage and circular View Transitions API wave via theme.js
  * - Pre-decodes dual PNG portraits for zero-flicker outfit transitions
@@ -12,10 +12,11 @@ import '../styles/main.css';
 
 import { loadSiteConfig } from './config.js';
 import { initTheme, toggleTheme, getCurrentTheme } from './theme.js';
+import { initLiquidGlass } from './liquid-glass.js';
 
 const CANONICAL_LIVE_URL = 'https://m4violin.com/live';
 const DEFAULT_WA_MESSAGE =
-  'Hola Miguel, acabo de escanear tu tarjeta M4 Violin y me gustaría recibir información para un evento.';
+  'Hola Miguel, acabo de escanear tu tarjeta M4Violin y me gustaría recibir información para un evento.';
 
 /**
  * Ensures external social URLs always include an explicit https:// scheme.
@@ -181,7 +182,7 @@ function hydrateLiveCard(config) {
   if (contact.whatsappNumber) {
     const digits = String(contact.whatsappNumber).replace(/\D/g, '');
     if (digits) {
-      const brandLabel = brand.name || 'M4 Violin';
+      const brandLabel = brand.name || 'M4Violin';
       const msg = `Hola Miguel, acabo de escanear tu tarjeta ${brandLabel} y me gustaría recibir información para un evento.`;
       setHrefAll('[data-live-whatsapp]', `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`);
     }
@@ -245,7 +246,7 @@ function initShareAction(getConfig) {
 
   shareBtn.addEventListener('click', async () => {
     const cfg = getConfig();
-    const brandName = cfg?.brand?.name || 'M4 Violin';
+    const brandName = cfg?.brand?.name || 'M4Violin';
     const signature = cfg?.brand?.signature || 'por Miguel Valdés';
     const city = cfg?.brand?.city || 'Ciudad del Carmen, Campeche';
 
@@ -285,6 +286,7 @@ async function bootstrapLive() {
 
   const initialTheme = initTheme();
   syncLiveThemeControl(initialTheme, null);
+  initLiquidGlass();
 
   document.querySelectorAll('[data-live-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', (event) => {

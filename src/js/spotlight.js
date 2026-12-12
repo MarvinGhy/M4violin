@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Metallic 1px Border Spotlight Controller
+ * M4Violin — Metallic 1px Border Spotlight Controller
  * Tracks pointer coordinates (--mx, --my) on .spotlight-card elements
  * via requestAnimationFrame, strictly on fine-pointer desktop devices.
  */

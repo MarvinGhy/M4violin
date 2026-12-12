@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Central 5-Card Album Fan Collage & Scalable Fullscreen Lightbox
+ * M4Violin — Central 5-Card Album Fan Collage & Scalable Fullscreen Lightbox
  * - Hydrates #escenarios Block 1 dynamically from site.config.json -> gallery
  * - Renders an interactive 5-card vertical fan (1 protagonist center z-30, 2 intermediate z-20,
  *   2 subtle outer z-10) backed by a warm diffused sunlight / amber-burgundy aura
@@ -170,7 +170,7 @@ function normalizeFanCards(rawStack) {
     { src: '/media/img/galeria/stack-2.webp', alt: 'Recepción al atardecer', tone: 'amber' },
     {
       src: '/media/img/galeria/stack-hero.webp',
-      alt: 'M4 Violin en escenario',
+      alt: 'M4Violin en escenario',
       tone: 'champagne',
       isCenter: true,
     },
@@ -218,7 +218,7 @@ export function initGalleryModal(siteConfig) {
       allPhotos.push({
         id: `${album.id}-${idx}`,
         src: photo.src,
-        title: photo.title || album.name || 'M4 Violin en vivo',
+        title: photo.title || album.name || 'M4Violin en vivo',
         albumId: album.id,
         albumName: album.name,
         tone: resolveAlbumTone(album.id, idx),
@@ -273,7 +273,7 @@ export function initGalleryModal(siteConfig) {
                 isCenter
                   ? `
                 <div class="m4-fan-center-caption">
-                  <span class="m4-fan-center-kicker">M4 Violin</span>
+                  <span class="m4-fan-center-kicker">M4Violin</span>
                   <span class="m4-fan-center-title">${escapeHtml(card.alt || 'Escenario en vivo')}</span>
                 </div>
               `
@@ -282,7 +282,7 @@ export function initGalleryModal(siteConfig) {
             </div>
             <img
               data-fan-img
-              alt="${escapeHtml(card.alt || 'Fotografía de M4 Violin en vivo')}"
+              alt="${escapeHtml(card.alt || 'Fotografía de M4Violin en vivo')}"
               decoding="async"
               class="m4-fan-card-img is-loading"
             />
@@ -374,7 +374,7 @@ export function initGalleryModal(siteConfig) {
       <!-- Top Bar: Horizontal Scrollable Album Pills + Close Button -->
       <header class="m4-lightbox-topbar">
         <h2 id="m4-gallery-lightbox-title" class="sr-only">
-          Galería fotográfica de álbumes en vivo — M4 Violin
+          Galería fotográfica de álbumes en vivo — M4Violin
         </h2>
 
         <div
@@ -923,6 +923,13 @@ export function initGalleryModal(siteConfig) {
         event.preventDefault();
         first.focus();
       }
+    }
+  });
+
+  // Prevent stuck scroll-lock across mobile bfcache transitions
+  window.addEventListener('pagehide', () => {
+    if (isOpen) {
+      setModalOpen(false);
     }
   });
 }

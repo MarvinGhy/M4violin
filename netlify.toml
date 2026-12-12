@@ -1,4 +1,4 @@
-# M4 Violin — Netlify MPA Production Configuration (index.html + live/index.html)
+# M4Violin — Netlify MPA Production Configuration (index.html + live/index.html)
 # Intentionally zero SPA catch-all (/* -> /index.html) so /live and /m4violin.vcf resolve natively.
 
 [build]

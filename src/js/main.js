@@ -152,8 +152,9 @@ async function bootstrap() {
     syncThemeUI(theme, siteConfig);
   });
 
-  // 1. Initialize core theme state (preserves validated View Transitions API in theme.js)
+  // 1. Initialize core theme state & immediate navbar optical glass on first frame
   initTheme();
+  initLiquidGlass();
 
   // 2. Load configuration first so Hero SplitText, Packages, FAQ, Footer & WhatsApp Dock receive real data
   try {

@@ -26,9 +26,9 @@ function syncVcardFromSiteConfig() {
   const lines = [
     'BEGIN:VCARD',
     'VERSION:3.0',
-    'FN:M4 Violin — Miguel Valdés',
+    'FN:M4Violin — Miguel Valdés',
     'N:Valdés;Miguel;;;',
-    'ORG:M4 Violin',
+    'ORG:M4Violin',
     'TITLE:Violinista de Concierto & Eventos',
     ...(whatsappDigits ? [`TEL;TYPE=CELL,VOICE,WHATSAPP:+${whatsappDigits}`] : []),
     ...(email ? [`EMAIL;TYPE=INTERNET,WORK:${email}`] : []),

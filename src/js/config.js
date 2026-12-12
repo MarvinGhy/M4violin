@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Site Configuration Loader
+ * M4Violin — Site Configuration Loader
  * Single source of truth loader for /data/site.config.json with in-memory cache.
  */
 

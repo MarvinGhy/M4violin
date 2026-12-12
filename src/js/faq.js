@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Compact Editorial FAQ Accordion
+ * M4Violin — Compact Editorial FAQ Accordion
  * - Hydrates questions and direct answers from /data/site.config.json -> faq
  * - Ultra-clean 1px hairline dividers, ph-thin ph-plus rotating 45deg on open,
  *   smooth CSS Grid 0fr -> 1fr height transition, and full WAI-ARIA button/region semantics

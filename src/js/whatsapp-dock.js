@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Floating WhatsApp Dock + "Tu Programa Musical" Drawer
+ * M4Violin — Floating WhatsApp Dock + "Tu Programa Musical" Drawer
  * - Bottom-right .liquid-glass capsule respecting env(safe-area-inset-bottom)
  * - Empty state (0 songs): "Cotizar evento"
  * - Active state (>=1 songs): "Tu programa" + animated vertical odometer + golden guiding pulse
@@ -72,7 +72,7 @@ async function copyTextToClipboard(text) {
 export function initWhatsappDock(siteConfig) {
   const rawPhone = siteConfig?.contact?.whatsappNumber || '529380000000';
   const whatsappDigits = String(rawPhone).replace(/\D/g, '') || '529380000000';
-  const brandName = siteConfig?.brand?.name || 'M4 Violin';
+  const brandName = siteConfig?.brand?.name || 'M4Violin';
 
   // Mount Dock + Drawer UI into body
   const root = document.createElement('div');
@@ -120,7 +120,7 @@ export function initWhatsappDock(siteConfig) {
       <!-- Drawer Header -->
       <header class="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-4 shrink-0">
         <div class="min-w-0">
-          <p class="type-micro text-[var(--accent-primary)]">M4 Violin · Curaduría</p>
+          <p class="type-micro text-[var(--accent-primary)]">M4Violin · Curaduría</p>
           <h2 id="m4-program-drawer-title" class="font-editorial text-2xl text-[var(--text-primary)] mt-1">
             Tu Programa Musical
           </h2>
@@ -625,6 +625,13 @@ export function initWhatsappDock(siteConfig) {
 
   window.addEventListener('m4:open-program-drawer', () => {
     setDrawerOpen(true);
+  });
+
+  // Prevent stuck scroll-lock across mobile bfcache transitions
+  window.addEventListener('pagehide', () => {
+    if (isOpen) {
+      setDrawerOpen(false);
+    }
   });
 
   // Initial sync

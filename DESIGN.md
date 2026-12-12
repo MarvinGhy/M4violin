@@ -1,7 +1,7 @@
-# DESIGN.md — M4 Violin ("El Concierto Interactivo")
+# DESIGN.md — M4Violin ("El Concierto Interactivo")
 
 ## 1. Identidad y Posicionamiento
-- **Marca:** M4 Violin (*por Miguel Valdés*).
+- **Marca:** M4Violin (*por Miguel Valdés*).
 - **Categoría:** Servicios musicales de alto nivel para bodas, galas y eventos corporativos en Ciudad del Carmen, Campeche (radio de 10 km).
 - **Personalidad Visual:** Editorial europeo, lujo silencioso (*quiet luxury*), alta relojería / casa parisina combinada con precisión interactiva estilo Apple.
 - **Idioma:** 100% Español de México, tono seguro, refinado, hospitalario y directo (sin exageraciones publicitarias ni clichés).
@@ -76,7 +76,7 @@ Toda superficie translúcida (`.liquid-glass`) debe combinar obligatoriamente:
 - **Restricción de Alcance por Sesión:** Cada sesión RUP implementa únicamente sus archivos asignados sin adelantarse a secciones futuras.
 
 ## 7. Decisiones Bloqueadas (Hito LCO — Fase 1 Cerrada)
-- **Tipografía Oficial Definitiva:** `05 · Luthier Francés`
+- **Tipografía Oficial Definitiva:** `05 · Atelier Editorial`
   - `--font-display`: `'Fraunces', Georgia, serif` (pesos 300, 400, 500 + cursiva 400).
   - `--font-body`: `'Instrument Sans', system-ui, sans-serif` (pesos 400, 500, 600).
 - **Laboratorio Tipográfico:** Retirado a partir de la Sesión 2 (ya cumplió su función).

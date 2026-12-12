@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Smart Floating Liquid-Glass Navigation Bar
+ * M4Violin — Smart Floating Liquid-Glass Navigation Bar
  * - Capsule bar fixed at top with reliable directional auto-hide (>96px down, >8px delta)
  *   and instant reveal on upward scroll (>8px delta or <80px near top)
  * - Works identically across 60Hz–240Hz Lenis desktop wheel and iOS/Android native touch scroll
@@ -97,10 +97,16 @@ export function initNavbar() {
     }
   });
 
-  // Auto-close mobile drawer when transitioning to desktop breakpoint
+  // Auto-close mobile drawer when transitioning to desktop breakpoint or leaving page
   const desktopQuery = window.matchMedia('(min-width: 768px)');
   desktopQuery.addEventListener('change', (e) => {
     if (e.matches && isMenuOpen) {
+      setMobileMenuOpen(false);
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (isMenuOpen) {
       setMobileMenuOpen(false);
     }
   });

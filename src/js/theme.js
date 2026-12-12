@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Dual Theme Engine (Día · Champagne ⇄ Noche · Borgoña)
+ * M4Violin — Dual Theme Engine (Día · Champagne ⇄ Noche · Borgoña)
  * - Auto-detection by local hour (06:00–18:59 -> day, 19:00–05:59 -> night)
  * - Manual override persisted in localStorage ('m4-theme')
  * - Circular View Transitions API reveal from exact click coordinates (clientX, clientY)

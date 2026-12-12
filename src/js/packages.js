@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Packages Section (Preludio · Gala · Magistral) & Atelier Audio Requirement
+ * M4Violin — Packages Section (Preludio · Gala · Magistral) & Atelier Audio Requirement
  * - Hydrates 100% of commercial tiers, options, instruments, attire, highlights, and
  *   audio fidelity requirements from /data/site.config.json (zero hardcoded prices)
  * - Editorial hierarchy: Gala (featured: true) stands out subtly with golden hairline border,
@@ -111,7 +111,7 @@ export function initPackages(siteConfig) {
 
   const rawPhone = siteConfig?.contact?.whatsappNumber || '529380000000';
   const whatsappDigits = String(rawPhone).replace(/\D/g, '') || '529380000000';
-  const brandName = siteConfig?.brand?.name || 'M4 Violin';
+  const brandName = siteConfig?.brand?.name || 'M4Violin';
 
   // 1. Render Packages Grid from site.config.json -> packages
   const packages = Array.isArray(siteConfig?.packages) ? siteConfig.packages : [];

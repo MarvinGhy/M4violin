@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Optical Liquid Glass Engine (iOS 26 Convex Bezel Refraction)
+ * M4Violin — Optical Liquid Glass Engine (iOS 26 Convex Bezel Refraction)
  * - Detects elements marked with [data-liquid-glass]
  * - On Chromium browsers (without prefers-reduced-motion):
  *   1. Paints a physical rounded-bezel convex displacement normal map on an offscreen <canvas>
@@ -22,6 +22,8 @@ const RESIZE_DEBOUNCE_MS = 150;
 let svgHost = null;
 let svgDefs = null;
 let instanceSeq = 0;
+let motionListenerBound = false;
+let fontsRefreshBound = false;
 const trackedElements = new Map();
 
 /**
@@ -150,8 +152,9 @@ function generateConvexBezelMap(width, height, radius, canvas) {
   const hy = h * 0.5;
   const r = Math.max(2, Math.min(radius, hx, hy));
 
-  // Physical curved glass bevel thickness along the pill perimeter (14px–24px)
-  const bezel = Math.max(8, Math.min(r * 0.86, 24));
+  // Physical curved glass bevel thickness along the pill perimeter (8px–20px),
+  // preserving an undistorted neutral center plateau behind navigation & CTA labels
+  const bezel = Math.max(8, Math.min(r * 0.72, 20));
   const invBezel = 1 / bezel;
 
   // Inner flat spine half-extents of the rounded rectangle
@@ -369,23 +372,44 @@ export function initLiquidGlass() {
           updateElementOpticalFilter(el, state);
         }, RESIZE_DEBOUNCE_MS);
       });
-      observer.observe(el);
+      try {
+        observer.observe(el, { box: 'border-box' });
+      } catch {
+        observer.observe(el);
+      }
       state.observer = observer;
     }
 
     trackedElements.set(el, state);
   });
 
+  // Re-verify dimensions once web fonts finish loading in case pill metrics shift subtly
+  if (!fontsRefreshBound && document.fonts && typeof document.fonts.ready?.then === 'function') {
+    fontsRefreshBound = true;
+    document.fonts.ready
+      .then(() => {
+        trackedElements.forEach((state, el) => {
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            updateElementOpticalFilter(el, state);
+          }
+        });
+      })
+      .catch(() => {});
+  }
+
   // React dynamically if user toggles OS prefers-reduced-motion while page is open
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  motionQuery.addEventListener('change', (e) => {
-    trackedElements.forEach((state, el) => {
-      if (e.matches) {
-        applyFallbackMode(el);
-      } else {
-        state.lastKey = '';
-        updateElementOpticalFilter(el, state);
-      }
+  if (!motionListenerBound) {
+    motionListenerBound = true;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    motionQuery.addEventListener('change', (e) => {
+      trackedElements.forEach((state, el) => {
+        if (e.matches) {
+          applyFallbackMode(el);
+        } else {
+          state.lastKey = '';
+          updateElementOpticalFilter(el, state);
+        }
+      });
     });
-  });
+  }
 }

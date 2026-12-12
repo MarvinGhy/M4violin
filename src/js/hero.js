@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Editorial Hero Reveal (GSAP SplitText) & Dual PNG Portrait Stage
+ * M4Violin — Editorial Hero Reveal (GSAP SplitText) & Dual PNG Portrait Stage
  * - Masked line reveal with GSAP SplitText (waits for Fraunces/Instrument Sans font load)
  * - Dual stacked transparent PNG portraits (/media/img/hero-day.png & /media/img/hero-night.png)
  *   pre-decoded in memory for zero-flicker View Transitions API circular wave attire swap

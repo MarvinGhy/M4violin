@@ -1,5 +1,5 @@
 /**
- * M4 Violin — Smooth Scroll Engine, Top Progress String & Ambient Color-Scrubbing
+ * M4Violin — Smooth Scroll Engine, Top Progress String & Ambient Color-Scrubbing
  * - Lenis active strictly on fine-pointer desktop devices without reduced-motion
  * - Native OS scroll preserved 100% on touch mobile/tablet devices
  * - Synced with gsap.ticker & ScrollTrigger.update
@@ -53,7 +53,14 @@ export function scrollToTarget(target, { offset = 0 } = {}) {
  * Initializes Lenis (desktop only), top 2px progress string, and ambient halo color-scrubbing.
  */
 export function initScroll() {
-  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  // Prevent dynamic mobile URL/address-bar show/hide on upward scroll reversal
+  // from firing synchronous ScrollTrigger layout recalculations mid-gesture
+  ScrollTrigger.config({
+    ignoreMobileResize: true,
+  });
+
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches && !isCoarsePointer;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 1. Lenis Smooth Scroll — strictly desktop pointer: fine & no reduced motion

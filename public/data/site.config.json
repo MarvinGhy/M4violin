@@ -1,6 +1,6 @@
 {
     "brand": {
-        "name": "M4 Violin",
+        "name": "M4Violin",
         "artist": "Miguel Valdés",
         "signature": "por Miguel Valdés",
         "city": "Ciudad del Carmen, Campeche",
@@ -223,7 +223,7 @@
             },
             {
                 "src": "/media/img/galeria/stack-hero.webp",
-                "alt": "M4 Violin en escenario",
+                "alt": "M4Violin en escenario",
                 "tone": "champagne",
                 "isCenter": true
             },
