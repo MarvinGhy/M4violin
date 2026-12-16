@@ -12,6 +12,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { toggleTheme } from './theme.js';
 import { scrollToTarget } from './scroll.js';
+import { isBodyScrollLocked, lockBodyScroll, unlockBodyScroll } from './scroll-lock.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,11 +30,19 @@ export function initNavbar() {
   const mobileMenu = document.querySelector('[data-mobile-menu]');
   const mobileBackdrop = document.querySelector('[data-mobile-backdrop]');
   const mobileIcon = document.querySelector('[data-mobile-menu-icon]');
+  const socialToggleBtn = document.querySelector('[data-social-popover-toggle]');
+  const socialPopover = document.querySelector('[data-social-popover]');
+  const socialCloseBtn = document.querySelector('[data-social-popover-close]');
+  const socialCopyBtn = document.querySelector('[data-social-copy]');
+  const socialCopyIcon = document.querySelector('[data-social-copy-icon]');
+  const socialCopyLabel = document.querySelector('[data-social-copy-label]');
   const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
   const scrollLinks = Array.from(document.querySelectorAll('[data-scroll-link]'));
   const navThemeButtons = Array.from(document.querySelectorAll('[data-nav-theme-toggle]'));
 
   let isMenuOpen = false;
+  let isSocialOpen = false;
+  let copyTimer = 0;
 
   // Bind theme switcher button(s) cleanly to the validated toggleTheme function
   navThemeButtons.forEach((btn) => {
@@ -45,10 +54,38 @@ export function initNavbar() {
     });
   });
 
+  // Apple Liquid Glass Social Popover (@m4violin) state manager
+  function setSocialPopoverOpen(open, { returnFocus = false } = {}) {
+    if (!socialPopover || !socialToggleBtn) return;
+    if (isSocialOpen === open) return;
+    isSocialOpen = open;
+
+    if (open && isMenuOpen) {
+      setMobileMenuOpen(false);
+    }
+
+    socialToggleBtn.setAttribute('aria-expanded', String(open));
+    socialToggleBtn.classList.toggle('is-active', open);
+    socialPopover.classList.toggle('is-open', open);
+    socialPopover.setAttribute('aria-hidden', String(!open));
+
+    if (open && navShell) {
+      navShell.classList.remove('is-nav-hidden');
+    }
+
+    if (!open && returnFocus) {
+      socialToggleBtn.focus();
+    }
+  }
+
   // Mobile Drawer state manager
   function setMobileMenuOpen(open, { returnFocus = false } = {}) {
     if (!mobileMenu || !mobileToggleBtn) return;
     isMenuOpen = open;
+
+    if (open && isSocialOpen) {
+      setSocialPopoverOpen(false);
+    }
 
     mobileToggleBtn.setAttribute('aria-expanded', String(open));
     mobileToggleBtn.setAttribute(
@@ -68,15 +105,93 @@ export function initNavbar() {
       mobileIcon.classList.toggle('ph-x', open);
     }
 
-    // Never hide navbar while drawer is open
-    if (open && navShell) {
-      navShell.classList.remove('is-nav-hidden');
+    if (open) {
+      lockBodyScroll('mobile-menu');
+      if (navShell) {
+        navShell.classList.remove('is-nav-hidden');
+      }
+    } else {
+      unlockBodyScroll('mobile-menu');
     }
 
     if (!open && returnFocus) {
       mobileToggleBtn.focus();
     }
   }
+
+  if (socialToggleBtn) {
+    socialToggleBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setSocialPopoverOpen(!isSocialOpen);
+      if (event.detail > 0 && !isSocialOpen && socialToggleBtn instanceof HTMLElement) {
+        socialToggleBtn.blur();
+      }
+    });
+  }
+
+  if (socialCloseBtn) {
+    socialCloseBtn.addEventListener('click', () => {
+      setSocialPopoverOpen(false, { returnFocus: true });
+    });
+  }
+
+  // Copy "@m4violin" to clipboard with brief "¡Copiado!" confirmation
+  if (socialCopyBtn) {
+    socialCopyBtn.addEventListener('click', async () => {
+      const handle = '@m4violin';
+      let copied = false;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(handle);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = handle;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {
+          copied = false;
+        }
+      }
+
+      window.clearTimeout(copyTimer);
+      if (copied) {
+        socialCopyBtn.classList.add('is-copied');
+        socialCopyIcon?.classList.remove('ph-copy');
+        socialCopyIcon?.classList.add('ph-check');
+        if (socialCopyLabel) socialCopyLabel.textContent = '¡Copiado!';
+      }
+
+      copyTimer = window.setTimeout(() => {
+        socialCopyBtn.classList.remove('is-copied');
+        socialCopyIcon?.classList.remove('ph-check');
+        socialCopyIcon?.classList.add('ph-copy');
+        if (socialCopyLabel) socialCopyLabel.textContent = 'Copiar';
+      }, 2000);
+    });
+  }
+
+  // Close social popover when clicking/tapping anywhere outside the card & trigger
+  document.addEventListener('click', (event) => {
+    if (!isSocialOpen) return;
+    const target = event.target instanceof Node ? event.target : null;
+    if (!target) return;
+    if (socialPopover?.contains(target) || socialToggleBtn?.contains(target)) {
+      return;
+    }
+    setSocialPopoverOpen(false);
+  });
 
   if (mobileToggleBtn) {
     mobileToggleBtn.addEventListener('click', () => {
@@ -90,9 +205,12 @@ export function initNavbar() {
     });
   }
 
-  // Close mobile drawer on Escape
+  // Close mobile drawer or social popover on Escape
   window.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isMenuOpen) {
+    if (event.key !== 'Escape') return;
+    if (isSocialOpen) {
+      setSocialPopoverOpen(false, { returnFocus: true });
+    } else if (isMenuOpen) {
       setMobileMenuOpen(false, { returnFocus: true });
     }
   });
@@ -108,6 +226,9 @@ export function initNavbar() {
   window.addEventListener('pagehide', () => {
     if (isMenuOpen) {
       setMobileMenuOpen(false);
+    }
+    if (isSocialOpen) {
+      setSocialPopoverOpen(false);
     }
   });
 
@@ -184,6 +305,11 @@ export function initNavbar() {
     const evaluateNavbarVisibility = () => {
       ticking = false;
 
+      // Ignore synthetic scroll=0 events triggered while a modal/album pins body with position:fixed
+      if (isBodyScrollLocked()) {
+        return;
+      }
+
       const maxScroll = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight
@@ -210,7 +336,7 @@ export function initNavbar() {
       lastY = currentY;
       const travel = currentY - anchorY;
 
-      if (isMenuOpen || currentY < TOP_SAFE_ZONE_Y || hasProtectedFocus()) {
+      if (isMenuOpen || isSocialOpen || currentY < TOP_SAFE_ZONE_Y || hasProtectedFocus()) {
         navShell.classList.remove('is-nav-hidden');
         anchorY = currentY;
         return;
@@ -235,6 +361,13 @@ export function initNavbar() {
       },
       { passive: true }
     );
+
+    window.addEventListener('m4:scroll-unlock', (event) => {
+      const restoredY =
+        typeof event.detail?.scrollY === 'number' ? event.detail.scrollY : window.scrollY;
+      lastY = Math.max(0, restoredY);
+      anchorY = lastY;
+    });
 
     // Ensure keyboard Tab into a hidden navbar immediately reveals it
     navShell.addEventListener('focusin', () => {

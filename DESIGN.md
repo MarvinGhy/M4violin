@@ -1,7 +1,7 @@
 # DESIGN.md — M4Violin ("El Concierto Interactivo")
 
 ## 1. Identidad y Posicionamiento
-- **Marca:** M4Violin (*por Miguel Valdés*).
+- **Marca:** M4Violin (*por Miguel Valdes*).
 - **Categoría:** Servicios musicales de alto nivel para bodas, galas y eventos corporativos en Ciudad del Carmen, Campeche (radio de 10 km).
 - **Personalidad Visual:** Editorial europeo, lujo silencioso (*quiet luxury*), alta relojería / casa parisina combinada con precisión interactiva estilo Apple.
 - **Idioma:** 100% Español de México, tono seguro, refinado, hospitalario y directo (sin exageraciones publicitarias ni clichés).

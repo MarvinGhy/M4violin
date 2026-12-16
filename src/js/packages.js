@@ -35,14 +35,20 @@ function escapeHtml(str) {
 function readDraftMeta() {
   try {
     const raw = window.sessionStorage.getItem(META_STORAGE_KEY);
-    if (!raw) return { eventType: '', eventDate: '' };
+    if (!raw) return { eventType: '', eventDateLabel: '' };
     const parsed = JSON.parse(raw);
-    return {
-      eventType: typeof parsed?.eventType === 'string' ? parsed.eventType.trim() : '',
-      eventDate: typeof parsed?.eventDate === 'string' ? parsed.eventDate.trim() : '',
-    };
+    const eventType = typeof parsed?.eventType === 'string' ? parsed.eventType.trim() : '';
+    let eventDateLabel = '';
+    if (parsed?.dateTbd === true) {
+      eventDateLabel = 'Por definir';
+    } else if (typeof parsed?.formattedDate === 'string' && parsed.formattedDate.trim()) {
+      eventDateLabel = parsed.formattedDate.trim();
+    } else if (typeof parsed?.eventDate === 'string' && parsed.eventDate.trim()) {
+      eventDateLabel = parsed.eventDate.trim();
+    }
+    return { eventType, eventDateLabel };
   } catch {
-    return { eventType: '', eventDate: '' };
+    return { eventType: '', eventDateLabel: '' };
   }
 }
 
@@ -55,17 +61,23 @@ function readDraftMeta() {
  */
 function buildPackageWhatsappUrl(pkg, whatsappDigits, brandName) {
   const songs = getSelectedSongs();
-  const { eventType, eventDate } = readDraftMeta();
-  const pkgLabel = pkg.priceDisplay ? `${pkg.name} (${pkg.priceDisplay})` : pkg.name;
+  const { eventType, eventDateLabel } = readDraftMeta();
+  let pkgLabel = pkg.priceDisplay ? `${pkg.name} (${pkg.priceDisplay})` : pkg.name;
+
+  if (pkg.id === 'preludio') {
+    pkgLabel = `${pkg.name} (${pkg.priceDisplay || 'Desde $850 MXN'} · presentación continua sin división en bloques)`;
+  } else if (pkg.id === 'gala') {
+    pkgLabel = `${pkg.name} (${pkg.priceDisplay || 'Desde $1,700 MXN'} · divisible en bloques)`;
+  }
 
   const lines = [
     `Hola Miguel, me gustaría cotizar el paquete *${pkgLabel}* de ${brandName} para mi evento.`,
   ];
 
-  if (eventType || eventDate) {
+  if (eventType || eventDateLabel) {
     lines.push('');
     if (eventType) lines.push(`• Tipo de evento: ${eventType}`);
-    if (eventDate) lines.push(`• Fecha tentativa: ${eventDate}`);
+    if (eventDateLabel) lines.push(`• Fecha: ${eventDateLabel}`);
   }
 
   if (songs.length > 0) {
@@ -165,11 +177,6 @@ export function initPackages(siteConfig) {
                 <h3 class="font-editorial font-normal text-2xl sm:text-[1.75rem] leading-tight tracking-[-0.015em] text-[var(--text-primary)]">
                   ${escapeHtml(pkg.name)}
                 </h3>
-                ${
-                  isFeatured && pkg.tag
-                    ? `<span class="m4-pkg-badge">${escapeHtml(pkg.tag)}</span>`
-                    : ''
-                }
               </div>
               <p class="m4-pkg-price tabular-nums">${escapeHtml(pkg.priceDisplay)}</p>
             </header>

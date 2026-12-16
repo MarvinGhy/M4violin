@@ -1,7 +1,7 @@
 /**
  * M4Violin — Dual Theme Engine (Día · Champagne ⇄ Noche · Borgoña)
- * - Auto-detection by local hour (06:00–18:59 -> day, 19:00–05:59 -> night)
- * - Manual override persisted in localStorage ('m4-theme')
+ * - Auto-detection by OS preference (prefers-color-scheme: dark -> night, light -> day)
+ * - Live OS sync when the visitor has not saved a manual override in localStorage ('m4-theme')
  * - Circular View Transitions API reveal from exact click coordinates (clientX, clientY)
  * - Respects prefers-reduced-motion and degrades gracefully
  */
@@ -14,7 +14,26 @@ const RUBATO_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 let fallbackTimer = null;
 
 /**
- * Computes theme automatically from the visitor's local clock.
+ * Detects theme automatically from the visitor's OS/device color scheme preference.
+ * @returns {'day' | 'night'}
+ */
+export function getSystemPreferredTheme() {
+  try {
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    ) {
+      return 'night';
+    }
+  } catch {
+    // Fallback to day if matchMedia is unavailable
+  }
+  return 'day';
+}
+
+/**
+ * Computes theme automatically from the visitor's local clock (legacy helper).
  * @returns {'day' | 'night'}
  */
 export function getAutoThemeByHour(date = new Date()) {
@@ -44,7 +63,7 @@ export function getCurrentTheme() {
   if (VALID_THEMES.has(attr)) {
     return attr;
   }
-  return getStoredTheme() ?? getAutoThemeByHour();
+  return getStoredTheme() ?? getSystemPreferredTheme();
 }
 
 /**
@@ -267,12 +286,16 @@ export function toggleTheme(event) {
   });
 }
 
+let systemSchemeListenerBound = false;
+
 /**
- * Initializes theme state, binds all [data-theme-toggle] controls, and emits initial event.
+ * Initializes theme state, binds all [data-theme-toggle] controls,
+ * listens to OS prefers-color-scheme changes when no manual override exists,
+ * and emits initial event.
  * @returns {'day' | 'night'}
  */
 export function initTheme() {
-  const initialTheme = getCurrentTheme();
+  const initialTheme = getStoredTheme() ?? getSystemPreferredTheme();
   applyThemeToDOM(initialTheme);
 
   const toggleButtons = document.querySelectorAll('[data-theme-toggle]');
@@ -281,6 +304,24 @@ export function initTheme() {
       toggleTheme(event);
     });
   });
+
+  // Sync automatically with OS dark/light changes only when user has NOT set a manual choice
+  if (!systemSchemeListenerBound && typeof window.matchMedia === 'function') {
+    systemSchemeListenerBound = true;
+    const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleSystemSchemeChange = (event) => {
+      if (getStoredTheme() !== null) return;
+      const nextTheme = event.matches ? 'night' : 'day';
+      applyThemeToDOM(nextTheme);
+      emitThemeChange(nextTheme, 'system');
+    };
+
+    if (typeof darkSchemeQuery.addEventListener === 'function') {
+      darkSchemeQuery.addEventListener('change', handleSystemSchemeChange);
+    } else if (typeof darkSchemeQuery.addListener === 'function') {
+      darkSchemeQuery.addListener(handleSystemSchemeChange);
+    }
+  }
 
   emitThemeChange(initialTheme, 'init');
   return initialTheme;

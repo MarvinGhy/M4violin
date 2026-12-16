@@ -12,7 +12,7 @@
  *   - Pauses Lenis, locks background scroll, and notifies video carousel to pause active reels
  */
 
-import { getLenis } from './scroll.js';
+import { lockBodyScroll, unlockBodyScroll } from './scroll-lock.js';
 
 /** @type {Map<string, Promise<string | null>>} */
 const imageAssetCache = new Map();
@@ -415,8 +415,8 @@ export function initGalleryModal(siteConfig) {
               <span class="m4-lb-fallback-hairline"></span>
               <div data-lb-fallback-motif class="m4-lb-fallback-motif-wrap"></div>
               <div class="m4-lb-fallback-meta">
-                <span data-lb-fallback-album class="type-micro text-[var(--accent-primary)]"></span>
-                <p data-lb-fallback-title class="font-editorial text-lg sm:text-xl text-[#F5EFE6] mt-1.5 px-4 text-center text-balance"></p>
+                <span data-lb-fallback-album class="type-micro text-[var(--plate-ink)]"></span>
+                <p data-lb-fallback-title class="font-editorial text-lg sm:text-xl text-[var(--plate-title)] mt-1.5 px-4 text-center text-balance"></p>
                 <span class="m4-lb-fallback-badge">Archivo visual · Próximamente</span>
               </div>
             </div>
@@ -433,9 +433,9 @@ export function initGalleryModal(siteConfig) {
           <!-- Concise Caption: Brief Title + Album Tag + Tabular Counter -->
           <figcaption class="m4-lb-caption">
             <div class="min-w-0 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-              <p data-lb-title class="font-editorial text-base sm:text-lg text-[#F5EFE6] truncate"></p>
-              <span class="hidden sm:inline text-[#D6B46C]/45" aria-hidden="true">·</span>
-              <span data-lb-album-tag class="text-xs tracking-[0.06em] uppercase text-[#D6B46C]"></span>
+              <p data-lb-title class="font-editorial text-base sm:text-lg text-[var(--text-primary)] truncate"></p>
+              <span class="hidden sm:inline text-[var(--accent-primary)]/45" aria-hidden="true">·</span>
+              <span data-lb-album-tag class="text-xs tracking-[0.06em] uppercase text-[var(--accent-primary)]"></span>
             </div>
             <span data-lb-counter aria-live="polite" class="m4-lb-counter tabular-nums">01 / 11</span>
           </figcaption>
@@ -746,7 +746,7 @@ export function initGalleryModal(siteConfig) {
       window.dispatchEvent(new CustomEvent('m4:gallery-open'));
 
       document.body.classList.add('is-modal-open');
-      getLenis()?.stop();
+      lockBodyScroll('gallery-lightbox');
 
       if (albumId && albumId !== activeAlbumId) {
         selectAlbum(albumId);
@@ -763,9 +763,7 @@ export function initGalleryModal(siteConfig) {
       }, 40);
     } else {
       document.body.classList.remove('is-modal-open');
-      if (!document.body.classList.contains('is-drawer-open')) {
-        getLenis()?.start();
-      }
+      unlockBodyScroll('gallery-lightbox');
       if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
         lastFocusedEl.focus();
       }
@@ -834,6 +832,21 @@ export function initGalleryModal(siteConfig) {
       showSlide(idx, { direction: idx > activeIndex ? 1 : -1 });
     }
   });
+
+  // Prevent iOS Safari background rubber-band drag behind the open album lightbox
+  // while preserving horizontal scroll on album filter pills & thumbnail strip
+  modalRoot.addEventListener(
+    'touchmove',
+    (event) => {
+      if (!isOpen) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target && target.closest('.m4-lb-pills-scroll, .m4-lb-thumbs-scroll')) {
+        return;
+      }
+      event.preventDefault();
+    },
+    { passive: false }
+  );
 
   // Mobile Touch Swipe Left / Right inside photo viewport
   if (viewportEl instanceof HTMLElement) {

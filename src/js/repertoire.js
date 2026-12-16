@@ -1,19 +1,16 @@
 /**
- * M4Violin — Interactive Repertoire Engine (113 Works + Audio Previews + GSAP Flip)
- * - Loads /data/repertorio.json (momentos, generos, canciones)
- * - Accent-insensitive instant search (.normalize('NFD')) across title, artist, ID, and genre
- * - Dynamic horizontal moment pills (46px touch height) + genre selector
- * - Clean editorial concert-program rows:
- *   - Compact monospace code (left) + 1-line truncated Fraunces title & artist (center)
- *   - Matched circular Preview button (SVG 1.5px progress ring) + Add/Remove button (right)
- *   - Zero tags cluttering song rows; full-bleed selection background on mobile
- * - Non-blocking GSAP Flip transitions with strict tween cleanup & clearProps on completion
- * - Shared URL (?p=...) banner notification with one-tap program review
+ * M4Violin — Clean Featured Repertoire Showcase + Large Apple Liquid Glass Full-Catalog Modal
+ * - Main page (#repertorio): Displays ONLY the 6 curated most famous/featured works with
+ *   Play (floating pill player) + Add/Remove controls, followed by the protagonist
+ *   Liquid Glass button "Ver repertorio completo · +113 piezas"
+ * - Full-Catalog Apple Modal (#m4-repertoire-modal):
+ *   - Fixed/sticky header with always-visible × close button, accent-insensitive real-time search,
+ *     Apple scrollable Genre pills, and Event Moment pills — all 3 combinable simultaneously
+ *   - Strict iOS-safe background scroll lock (scroll-lock.js) + internal list scrolling only
+ *   - Full compatibility with the global floating pill audio player (pill z-index > modal z-index)
+ *   - Synchronized selection & audio preview state between main showcase and full modal
  */
 
-import gsap from 'gsap';
-import { Flip } from 'gsap/Flip';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   hydratePlaylistStore,
   hasSong,
@@ -23,19 +20,19 @@ import {
 import {
   initAudioPreviewExclusivity,
   toggleSongAudioPreview,
+  getActiveAudioState,
+  syncPreviewButtonUI,
 } from './audio-preview.js';
-
-gsap.registerPlugin(Flip, ScrollTrigger);
+import { lockBodyScroll, unlockBodyScroll } from './scroll-lock.js';
 
 const REPERTOIRE_URL = '/data/repertorio.json';
-const INITIAL_VISIBLE_COUNT = 7;
-const MAX_FLIP_ANIMATED_NODES = 42;
+const LOCK_ID = 'repertoire-modal';
 
 /**
- * Curated cross-genre opening selection (Classical, Romantic/Bolero, Luis Miguel,
- * Modern Pop, Cinema, and Spanish Favorites) for high-impact initial preview.
+ * Curated 6 most iconic cross-genre works featured directly on the main page
+ * (Classical, Romantic Bolero, Luis Miguel, Modern Pop, Cinema, Spanish Classic).
  */
-const CURATED_OPENING_IDS = ['C01', 'B01', 'L01', 'P01', 'S01', 'R02', 'P04'];
+const CURATED_FEATURED_IDS = ['C01', 'B01', 'L01', 'P01', 'S01', 'R02'];
 
 let cachedRepertoire = null;
 
@@ -87,7 +84,156 @@ export async function loadRepertoireData() {
 }
 
 /**
- * Initializes the #repertorio interactive concert program section.
+ * Creates a clean editorial <li> row element for a song (used in both featured showcase and full modal).
+ * @param {Record<string, any>} song
+ * @param {{ isModalRow?: boolean }} [opts]
+ * @returns {HTMLLIElement}
+ */
+function buildSongRowElement(song, { isModalRow = false } = {}) {
+  const li = document.createElement('li');
+  li.className = isModalRow
+    ? 'repertoire-row repertoire-row--modal'
+    : 'repertoire-row spotlight-card';
+  li.dataset.songId = song.id;
+
+  const safeId = escapeHtml(song.id);
+  const safeTitle = escapeHtml(song.titulo);
+  const safeArtist = escapeHtml(song.artista);
+
+  li.innerHTML = `
+    <div class="repertoire-row-inner">
+      <div class="repertoire-code-col">
+        <span class="repertoire-code tabular-nums">${safeId}</span>
+      </div>
+
+      <div class="repertoire-main-col">
+        <h3 class="repertoire-title" title="${safeTitle}">${safeTitle}</h3>
+        <p class="repertoire-artist" title="${safeArtist}">${safeArtist}</p>
+      </div>
+
+      <div class="repertoire-action-col">
+        <button
+          type="button"
+          data-rep-preview-btn="${safeId}"
+          aria-pressed="false"
+          aria-label="Escuchar fragmento de ${safeTitle}"
+          title="Escuchar fragmento"
+          class="repertoire-preview-btn"
+        >
+          <svg class="repertoire-preview-ring" viewBox="0 0 44 44" aria-hidden="true">
+            <circle
+              class="repertoire-preview-ring-progress"
+              cx="22"
+              cy="22"
+              r="20.5"
+              fill="none"
+              stroke-width="1.5"
+            />
+          </svg>
+          <i data-preview-icon class="ph-thin ph-play text-base" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          data-rep-toggle-btn="${safeId}"
+          data-toggle-song="${safeId}"
+          aria-pressed="false"
+          class="repertoire-toggle-btn"
+        >
+          <i data-toggle-icon class="ph-thin ph-plus text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  `;
+
+  const previewBtn = li.querySelector('[data-rep-preview-btn]');
+  if (previewBtn instanceof HTMLButtonElement) {
+    previewBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      toggleSongAudioPreview(song, previewBtn);
+    });
+
+    // Hydrate current active playback state if this song is already loaded in the floating pill
+    const activeAudio = getActiveAudioState();
+    if (activeAudio.songId === song.id) {
+      syncPreviewButtonUI(previewBtn, song, activeAudio.state, activeAudio.progress);
+    }
+  }
+
+  return li;
+}
+
+/**
+ * Updates visual & ARIA selection state on a single song row.
+ * @param {HTMLLIElement} li
+ * @param {Record<string, any>} song
+ * @param {boolean} selected
+ */
+function syncRowSelectionState(li, song, selected) {
+  li.classList.toggle('is-selected', selected);
+
+  const btn = li.querySelector('[data-rep-toggle-btn]');
+  const icon = li.querySelector('[data-toggle-icon]');
+
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(selected));
+    btn.setAttribute(
+      'aria-label',
+      selected
+        ? `Quitar ${song.titulo} de ${song.artista} de tu programa`
+        : `Agregar ${song.titulo} de ${song.artista} a tu programa`
+    );
+    btn.setAttribute(
+      'title',
+      selected ? 'Quitar de tu programa' : 'Agregar a tu programa'
+    );
+  }
+
+  if (icon) {
+    icon.classList.toggle('ph-plus', !selected);
+    icon.classList.toggle('ph-check', selected);
+  }
+}
+
+/**
+ * Attaches clean delegated playlist-toggle click handling onto a song <ul> list.
+ * @param {HTMLElement} listEl
+ */
+function bindSongListSelectionClicks(listEl) {
+  listEl.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+
+    // Never toggle playlist selection when tapping the Audio Preview button
+    if (target.closest('[data-rep-preview-btn]')) {
+      return;
+    }
+
+    const row = target.closest('.repertoire-row');
+    if (!row) return;
+
+    const tappedToggleBtn = Boolean(target.closest('[data-rep-toggle-btn]'));
+    if (!tappedToggleBtn) {
+      const selection = window.getSelection?.();
+      if (
+        selection &&
+        selection.toString().trim().length > 0 &&
+        selection.anchorNode &&
+        row.contains(selection.anchorNode)
+      ) {
+        return;
+      }
+    }
+
+    const songId = row.getAttribute('data-song-id');
+    if (!songId) return;
+
+    toggleSong(songId);
+  });
+}
+
+/**
+ * Initializes the #repertorio featured showcase and mounts the Apple Liquid Glass full-catalog modal.
  */
 export async function initRepertoire() {
   const section = document.getElementById('repertorio');
@@ -95,26 +241,16 @@ export async function initRepertoire() {
 
   initAudioPreviewExclusivity();
 
-  const listEl = section.querySelector('[data-rep-list]');
-  const searchInput = section.querySelector('[data-rep-search]');
-  const clearSearchBtn = section.querySelector('[data-rep-search-clear]');
-  const momentsContainer = section.querySelector('[data-rep-moments]');
-  const genreSelect = section.querySelector('[data-rep-genre]');
-  const counterEl = section.querySelector('[data-rep-counter]');
-  const resetFiltersBtn = section.querySelector('[data-rep-reset]');
-  const expandWrap = section.querySelector('[data-rep-expand-wrap]');
-  const expandBtn = section.querySelector('[data-rep-expand-btn]');
-  const expandLabel = section.querySelector('[data-rep-expand-label]');
-  const emptyStateEl = section.querySelector('[data-rep-empty]');
-  const emptyResetBtn = section.querySelector('[data-rep-empty-reset]');
+  const featuredListEl = section.querySelector('[data-rep-featured-list]');
+  const openModalBtn = section.querySelector('[data-rep-open-modal]');
+  const totalBadgeEl = section.querySelector('[data-rep-total-badge]');
   const sharedBanner = section.querySelector('[data-rep-shared-banner]');
   const sharedText = section.querySelector('[data-rep-shared-text]');
   const sharedOpenBtn = section.querySelector('[data-rep-shared-open]');
   const sharedDismissBtn = section.querySelector('[data-rep-shared-dismiss]');
-  const totalBadgeEls = section.querySelectorAll('[data-rep-total-count]');
   const errorEl = section.querySelector('[data-rep-error]');
 
-  if (!listEl) return;
+  if (!featuredListEl) return;
 
   let data;
   try {
@@ -133,18 +269,16 @@ export async function initRepertoire() {
   const generosList = Array.isArray(data.generos) ? data.generos : [];
   const momentLabelById = new Map(momentosList.map((m) => [m.id, m.label]));
 
-  // Build a high-impact cross-genre opening order so the initial 7-work preview mixes
-  // recognizable classics, romantic standards, Luis Miguel, modern pop, and cinema
   const rawVisibleSongs = (Array.isArray(data.canciones) ? data.canciones : []).filter(
     (song) => song && song.visible !== false
   );
 
+  // Order catalog cleanly: 6 curated iconic openers -> remaining featured round-robin -> full catalog
   const rawById = new Map(rawVisibleSongs.map((s) => [s.id, s]));
   const orderedSongs = [];
   const usedIds = new Set();
 
-  // 1. Explicit curated cross-genre signature openers
-  for (const id of CURATED_OPENING_IDS) {
+  for (const id of CURATED_FEATURED_IDS) {
     const match = rawById.get(id);
     if (match && !usedIds.has(match.id)) {
       orderedSongs.push(match);
@@ -152,7 +286,6 @@ export async function initRepertoire() {
     }
   }
 
-  // 2. Interleave remaining featured ("destacada") works round-robin across genres
   const remainingFeatured = rawVisibleSongs.filter(
     (s) => s.destacada === true && !usedIds.has(s.id)
   );
@@ -175,7 +308,6 @@ export async function initRepertoire() {
     }
   }
 
-  // 3. Append the remaining catalog in original JSON order
   for (const song of rawVisibleSongs) {
     if (!usedIds.has(song.id)) {
       orderedSongs.push(song);
@@ -183,13 +315,17 @@ export async function initRepertoire() {
     }
   }
 
+  // Ensure every song has coherent moments fallback if any future entry omits them
   const allSongs = orderedSongs.map((song) => {
-    const momentLabels = Array.isArray(song.momentos)
-      ? song.momentos.map((mId) => momentLabelById.get(mId) || mId)
-      : [];
+    const momentos =
+      Array.isArray(song.momentos) && song.momentos.length > 0
+        ? song.momentos
+        : ['coctel'];
+    const momentLabels = momentos.map((mId) => momentLabelById.get(mId) || mId);
 
     return {
       ...song,
+      momentos,
       _momentLabels: momentLabels,
       _searchIndex: normalizeText(
         `${song.id} ${song.titulo} ${song.artista} ${song.genero} ${momentLabels.join(' ')}`
@@ -199,14 +335,14 @@ export async function initRepertoire() {
 
   const songMap = new Map(allSongs.map((s) => [s.id, s]));
   const totalCount = allSongs.length;
-  totalBadgeEls.forEach((el) => {
-    el.textContent = String(totalCount);
-  });
 
-  // Hydrate centralized playlist store (URL ?p=... takes priority over localStorage)
+  if (totalBadgeEl) {
+    totalBadgeEl.textContent = `+${totalCount} piezas`;
+  }
+
+  // Hydrate centralized playlist store (?p=... takes priority over localStorage)
   const { ids: initialSelectedIds, loadedFromSharedUrl } = hydratePlaylistStore(rawVisibleSongs);
 
-  // Show discreet editorial banner if visitor arrived via a shared ?p=... link
   if (loadedFromSharedUrl && initialSelectedIds.length > 0 && sharedBanner && sharedText) {
     const count = initialSelectedIds.length;
     sharedText.textContent = `Programa compartido cargado · ${count} ${
@@ -215,459 +351,577 @@ export async function initRepertoire() {
     sharedBanner.classList.remove('hidden');
   }
 
-  if (sharedOpenBtn) {
-    sharedOpenBtn.addEventListener('click', () => {
-      window.dispatchEvent(new CustomEvent('m4:open-program-drawer'));
-    });
+  sharedOpenBtn?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('m4:open-program-drawer'));
+  });
+
+  sharedDismissBtn?.addEventListener('click', () => {
+    sharedBanner?.classList.add('hidden');
+  });
+
+  // =========================================================================
+  // 1. MAIN PAGE SHOWCASE: Render ONLY the 6 most iconic / featured songs
+  // =========================================================================
+  const featuredSongs = allSongs.slice(0, CURATED_FEATURED_IDS.length);
+  /** @type {Map<string, HTMLLIElement>} */
+  const featuredRowMap = new Map();
+
+  const featuredFrag = document.createDocumentFragment();
+  for (const song of featuredSongs) {
+    const row = buildSongRowElement(song, { isModalRow: false });
+    syncRowSelectionState(row, song, hasSong(song.id));
+    featuredRowMap.set(song.id, row);
+    featuredFrag.appendChild(row);
   }
+  featuredListEl.replaceChildren(featuredFrag);
+  bindSongListSelectionClicks(featuredListEl);
 
-  if (sharedDismissBtn && sharedBanner) {
-    sharedDismissBtn.addEventListener('click', () => {
-      sharedBanner.classList.add('hidden');
-    });
-  }
+  // =========================================================================
+  // 2. LARGE APPLE LIQUID GLASS MODAL FOR "Ver repertorio completo"
+  // =========================================================================
+  const modalRoot = document.createElement('div');
+  modalRoot.id = 'm4-repertoire-modal';
+  modalRoot.className = 'm4-rep-modal';
+  modalRoot.setAttribute('role', 'dialog');
+  modalRoot.setAttribute('aria-modal', 'true');
+  modalRoot.setAttribute('aria-hidden', 'true');
+  modalRoot.setAttribute('aria-labelledby', 'm4-rep-modal-title');
+  modalRoot.setAttribute('data-lenis-prevent', '');
 
-  // Filter & pagination state
-  let activeMoment = 'all';
-  let activeGenre = 'all';
-  let searchQuery = '';
-  let isCatalogExpanded = false;
-  let refreshTimer = null;
-  let activeFlipAnimation = null;
-
-  /** @type {Map<string, HTMLLIElement>} Cached row elements by song.id for 60fps Flip & zero GC thrash */
-  const rowCache = new Map();
-
-  // 1. Render Dynamic Moment Pills from repertorio.json -> momentos
-  if (momentsContainer) {
-    const pills = [{ id: 'all', label: 'Todos los momentos' }, ...momentosList];
-    momentsContainer.innerHTML = pills
-      .map(
-        (m) => `
+  const genreChipsHtml = ['all', ...generosList]
+    .map((g) => {
+      const label = g === 'all' ? 'Todos' : g;
+      const active = g === 'all';
+      return `
         <button
           type="button"
-          data-moment-pill="${escapeHtml(m.id)}"
-          aria-pressed="${m.id === 'all' ? 'true' : 'false'}"
-          class="rep-moment-pill ${m.id === 'all' ? 'is-active' : ''}"
+          data-rep-modal-genre="${escapeHtml(g)}"
+          aria-pressed="${active ? 'true' : 'false'}"
+          class="m4-rep-chip ${active ? 'is-active' : ''}"
+        >
+          ${escapeHtml(label)}
+        </button>
+      `;
+    })
+    .join('');
+
+  const momentChipsHtml = [{ id: 'all', label: 'Todos los momentos' }, ...momentosList]
+    .map((m) => {
+      const active = m.id === 'all';
+      return `
+        <button
+          type="button"
+          data-rep-modal-moment="${escapeHtml(m.id)}"
+          aria-pressed="${active ? 'true' : 'false'}"
+          class="m4-rep-chip m4-rep-chip--moment ${active ? 'is-active' : ''}"
         >
           ${escapeHtml(m.label)}
         </button>
-      `
-      )
-      .join('');
+      `;
+    })
+    .join('');
 
-    momentsContainer.addEventListener('click', (event) => {
-      const btn = event.target instanceof Element ? event.target.closest('[data-moment-pill]') : null;
-      if (!btn) return;
-      const nextMoment = btn.getAttribute('data-moment-pill') || 'all';
-      if (nextMoment === activeMoment) return;
+  modalRoot.innerHTML = `
+    <div data-rep-modal-backdrop class="m4-rep-modal-backdrop"></div>
 
-      activeMoment = nextMoment;
-      momentsContainer.querySelectorAll('[data-moment-pill]').forEach((pill) => {
-        const active = pill.getAttribute('data-moment-pill') === activeMoment;
-        pill.classList.toggle('is-active', active);
-        pill.setAttribute('aria-pressed', String(active));
-      });
-
-      renderList({ animateFlip: true });
-    });
-  }
-
-  // 2. Render Dynamic Genre Options from repertorio.json -> generos
-  if (genreSelect instanceof HTMLSelectElement) {
-    genreSelect.innerHTML = [
-      '<option value="all">Todos los géneros</option>',
-      ...generosList.map(
-        (genero) => `<option value="${escapeHtml(genero)}">${escapeHtml(genero)}</option>`
-      ),
-    ].join('');
-
-    genreSelect.addEventListener('change', () => {
-      activeGenre = genreSelect.value || 'all';
-      renderList({ animateFlip: true });
-    });
-  }
-
-  // 3. Build or retrieve cached editorial <li> row for a song
-  function getOrCreateRow(song) {
-    let li = rowCache.get(song.id);
-    if (li) return li;
-
-    li = document.createElement('li');
-    li.className = 'repertoire-row spotlight-card';
-    li.dataset.songId = song.id;
-    li.dataset.flipId = song.id;
-
-    const safeId = escapeHtml(song.id);
-    const safeTitle = escapeHtml(song.titulo);
-    const safeArtist = escapeHtml(song.artista);
-
-    li.innerHTML = `
-      <div class="repertoire-row-inner">
-        <div class="repertoire-code-col">
-          <span class="repertoire-code tabular-nums">${safeId}</span>
-        </div>
-
-        <div class="repertoire-main-col">
-          <h3 class="repertoire-title" title="${safeTitle}">${safeTitle}</h3>
-          <p class="repertoire-artist" title="${safeArtist}">${safeArtist}</p>
-        </div>
-
-        <div class="repertoire-action-col">
-          <button
-            type="button"
-            data-rep-preview-btn="${safeId}"
-            aria-pressed="false"
-            aria-label="Escuchar fragmento de ${safeTitle}"
-            title="Escuchar fragmento"
-            class="repertoire-preview-btn"
-          >
-            <svg class="repertoire-preview-ring" viewBox="0 0 44 44" aria-hidden="true">
-              <circle
-                class="repertoire-preview-ring-progress"
-                cx="22"
-                cy="22"
-                r="20.5"
-                fill="none"
-                stroke-width="1.5"
-              />
-            </svg>
-            <i data-preview-icon class="ph-thin ph-play text-base" aria-hidden="true"></i>
-          </button>
+    <div class="m4-rep-modal-card">
+      <!-- Fixed Sticky Modal Header: Title, Always-Visible ×, Search + Genre + Moment -->
+      <header class="m4-rep-modal-header">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 id="m4-rep-modal-title" class="font-editorial font-normal text-2xl sm:text-[1.75rem] leading-tight tracking-[-0.02em] text-[var(--text-primary)]">
+              Repertorio completo
+            </h2>
+            <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-secondary)]">
+              <p data-rep-modal-counter aria-live="polite" class="tabular-nums">
+                Mostrando ${totalCount} de ${totalCount} obras
+              </p>
+              <button
+                type="button"
+                data-rep-modal-reset
+                class="hidden inline-flex items-center gap-1 font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
+              >
+                <i class="ph-thin ph-x text-xs" aria-hidden="true"></i>
+                <span>Limpiar filtros</span>
+              </button>
+            </div>
+          </div>
 
           <button
             type="button"
-            data-rep-toggle-btn="${safeId}"
-            data-toggle-song="${safeId}"
-            aria-pressed="false"
-            class="repertoire-toggle-btn"
+            data-rep-modal-close
+            aria-label="Cerrar repertorio completo"
+            title="Cerrar"
+            class="m4-rep-modal-close-btn"
           >
-            <i data-toggle-icon class="ph-thin ph-plus text-lg" aria-hidden="true"></i>
+            <i class="ph-thin ph-x text-lg" aria-hidden="true"></i>
           </button>
+        </div>
+
+        <!-- 1. Liquid Glass Real-Time Search -->
+        <form data-rep-modal-search-form role="search" class="relative mt-3.5 min-w-0">
+          <label for="m4-rep-modal-search" class="sr-only">
+            Buscar obra por título, artista o código
+          </label>
+          <i class="ph-thin ph-magnifying-glass pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base text-[var(--text-muted)]" aria-hidden="true"></i>
+          <input
+            id="m4-rep-modal-search"
+            type="search"
+            enterkeyhint="search"
+            data-rep-modal-search
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Buscar título, artista o código (ej. Canon, Luis Miguel)…"
+            class="rep-control-input m4-rep-modal-search-input pl-10 pr-10"
+          />
+          <button
+            type="button"
+            data-rep-modal-search-clear
+            aria-label="Limpiar búsqueda"
+            class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
+          >
+            <i class="ph-thin ph-x text-sm" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <!-- 2. Genre Horizontal Scrollable Apple Chips -->
+        <div class="mt-3 space-y-1.5 min-w-0">
+          <p class="m4-rep-filter-label">Género</p>
+          <div
+            data-rep-modal-genres
+            data-lenis-prevent
+            role="group"
+            aria-label="Filtrar por género musical"
+            class="m4-rep-chips-scroll"
+          >
+            ${genreChipsHtml}
+          </div>
+        </div>
+
+        <!-- 3. Event Moments Horizontal Scrollable Apple Chips -->
+        <div class="mt-2.5 space-y-1.5 min-w-0">
+          <p class="m4-rep-filter-label">Momento del evento</p>
+          <div
+            data-rep-modal-moments
+            data-lenis-prevent
+            role="group"
+            aria-label="Filtrar por momento del evento"
+            class="m4-rep-chips-scroll"
+          >
+            ${momentChipsHtml}
+          </div>
+        </div>
+      </header>
+
+      <!-- Internal Scrollable Catalog List (overscroll-behavior: contain) -->
+      <div data-rep-modal-body data-lenis-prevent class="m4-rep-modal-body">
+        <ul
+          data-rep-modal-list
+          aria-label="Lista completa de obras musicales"
+          class="w-full space-y-0"
+        ></ul>
+
+        <!-- Friendly Empty Filter State -->
+        <div
+          data-rep-modal-empty
+          class="hidden py-12 px-5 text-center space-y-3.5"
+        >
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--border-strong)] text-[var(--accent-primary)] mx-auto">
+            <i class="ph-thin ph-music-note text-xl" aria-hidden="true"></i>
+          </span>
+          <div class="space-y-1 max-w-sm mx-auto">
+            <p class="font-editorial text-lg text-[var(--text-primary)]">
+              Sin coincidencias para estos filtros
+            </p>
+            <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+              Prueba otra combinación o limpia los filtros. También podemos montar una canción especial fuera de catálogo en el paquete Gala.
+            </p>
+          </div>
+          <div class="pt-1">
+            <button type="button" data-rep-modal-empty-reset class="btn-base btn-glass text-xs min-h-[40px] px-4">
+              <span>Limpiar filtros</span>
+            </button>
+          </div>
         </div>
       </div>
-    `;
+    </div>
+  `;
 
-    const previewBtn = li.querySelector('[data-rep-preview-btn]');
-    if (previewBtn instanceof HTMLButtonElement) {
-      previewBtn.addEventListener('click', (event) => {
-        event.stopPropagation();
-        toggleSongAudioPreview(song, previewBtn);
-      });
+  const modalBackdrop = modalRoot.querySelector('[data-rep-modal-backdrop]');
+  const modalCard = modalRoot.querySelector('.m4-rep-modal-card');
+  const modalCloseBtn = modalRoot.querySelector('[data-rep-modal-close]');
+  const modalCounterEl = modalRoot.querySelector('[data-rep-modal-counter]');
+  const modalResetBtn = modalRoot.querySelector('[data-rep-modal-reset]');
+  const modalSearchForm = modalRoot.querySelector('[data-rep-modal-search-form]');
+  const modalSearchInput = modalRoot.querySelector('[data-rep-modal-search]');
+  const modalSearchClear = modalRoot.querySelector('[data-rep-modal-search-clear]');
+  const modalGenresEl = modalRoot.querySelector('[data-rep-modal-genres]');
+  const modalMomentsEl = modalRoot.querySelector('[data-rep-modal-moments]');
+  const modalBodyEl = modalRoot.querySelector('[data-rep-modal-body]');
+  const modalListEl = modalRoot.querySelector('[data-rep-modal-list]');
+  const modalEmptyEl = modalRoot.querySelector('[data-rep-modal-empty]');
+  const modalEmptyResetBtn = modalRoot.querySelector('[data-rep-modal-empty-reset]');
+
+  let isModalOpen = false;
+  let lastFocusedTrigger = null;
+  let activeGenre = 'all';
+  let activeMoment = 'all';
+  let searchQuery = '';
+  let modalTransitionToken = 0;
+  let modalOpenRaf1 = 0;
+  let modalOpenRaf2 = 0;
+  let modalCloseTimer = 0;
+
+  function cancelPendingModalTransitions() {
+    if (modalOpenRaf1) {
+      window.cancelAnimationFrame(modalOpenRaf1);
+      modalOpenRaf1 = 0;
     }
+    if (modalOpenRaf2) {
+      window.cancelAnimationFrame(modalOpenRaf2);
+      modalOpenRaf2 = 0;
+    }
+    if (modalCloseTimer) {
+      window.clearTimeout(modalCloseTimer);
+      modalCloseTimer = 0;
+    }
+  }
 
-    rowCache.set(song.id, li);
+  /** @type {Map<string, HTMLLIElement>} Cached modal rows by song ID */
+  const modalRowCache = new Map();
+
+  function getOrCreateModalRow(song) {
+    let li = modalRowCache.get(song.id);
+    if (li) return li;
+    li = buildSongRowElement(song, { isModalRow: true });
     syncRowSelectionState(li, song, hasSong(song.id));
+    modalRowCache.set(song.id, li);
     return li;
   }
 
   /**
-   * Updates visual & ARIA selection state on a single song row.
-   * @param {HTMLLIElement} li
-   * @param {Record<string, any>} song
-   * @param {boolean} selected
+   * Filters and renders the full catalog inside the modal combining Search + Genre + Moment in real time.
    */
-  function syncRowSelectionState(li, song, selected) {
-    li.classList.toggle('is-selected', selected);
-
-    const btn = li.querySelector('[data-rep-toggle-btn]');
-    const icon = li.querySelector('[data-toggle-icon]');
-
-    if (btn) {
-      btn.setAttribute('aria-pressed', String(selected));
-      btn.setAttribute(
-        'aria-label',
-        selected
-          ? `Quitar ${song.titulo} de ${song.artista} de tu programa`
-          : `Agregar ${song.titulo} de ${song.artista} a tu programa`
-      );
-      btn.setAttribute(
-        'title',
-        selected ? 'Quitar de tu programa' : 'Agregar a tu programa'
-      );
-    }
-
-    if (icon) {
-      icon.classList.toggle('ph-plus', !selected);
-      icon.classList.toggle('ph-check', selected);
-    }
-  }
-
-  /**
-   * Cancels any in-flight Flip / entrance tweens on cached rows and restores clean inline props
-   * so rapid filter taps or scroll reversals never leave stale transform/pointerEvents matrices.
-   */
-  function cleanupActiveRowAnimations() {
-    if (activeFlipAnimation) {
-      activeFlipAnimation.kill();
-      activeFlipAnimation = null;
-    }
-
-    const cachedNodes = Array.from(rowCache.values());
-    if (cachedNodes.length > 0) {
-      gsap.killTweensOf(cachedNodes);
-      gsap.set(cachedNodes, {
-        clearProps: 'transform,opacity,pointerEvents',
-      });
-    }
-  }
-
-  /**
-   * Computes filtered list and updates DOM cleanly with GSAP Flip (respecting reduced-motion & mobile 60fps).
-   * @param {{ animateFlip?: boolean }} [options]
-   */
-  function renderList({ animateFlip = false } = {}) {
-    cleanupActiveRowAnimations();
+  function renderModalList() {
+    if (!modalListEl) return;
 
     const normalizedQuery = normalizeText(searchQuery);
     const hasActiveFilter =
-      normalizedQuery.length > 0 || activeMoment !== 'all' || activeGenre !== 'all';
+      normalizedQuery.length > 0 || activeGenre !== 'all' || activeMoment !== 'all';
 
     const matched = allSongs.filter((song) => {
-      if (activeMoment !== 'all') {
-        if (!Array.isArray(song.momentos) || !song.momentos.includes(activeMoment)) {
-          return false;
-        }
-      }
-
       if (activeGenre !== 'all' && song.genero !== activeGenre) {
         return false;
       }
-
+      if (activeMoment !== 'all' && !song.momentos.includes(activeMoment)) {
+        return false;
+      }
       if (normalizedQuery.length > 0 && !song._searchIndex.includes(normalizedQuery)) {
         return false;
       }
-
       return true;
     });
 
-    // When no filter/search is active and catalog is collapsed, show curated initial sample (7 works)
-    const shouldSlice =
-      !hasActiveFilter && !isCatalogExpanded && matched.length > INITIAL_VISIBLE_COUNT;
-    const visibleSongs = shouldSlice ? matched.slice(0, INITIAL_VISIBLE_COUNT) : matched;
-    const remainingCount = matched.length - visibleSongs.length;
+    const frag = document.createDocumentFragment();
+    const activeAudio = getActiveAudioState();
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const currentRows = Array.from(listEl.querySelectorAll('.repertoire-row'));
-    const canRunFlip =
-      animateFlip &&
-      !prefersReducedMotion &&
-      currentRows.length > 0 &&
-      currentRows.length <= MAX_FLIP_ANIMATED_NODES &&
-      visibleSongs.length <= MAX_FLIP_ANIMATED_NODES;
-
-    const flipState = canRunFlip ? Flip.getState(currentRows) : null;
-
-    // Update DOM list using cached row elements
-    const fragment = document.createDocumentFragment();
-    for (const song of visibleSongs) {
-      const row = getOrCreateRow(song);
+    for (const song of matched) {
+      const row = getOrCreateModalRow(song);
       syncRowSelectionState(row, song, hasSong(song.id));
-      fragment.appendChild(row);
-    }
-
-    listEl.replaceChildren(fragment);
-
-    const clearRenderedRowProps = () => {
-      const rows = Array.from(listEl.querySelectorAll('.repertoire-row'));
-      if (rows.length > 0) {
-        gsap.set(rows, { clearProps: 'transform,opacity,pointerEvents' });
-      }
-      activeFlipAnimation = null;
-    };
-
-    // Animate transition without blocking pointer events
-    if (flipState) {
-      activeFlipAnimation = Flip.from(flipState, {
-        duration: 0.4,
-        ease: 'power3.out',
-        stagger: 0.012,
-        prune: true,
-        onEnter: (elements) =>
-          gsap.fromTo(
-            elements,
-            { opacity: 0, y: 10 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.3,
-              stagger: 0.012,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity,pointerEvents',
-            }
-          ),
-        onComplete: clearRenderedRowProps,
-        onInterrupt: clearRenderedRowProps,
-      });
-    } else if (animateFlip && !prefersReducedMotion && visibleSongs.length > 0) {
-      // Lightweight GPU entrance for large expansions (>42 items) to keep 60fps on mobile phones
-      const newlyShown = Array.from(listEl.children).slice(0, 24);
-      activeFlipAnimation = gsap.fromTo(
-        newlyShown,
-        { opacity: 0, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.3,
-          stagger: 0.01,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,pointerEvents',
-          onComplete: clearRenderedRowProps,
-          onInterrupt: clearRenderedRowProps,
+      const previewBtn = row.querySelector('[data-rep-preview-btn]');
+      if (previewBtn instanceof HTMLButtonElement) {
+        if (activeAudio.songId === song.id) {
+          syncPreviewButtonUI(previewBtn, song, activeAudio.state, activeAudio.progress);
+        } else {
+          syncPreviewButtonUI(previewBtn, song, 'idle', 0);
         }
-      );
-    }
-
-    // Update dynamic counter & controls visibility
-    if (counterEl) {
-      if (hasActiveFilter) {
-        counterEl.textContent = `Mostrando ${matched.length} de ${totalCount} obras`;
-      } else {
-        counterEl.textContent = `Mostrando ${visibleSongs.length} de ${totalCount} obras`;
       }
+      frag.appendChild(row);
     }
 
-    if (clearSearchBtn) {
-      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+    modalListEl.replaceChildren(frag);
+    modalListEl.classList.toggle('hidden', matched.length === 0);
+    modalEmptyEl?.classList.toggle('hidden', matched.length > 0);
+    modalResetBtn?.classList.toggle('hidden', !hasActiveFilter);
+    modalSearchClear?.classList.toggle('hidden', searchQuery.length === 0);
+
+    if (modalCounterEl) {
+      modalCounterEl.textContent = `Mostrando ${matched.length} de ${totalCount} obras`;
     }
 
-    if (resetFiltersBtn) {
-      resetFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
+    if (modalBodyEl) {
+      modalBodyEl.scrollTop = 0;
     }
-
-    if (emptyStateEl) {
-      emptyStateEl.classList.toggle('hidden', matched.length > 0);
-    }
-
-    listEl.classList.toggle('hidden', matched.length === 0);
-
-    if (expandWrap && expandLabel) {
-      if (shouldSlice && remainingCount > 0) {
-        expandLabel.textContent = `Explorar el catálogo completo (+${remainingCount} piezas)`;
-        expandWrap.classList.remove('hidden');
-      } else if (!hasActiveFilter && isCatalogExpanded && matched.length > INITIAL_VISIBLE_COUNT) {
-        expandLabel.textContent = `Contraer vista inicial (mostrar ${INITIAL_VISIBLE_COUNT} destacadas)`;
-        expandWrap.classList.remove('hidden');
-      } else {
-        expandWrap.classList.add('hidden');
-      }
-    }
-
-    // Debounced ScrollTrigger refresh so downstream section positions (#escenarios, #paquetes) stay exact
-    window.clearTimeout(refreshTimer);
-    refreshTimer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 180);
   }
 
-  // 4. Delegated click interaction on song list
-  listEl.addEventListener('click', (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-    if (!target) return;
+  function resetModalFilters() {
+    searchQuery = '';
+    activeGenre = 'all';
+    activeMoment = 'all';
 
-    // Never toggle playlist selection when tapping the Audio Preview button
-    if (target.closest('[data-rep-preview-btn]')) {
+    if (modalSearchInput instanceof HTMLInputElement) {
+      modalSearchInput.value = '';
+    }
+
+    modalGenresEl?.querySelectorAll('[data-rep-modal-genre]').forEach((chip) => {
+      const active = chip.getAttribute('data-rep-modal-genre') === 'all';
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', String(active));
+    });
+
+    modalMomentsEl?.querySelectorAll('[data-rep-modal-moment]').forEach((chip) => {
+      const active = chip.getAttribute('data-rep-modal-moment') === 'all';
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', String(active));
+    });
+
+    renderModalList();
+  }
+
+  /**
+   * Opens or closes the large Apple Liquid Glass Full Repertoire modal with synchronized
+   * backdrop blur + card spring fade (double-rAF on mount, transitionend before unmount)
+   * and strict iOS-safe body scroll lock.
+   * @param {boolean} open
+   * @param {{ immediate?: boolean }} [options]
+   */
+  function setModalOpen(open, { immediate = false } = {}) {
+    if (isModalOpen === open && !(immediate && !open && modalRoot.isConnected)) return;
+    isModalOpen = open;
+    modalTransitionToken += 1;
+    const token = modalTransitionToken;
+    cancelPendingModalTransitions();
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (open) {
+      lastFocusedTrigger =
+        document.activeElement instanceof HTMLElement ? document.activeElement : openModalBtn;
+
+      // Prepare filtered catalog DOM before attaching so mount frame stays at 60fps
+      renderModalList();
+      lockBodyScroll(LOCK_ID);
+
+      modalRoot.classList.remove('is-open');
+      modalRoot.setAttribute('aria-hidden', 'false');
+
+      // Mount backdrop + card together in the exact same DOM operation at opacity: 0
+      if (!modalRoot.isConnected) {
+        document.body.appendChild(modalRoot);
+      }
+
+      if (immediate || prefersReducedMotion) {
+        modalRoot.classList.add('is-open');
+        try {
+          modalCloseBtn?.focus({ preventScroll: true });
+        } catch {
+          modalCloseBtn?.focus();
+        }
+        return;
+      }
+
+      // Double requestAnimationFrame guarantees Chromium/WebKit commits opacity: 0 + blur(16px)
+      // on frame 1 and interpolates backdrop + card together smoothly on frame 2
+      modalOpenRaf1 = window.requestAnimationFrame(() => {
+        modalOpenRaf1 = 0;
+        if (token !== modalTransitionToken || !isModalOpen) return;
+        modalOpenRaf2 = window.requestAnimationFrame(() => {
+          modalOpenRaf2 = 0;
+          if (token !== modalTransitionToken || !isModalOpen) return;
+          modalRoot.classList.add('is-open');
+          try {
+            modalCloseBtn?.focus({ preventScroll: true });
+          } catch {
+            modalCloseBtn?.focus();
+          }
+        });
+      });
+    } else {
+      modalRoot.setAttribute('aria-hidden', 'true');
+      modalRoot.classList.remove('is-open');
+
+      let finalized = false;
+      const finalizeClose = () => {
+        if (finalized || token !== modalTransitionToken) return;
+        finalized = true;
+        cancelPendingModalTransitions();
+        if (modalRoot.isConnected) {
+          modalRoot.remove();
+        }
+        unlockBodyScroll(LOCK_ID);
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          try {
+            lastFocusedTrigger.focus({ preventScroll: true });
+          } catch {
+            lastFocusedTrigger.focus();
+          }
+        }
+      };
+
+      if (immediate || prefersReducedMotion || !modalRoot.isConnected) {
+        finalizeClose();
+        return;
+      }
+
+      const targetEl = modalCard || modalBackdrop || modalRoot;
+      const onTransitionEnd = (event) => {
+        if (event.target !== targetEl || event.propertyName !== 'opacity') return;
+        targetEl.removeEventListener('transitionend', onTransitionEnd);
+        finalizeClose();
+      };
+      targetEl.addEventListener('transitionend', onTransitionEnd);
+
+      modalCloseTimer = window.setTimeout(() => {
+        targetEl.removeEventListener('transitionend', onTransitionEnd);
+        finalizeClose();
+      }, 340);
+    }
+  }
+
+  if (modalListEl) {
+    bindSongListSelectionClicks(modalListEl);
+  }
+
+  // Modal open & close triggers
+  openModalBtn?.addEventListener('click', () => setModalOpen(true));
+  modalCloseBtn?.addEventListener('click', () => setModalOpen(false));
+  modalBackdrop?.addEventListener('click', () => setModalOpen(false));
+
+  // Prevent background rubber-band touch drag on backdrop in iOS Safari
+  modalBackdrop?.addEventListener(
+    'touchmove',
+    (event) => {
+      event.preventDefault();
+    },
+    { passive: false }
+  );
+
+  // Search form + input + clear
+  const dismissModalKeyboard = (event) => {
+    if (event) event.preventDefault();
+    if (modalSearchInput instanceof HTMLInputElement) {
+      modalSearchInput.blur();
+    }
+  };
+
+  modalSearchForm?.addEventListener('submit', dismissModalKeyboard);
+
+  if (modalSearchInput instanceof HTMLInputElement) {
+    modalSearchInput.addEventListener('input', () => {
+      searchQuery = modalSearchInput.value;
+      renderModalList();
+    });
+
+    modalSearchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.keyCode === 13) {
+        dismissModalKeyboard(event);
+      }
+    });
+  }
+
+  modalSearchClear?.addEventListener('click', () => {
+    if (modalSearchInput instanceof HTMLInputElement) {
+      modalSearchInput.value = '';
+      modalSearchInput.focus();
+    }
+    searchQuery = '';
+    renderModalList();
+  });
+
+  // Genre chips
+  modalGenresEl?.addEventListener('click', (event) => {
+    const chip =
+      event.target instanceof Element ? event.target.closest('[data-rep-modal-genre]') : null;
+    if (!chip) return;
+    const nextGenre = chip.getAttribute('data-rep-modal-genre') || 'all';
+    if (nextGenre === activeGenre) return;
+
+    activeGenre = nextGenre;
+    modalGenresEl.querySelectorAll('[data-rep-modal-genre]').forEach((el) => {
+      const active = el.getAttribute('data-rep-modal-genre') === activeGenre;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-pressed', String(active));
+    });
+
+    renderModalList();
+  });
+
+  // Moment chips
+  modalMomentsEl?.addEventListener('click', (event) => {
+    const chip =
+      event.target instanceof Element ? event.target.closest('[data-rep-modal-moment]') : null;
+    if (!chip) return;
+    const nextMoment = chip.getAttribute('data-rep-modal-moment') || 'all';
+    if (nextMoment === activeMoment) return;
+
+    activeMoment = nextMoment;
+    modalMomentsEl.querySelectorAll('[data-rep-modal-moment]').forEach((el) => {
+      const active = el.getAttribute('data-rep-modal-moment') === activeMoment;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-pressed', String(active));
+    });
+
+    renderModalList();
+  });
+
+  modalResetBtn?.addEventListener('click', resetModalFilters);
+  modalEmptyResetBtn?.addEventListener('click', resetModalFilters);
+
+  // Keyboard Escape + Focus Trap inside Repertoire modal
+  window.addEventListener('keydown', (event) => {
+    if (!isModalOpen) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setModalOpen(false);
       return;
     }
 
-    const row = target.closest('.repertoire-row');
-    if (!row) return;
+    if (event.key === 'Tab') {
+      const focusables = Array.from(
+        modalRoot.querySelectorAll(
+          'button:not(:disabled):not(.hidden), input:not(:disabled)'
+        )
+      ).filter((el) => el instanceof HTMLElement && el.offsetParent !== null);
 
-    // If tapping row text (not the explicit + button), avoid toggling only if the user
-    // actively selected text inside this specific row
-    const tappedToggleBtn = Boolean(target.closest('[data-rep-toggle-btn]'));
-    if (!tappedToggleBtn) {
-      const selection = window.getSelection?.();
-      if (
-        selection &&
-        selection.toString().trim().length > 0 &&
-        selection.anchorNode &&
-        row.contains(selection.anchorNode)
-      ) {
-        return;
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     }
-
-    const songId = row.getAttribute('data-song-id');
-    if (!songId) return;
-
-    toggleSong(songId);
   });
 
-  // 5. Search input & clear controls
-  if (searchInput instanceof HTMLInputElement) {
-    searchInput.addEventListener('input', () => {
-      searchQuery = searchInput.value;
-      renderList({ animateFlip: true });
-    });
-  }
+  // External open trigger (e.g., from Quote drawer "Explorar repertorio")
+  window.addEventListener('m4:open-repertoire-modal', () => {
+    setModalOpen(true);
+  });
 
-  if (clearSearchBtn && searchInput instanceof HTMLInputElement) {
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
-      searchInput.focus();
-      renderList({ animateFlip: true });
-    });
-  }
-
-  function resetAllFilters() {
-    searchQuery = '';
-    activeMoment = 'all';
-    activeGenre = 'all';
-
-    if (searchInput instanceof HTMLInputElement) {
-      searchInput.value = '';
-    }
-    if (genreSelect instanceof HTMLSelectElement) {
-      genreSelect.value = 'all';
-    }
-    if (momentsContainer) {
-      momentsContainer.querySelectorAll('[data-moment-pill]').forEach((pill) => {
-        const active = pill.getAttribute('data-moment-pill') === 'all';
-        pill.classList.toggle('is-active', active);
-        pill.setAttribute('aria-pressed', String(active));
-      });
-    }
-
-    renderList({ animateFlip: true });
-  }
-
-  if (resetFiltersBtn) {
-    resetFiltersBtn.addEventListener('click', resetAllFilters);
-  }
-
-  if (emptyResetBtn) {
-    emptyResetBtn.addEventListener('click', resetAllFilters);
-  }
-
-  if (expandBtn) {
-    expandBtn.addEventListener('click', () => {
-      const wasExpanded = isCatalogExpanded;
-      isCatalogExpanded = !isCatalogExpanded;
-      renderList({ animateFlip: true });
-
-      // If collapsing back to 7 items while scrolled deep down, keep #repertorio comfortably in view
-      if (wasExpanded && !isCatalogExpanded) {
-        const rect = section.getBoundingClientRect();
-        if (rect.top < -120) {
-          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-    });
-  }
-
-  // 6. Reactive sync whenever playlist changes from anywhere (row click, drawer remove, or clear)
+  // Sync playlist selection across BOTH featured list and modal rows
   window.addEventListener('m4:playlistchange', () => {
     const selectedSet = new Set(getSelectedIds());
-    rowCache.forEach((li, id) => {
+
+    featuredRowMap.forEach((li, id) => {
       const song = songMap.get(id);
-      if (song) {
-        syncRowSelectionState(li, song, selectedSet.has(id));
-      }
+      if (song) syncRowSelectionState(li, song, selectedSet.has(id));
+    });
+
+    modalRowCache.forEach((li, id) => {
+      const song = songMap.get(id);
+      if (song) syncRowSelectionState(li, song, selectedSet.has(id));
     });
   });
 
-  // Initial render
-  renderList({ animateFlip: false });
+  // Safe cleanup on pagehide (bfcache)
+  window.addEventListener('pagehide', () => {
+    if (isModalOpen || modalRoot.isConnected) {
+      setModalOpen(false, { immediate: true });
+    }
+  });
 }

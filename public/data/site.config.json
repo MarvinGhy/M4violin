@@ -1,8 +1,8 @@
 {
     "brand": {
         "name": "M4Violin",
-        "artist": "Miguel Valdés",
-        "signature": "por Miguel Valdés",
+        "artist": "Miguel Valdes",
+        "signature": "por Miguel Valdes",
         "city": "Ciudad del Carmen, Campeche",
         "coverageRadiusKm": 10,
         "eventsCount": "200+",
@@ -50,47 +50,47 @@
                 },
                 {
                     "duration": "1 hora continua",
-                    "price": "$1,600 MXN"
+                    "price": "$1,500 MXN"
                 }
             ],
-            "splitNote": "División en 2 bloques (ventana máx. 2 hrs): +$200 MXN",
+            "splitNote": "Presentación continua sin división en bloques. Si deseas dividir el tiempo en bloques, elige el paquete Gala.",
             "instrument": "Violín clásico acústico (o violín eléctrico si el evento cuenta con sonido profesional).",
             "attire": "Atuendo formal elegante seleccionado por el músico.",
             "highlights": [
+                "Presentación continua en vivo sin división por bloques",
                 "Ideal para ceremonias civiles, entradas, pedidas de mano o brindis",
                 "Selección curada del catálogo de 113 obras",
-                "Violín clásico acústico o eléctrico (con audio profesional del evento)"
+                "Violín clásico acústico o eléctrico con audio profesional del evento"
             ]
         },
         {
             "id": "gala",
             "name": "Gala",
-            "tag": "Más solicitado",
+            "tag": "",
             "featured": true,
-            "startingPriceMxn": 1910,
-            "priceDisplay": "$1,910 – $3,500 MXN",
+            "startingPriceMxn": 1700,
+            "priceDisplay": "Desde $1,700 MXN",
             "options": [
                 {
                     "duration": "1 hora",
-                    "price": "$1,910 MXN"
+                    "price": "$1,700 MXN"
                 },
                 {
                     "duration": "2 horas",
-                    "price": "$3,500 MXN"
+                    "price": "$3,200 MXN"
                 },
                 {
                     "duration": "3 a 4 horas",
                     "price": "Bajo cotización"
                 }
             ],
-            "splitNote": "División flexible de bloques incluida según el itinerario de tu evento.",
+            "splitNote": "Diferenciador principal frente a Preludio: permite dividir el tiempo en bloques a lo largo del evento para ceremonia, cóctel, cena o momentos clave.",
             "instrument": "Violín clásico acústico o violín eléctrico profesional.",
-            "attire": "Elección de código de vestuario: Día Champagne o Noche Borgoña.",
+            "attire": "Atuendo formal elegante seleccionado por el músico.",
             "highlights": [
+                "División flexible en bloques a lo largo del evento",
                 "Ajustes a tu playlist personalizada hasta 1 mes antes del evento",
-                "1 canción especial fuera de catálogo incluida",
-                "División flexible de bloques para ceremonia, cóctel y cena",
-                "Elección de vestuario Día Champagne o Noche Borgoña"
+                "1 canción especial fuera de catálogo incluida"
             ]
         },
         {
@@ -366,8 +366,8 @@
         },
         {
             "id": "programa-vestuario",
-            "question": "¿Cómo elegimos las canciones y el vestuario?",
-            "answer": "Puedes armar tu programa musical directamente aquí en el catálogo interactivo y enviarlo por WhatsApp. En el paquete Gala eliges el código de vestuario Día Champagne o Noche Borgoña."
+            "question": "¿Cómo elegimos las canciones y cómo es el vestuario?",
+            "answer": "Puedes armar tu programa musical directamente aquí en el catálogo interactivo y enviarlo por WhatsApp. El vestuario corresponde siempre a atuendo formal elegante seleccionado por el músico acorde al evento."
         }
     ]
 }

@@ -247,7 +247,7 @@ function initShareAction(getConfig) {
   shareBtn.addEventListener('click', async () => {
     const cfg = getConfig();
     const brandName = cfg?.brand?.name || 'M4Violin';
-    const signature = cfg?.brand?.signature || 'por Miguel Valdés';
+    const signature = cfg?.brand?.signature || 'por Miguel Valdes';
     const city = cfg?.brand?.city || 'Ciudad del Carmen, Campeche';
 
     const sharePayload = {

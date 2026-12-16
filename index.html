@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M4Violin · por Miguel Valdés — Violín de Concierto en Ciudad del Carmen</title>
+  <title>M4Violin · por Miguel Valdes — Violín de Concierto en Ciudad del Carmen</title>
   <meta name="description"
-    content="M4Violin por Miguel Valdés — Violín acústico de concierto y violín eléctrico profesional para bodas, galas y eventos corporativos en Ciudad del Carmen, Campeche." />
+    content="M4Violin por Miguel Valdes — Violín acústico de concierto y violín eléctrico profesional para bodas, galas y eventos corporativos en Ciudad del Carmen, Campeche." />
   <meta name="theme-color" content="#F7F3EC" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -17,32 +17,34 @@
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content="M4Violin" />
   <meta property="og:url" content="https://m4violin.com/" />
-  <meta property="og:title" content="M4Violin · por Miguel Valdés" />
+  <meta property="og:title" content="M4Violin · por Miguel Valdes" />
   <meta property="og:description"
     content="Violín acústico de concierto y violín eléctrico profesional en vivo para bodas, galas y eventos privados en Ciudad del Carmen, Campeche." />
   <meta property="og:image" content="https://m4violin.com/media/img/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="M4Violin por Miguel Valdés — Violinista en Ciudad del Carmen" />
+  <meta property="og:image:alt" content="M4Violin por Miguel Valdes — Violinista en Ciudad del Carmen" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="M4Violin · por Miguel Valdés" />
+  <meta name="twitter:title" content="M4Violin · por Miguel Valdes" />
   <meta name="twitter:description"
     content="Violín acústico de concierto y violín eléctrico profesional en vivo para bodas, galas y eventos privados en Ciudad del Carmen, Campeche." />
   <meta name="twitter:image" content="https://m4violin.com/media/img/og-cover.jpg" />
 
-  <!-- Anti-FOUC Theme Detection (executes synchronously before first paint) -->
+  <!-- Anti-FOUC OS Theme Detection (executes synchronously before first paint) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('m4-theme');
+        var prefersDark =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var theme =
           saved === 'day' || saved === 'night'
             ? saved
-            : new Date().getHours() >= 6 && new Date().getHours() < 19
-              ? 'day'
-              : 'night';
+            : prefersDark
+              ? 'night'
+              : 'day';
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
         var metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -68,7 +70,7 @@
       "@context": "https://schema.org",
       "@type": ["MusicGroup", "LocalBusiness"],
       "name": "M4Violin",
-      "alternateName": "M4Violin por Miguel Valdés",
+      "alternateName": "M4Violin por Miguel Valdes",
       "description": "Violín acústico de concierto y violín eléctrico profesional en vivo para bodas, galas y eventos corporativos en Ciudad del Carmen, Campeche.",
       "url": "https://m4violin.com/",
       "image": "https://m4violin.com/media/img/og-cover.jpg",
@@ -87,7 +89,7 @@
       },
       "member": {
         "@type": "Person",
-        "name": "Miguel Valdés",
+        "name": "Miguel Valdes",
         "jobTitle": "Violinista de Concierto"
       },
       "sameAs": [
@@ -121,12 +123,12 @@
   <header data-nav-shell class="m4-nav-shell fixed top-0 z-40 sm:px-6 lg:px-10 pt-3 sm:pt-5 pointer-events-none">
     <div class="w-full max-w-5xl mx-auto pointer-events-none relative min-w-0">
       <nav aria-label="Navegación principal" data-liquid-glass
-        class="m4-nav-capsule liquid-glass rounded-full px-3.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+        class="m4-nav-capsule liquid-glass rounded-full px-3 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
         <!-- Left: Textual Wordmark -->
         <a href="#inicio" data-scroll-link class="inline-flex items-center gap-2 focus-visible:rounded-full min-w-0"
           aria-label="M4Violin, volver al inicio">
           <span data-brand-name
-            class="font-editorial text-[0.9375rem] sm:text-lg tracking-[0.12em] sm:tracking-[0.15em] uppercase text-[var(--text-primary)] whitespace-nowrap truncate">
+            class="font-editorial text-[0.9375rem] sm:text-lg tracking-[0.10em] sm:tracking-[0.15em] uppercase text-[var(--text-primary)] whitespace-nowrap truncate">
             M4VIOLIN
           </span>
         </a>
@@ -155,7 +157,7 @@
           </li>
         </ul>
 
-        <!-- Right: Theme Switcher + Mobile Menu Trigger -->
+        <!-- Right: Theme Switcher + Social @ Popover + Mobile Menu Trigger -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
           <!-- Dual Theme Toggle (Día · Champagne ⇄ Noche · Borgoña) -->
           <button type="button" data-nav-theme-toggle aria-pressed="false"
@@ -170,14 +172,90 @@
             </span>
           </button>
 
+          <!-- Circular Glass @ Social Popover Trigger -->
+          <button type="button" data-social-popover-toggle aria-expanded="false" aria-controls="m4-social-popover"
+            aria-label="Abrir redes sociales de M4Violin" title="Redes sociales (@m4violin)"
+            class="m4-nav-circle-btn inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] active:scale-[0.97] transition cursor-pointer shrink-0">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.35"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94" />
+            </svg>
+          </button>
+
           <!-- Mobile Hamburger Button -->
           <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-controls="m4-mobile-menu"
             aria-label="Abrir menú de navegación"
-            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] active:scale-[0.97] transition cursor-pointer shrink-0">
+            class="m4-nav-circle-btn md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] active:scale-[0.97] transition cursor-pointer shrink-0">
             <i data-mobile-menu-icon class="ph-thin ph-list text-xl" aria-hidden="true"></i>
           </button>
         </div>
       </nav>
+
+      <!-- Apple Liquid Glass Floating Social Card Popover (@m4violin) -->
+      <div id="m4-social-popover" data-social-popover role="dialog" aria-label="Redes sociales de M4Violin"
+        aria-hidden="true" class="m4-social-popover mt-2.5 rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-editorial text-base tracking-[0.02em] text-[var(--text-primary)] truncate">
+              @m4violin
+            </span>
+            <button type="button" data-social-copy aria-live="polite"
+              aria-label="Copiar @m4violin al portapapeles" class="m4-social-copy-btn">
+              <i data-social-copy-icon class="ph-thin ph-copy text-xs" aria-hidden="true"></i>
+              <span data-social-copy-label>Copiar</span>
+            </button>
+          </div>
+
+          <button type="button" data-social-popover-close aria-label="Cerrar tarjeta de redes sociales"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] active:scale-[0.95] transition cursor-pointer shrink-0">
+            <i class="ph-thin ph-x text-sm" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <ul class="pt-2 space-y-1" role="list">
+          <li>
+            <a href="https://instagram.com/m4violin" target="_blank" rel="noopener noreferrer" data-contact-instagram
+              class="m4-social-popover-link">
+              <span class="flex items-center gap-3 min-w-0">
+                <i class="ph-thin ph-instagram-logo text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+                <span class="text-sm font-medium text-[var(--text-primary)] truncate">Instagram</span>
+              </span>
+              <i class="ph-thin ph-arrow-up-right text-sm text-[var(--text-muted)] shrink-0" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://tiktok.com/@m4violin" target="_blank" rel="noopener noreferrer" data-contact-tiktok
+              class="m4-social-popover-link">
+              <span class="flex items-center gap-3 min-w-0">
+                <i class="ph-thin ph-tiktok-logo text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+                <span class="text-sm font-medium text-[var(--text-primary)] truncate">TikTok</span>
+              </span>
+              <i class="ph-thin ph-arrow-up-right text-sm text-[var(--text-muted)] shrink-0" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@m4violin" target="_blank" rel="noopener noreferrer" data-contact-youtube
+              class="m4-social-popover-link">
+              <span class="flex items-center gap-3 min-w-0">
+                <i class="ph-thin ph-youtube-logo text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+                <span class="text-sm font-medium text-[var(--text-primary)] truncate">YouTube</span>
+              </span>
+              <i class="ph-thin ph-arrow-up-right text-sm text-[var(--text-muted)] shrink-0" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/share/1GvmrgRMtF/" target="_blank" rel="noopener noreferrer" data-contact-facebook
+              class="m4-social-popover-link">
+              <span class="flex items-center gap-3 min-w-0">
+                <i class="ph-thin ph-facebook-logo text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
+                <span class="text-sm font-medium text-[var(--text-primary)] truncate">Facebook</span>
+              </span>
+              <i class="ph-thin ph-arrow-up-right text-sm text-[var(--text-muted)] shrink-0" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
 
       <!-- Accessible Mobile Liquid-Glass Navigation Panel -->
       <div id="m4-mobile-menu" data-mobile-menu aria-hidden="true"
@@ -232,7 +310,7 @@
             <span data-brand-name class="block uppercase">M4VIOLIN</span>
             <span data-brand-signature
               class="block italic font-normal text-[0.44em] lg:text-[0.42em] tracking-[0.01em] leading-[1.25] text-[var(--accent-primary)] mt-1.5 sm:mt-2.5">
-              por Miguel Valdés
+              por Miguel Valdes
             </span>
           </h1>
 
@@ -261,10 +339,10 @@
 
             <!-- Scroll Parallax Layer (subtle vertical glide + 1 -> 1.03 scale, zero harsh rotation) -->
             <div data-hero-portrait-layer class="hero-portrait-stack relative z-10 w-full">
-              <img data-hero-portrait="day" src="/media/img/hero-day.png" alt="Miguel Valdés — M4Violin" width="1752"
+              <img data-hero-portrait="day" src="/media/img/hero-day.png" alt="Miguel Valdes — M4Violin" width="1752"
                 height="2336" loading="eager" decoding="async" fetchpriority="high"
                 class="hero-portrait-img hero-portrait-day" />
-              <img data-hero-portrait="night" src="/media/img/hero-night.png" alt="Miguel Valdés — M4Violin"
+              <img data-hero-portrait="night" src="/media/img/hero-night.png" alt="Miguel Valdes — M4Violin"
                 width="1752" height="2336" loading="eager" decoding="async" fetchpriority="high" aria-hidden="true"
                 class="hero-portrait-img hero-portrait-night" />
             </div>
@@ -310,95 +388,24 @@
           </div>
         </div>
 
-        <!-- Compact Control Panel (.liquid-glass) -->
-        <div class="liquid-glass rounded-3xl p-4 sm:p-6 space-y-4 min-w-0">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 min-w-0">
-            <!-- Instant Accent-Insensitive Search -->
-            <div class="md:col-span-8 relative min-w-0">
-              <label for="m4-rep-search" class="sr-only">
-                Buscar obra por título, artista o código
-              </label>
-              <i class="ph-thin ph-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-[var(--text-muted)]"
-                aria-hidden="true"></i>
-              <input id="m4-rep-search" type="search" data-rep-search autocomplete="off" spellcheck="false"
-                placeholder="Buscar por título, artista o código (ej. Canon, Luis Miguel, C01)…"
-                class="rep-control-input pl-11 pr-11" />
-              <button type="button" data-rep-search-clear aria-label="Limpiar texto de búsqueda"
-                class="hidden absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
-                <i class="ph-thin ph-x text-base" aria-hidden="true"></i>
-              </button>
-            </div>
-
-            <!-- Dynamic Genre Selector -->
-            <div class="md:col-span-4 relative min-w-0">
-              <label for="m4-rep-genre" class="sr-only">Filtrar por género musical</label>
-              <i class="ph-thin ph-sliders-horizontal pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-[var(--accent-primary)]"
-                aria-hidden="true"></i>
-              <select id="m4-rep-genre" data-rep-genre
-                class="rep-control-input appearance-none pl-10 pr-10 cursor-pointer">
-                <option value="all">Todos los géneros</option>
-              </select>
-              <i class="ph-thin ph-caret-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-[var(--text-secondary)]"
-                aria-hidden="true"></i>
-            </div>
-          </div>
-
-          <!-- Horizontal Scrollable Moment Pills + Results Counter -->
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 min-w-0">
-            <div data-rep-moments role="group" aria-label="Filtrar por momento del evento"
-              class="rep-moments-scroll min-w-0"></div>
-
-            <div
-              class="flex items-center justify-between lg:justify-end gap-4 text-xs text-[var(--text-secondary)] shrink-0">
-              <p data-rep-counter aria-live="polite" class="tabular-nums">
-                Mostrando 7 de 113 obras
-              </p>
-              <button type="button" data-rep-reset
-                class="hidden inline-flex items-center gap-1.5 font-medium text-[var(--accent-primary)] hover:underline cursor-pointer">
-                <i class="ph-thin ph-x text-xs" aria-hidden="true"></i>
-                <span>Limpiar filtros</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
         <!-- Load Error Fallback -->
         <div data-rep-error role="alert"
           class="hidden rounded-2xl border border-[var(--accent-secondary)] bg-[var(--bg-surface-elevated)] px-5 py-4 text-sm text-[var(--text-primary)]">
         </div>
 
-        <!-- Editorial Concert-Program Song List -->
+        <!-- Curated Featured Works Showcase (Main Page — Clean & Uncluttered) -->
         <div class="w-full min-w-0">
-          <ul data-rep-list aria-label="Catálogo de obras musicales" class="w-full space-y-0"></ul>
+          <ul data-rep-featured-list aria-label="Obras destacadas del repertorio" class="w-full space-y-0"></ul>
 
-          <!-- Empty Search / Filter State -->
-          <div data-rep-empty
-            class="hidden py-14 px-6 text-center rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/50 space-y-4">
-            <span
-              class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] text-[var(--accent-primary)] mx-auto">
-              <i class="ph-thin ph-music-note text-2xl" aria-hidden="true"></i>
-            </span>
-            <div class="space-y-1.5 max-w-md mx-auto">
-              <p class="font-editorial text-xl text-[var(--text-primary)]">
-                No encontramos coincidencias con esos filtros
-              </p>
-              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                Prueba con otro término o restablece los filtros. Si tienes una pieza especial fuera de
-                catálogo, también podemos contemplarla en tu cotización.
-              </p>
-            </div>
-            <div class="pt-1">
-              <button type="button" data-rep-empty-reset class="btn-base btn-glass text-xs">
-                <span>Limpiar filtros y ver catálogo</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Expand / Collapse Full 113-Work Catalog Button -->
-          <div data-rep-expand-wrap class="hidden pt-6 flex justify-center">
-            <button type="button" data-rep-expand-btn class="btn-base btn-glass text-xs sm:text-sm">
-              <i class="ph-thin ph-playlist text-base text-[var(--accent-primary)]" aria-hidden="true"></i>
-              <span data-rep-expand-label>Explorar el catálogo completo</span>
+          <!-- Protagonist Apple Liquid Glass CTA: Open Full Repertoire Modal -->
+          <div class="pt-7 sm:pt-9 flex justify-center">
+            <button type="button" data-rep-open-modal data-liquid-glass aria-haspopup="dialog"
+              aria-controls="m4-repertoire-modal" class="m4-rep-open-cta liquid-glass">
+              <i class="ph-thin ph-music-notes-simple text-lg text-[var(--accent-primary)] shrink-0"
+                aria-hidden="true"></i>
+              <span>Ver repertorio completo</span>
+              <span class="m4-rep-open-cta-sep" aria-hidden="true">·</span>
+              <span data-rep-total-badge class="m4-rep-open-cta-count tabular-nums">+113 piezas</span>
             </button>
           </div>
         </div>
@@ -558,8 +565,8 @@
       <!-- Direct Email Capsule + Minimalist Copyright -->
       <div class="space-y-4">
         <div>
-          <a href="mailto:miguelvlmusic@gmail.com" data-contact-email aria-label="Enviar correo a miguelvlmusic@gmail.com"
-            class="m4-footer-pill liquid-glass max-w-full">
+          <a href="mailto:miguelvlmusic@gmail.com" data-contact-email
+            aria-label="Enviar correo a miguelvlmusic@gmail.com" class="m4-footer-pill liquid-glass max-w-full">
             <i class="ph-thin ph-envelope-simple text-lg text-[var(--accent-primary)] shrink-0" aria-hidden="true"></i>
             <span data-contact-email-label class="truncate">miguelvlmusic@gmail.com</span>
           </a>

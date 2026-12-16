@@ -14,10 +14,42 @@ import {
   clearPlaylist,
   getShareableProgramUrl,
 } from './playlist-store.js';
-import { getLenis, scrollToTarget } from './scroll.js';
+import { lockBodyScroll, unlockBodyScroll } from './scroll-lock.js';
 
 const META_STORAGE_KEY = 'm4-event-draft';
 const MAX_DETAILED_WA_SONGS = 25;
+
+/**
+ * Computes today's local date in YYYY-MM-DD format for native <input type="date" min="...">
+ * (avoids UTC timezone off-by-one drift late at night).
+ * @returns {string}
+ */
+function getTodayIsoDate() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * Formats a YYYY-MM-DD ISO string into readable Spanish (e.g. "Sábado 14 de noviembre, 2026").
+ * @param {string} isoValue
+ * @returns {string}
+ */
+function formatSpanishEventDate(isoValue) {
+  if (typeof isoValue !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(isoValue.trim())) {
+    return '';
+  }
+  const [year, month, day] = isoValue.trim().split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  if (Number.isNaN(date.getTime())) return '';
+
+  const weekday = new Intl.DateTimeFormat('es-MX', { weekday: 'long' }).format(date);
+  const monthName = new Intl.DateTimeFormat('es-MX', { month: 'long' }).format(date);
+  const capitalizedWeekday = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+  return `${capitalizedWeekday} ${day} de ${monthName}, ${year}`;
+}
 
 /**
  * Escapes HTML special characters safely.
@@ -73,6 +105,59 @@ export function initWhatsappDock(siteConfig) {
   const rawPhone = siteConfig?.contact?.whatsappNumber || '529380000000';
   const whatsappDigits = String(rawPhone).replace(/\D/g, '') || '529380000000';
   const brandName = siteConfig?.brand?.name || 'M4Violin';
+  const configPackages = Array.isArray(siteConfig?.packages) ? siteConfig.packages : [];
+
+  const packageOptionDescriptors =
+    configPackages.length > 0
+      ? configPackages.map((pkg) => {
+          if (pkg.id === 'preludio') {
+            return {
+              id: pkg.id,
+              optionText: `Preludio — ${pkg.priceDisplay || 'Desde $850 MXN'} · Presentación continua`,
+              waLabel: `Preludio (${pkg.priceDisplay || 'Desde $850 MXN'} · presentación continua sin división en bloques)`,
+              hint: '30 minutos o 1 hora continua sin división en bloques. Para dividir en bloques, elige Gala.',
+            };
+          }
+          if (pkg.id === 'gala') {
+            return {
+              id: pkg.id,
+              optionText: `Gala — ${pkg.priceDisplay || 'Desde $1,700 MXN'} · Divisible en bloques`,
+              waLabel: `Gala (${pkg.priceDisplay || 'Desde $1,700 MXN'} · divisible en bloques)`,
+              hint: 'Permite dividir el tiempo en bloques a lo largo del evento.',
+            };
+          }
+          return {
+            id: pkg.id,
+            optionText: `${pkg.name} — ${pkg.priceDisplay || 'Bajo cotización'}`,
+            waLabel: pkg.priceDisplay ? `${pkg.name} (${pkg.priceDisplay})` : pkg.name,
+            hint: pkg.splitNote || '',
+          };
+        })
+      : [
+          {
+            id: 'preludio',
+            optionText: 'Preludio — Desde $850 MXN · Presentación continua',
+            waLabel: 'Preludio (Desde $850 MXN · presentación continua sin división en bloques)',
+            hint: '30 minutos o 1 hora continua sin división en bloques. Para dividir en bloques, elige Gala.',
+          },
+          {
+            id: 'gala',
+            optionText: 'Gala — Desde $1,700 MXN · Divisible en bloques',
+            waLabel: 'Gala (Desde $1,700 MXN · divisible en bloques)',
+            hint: 'Permite dividir el tiempo en bloques a lo largo del evento.',
+          },
+          {
+            id: 'magistral',
+            optionText: 'Magistral — Desde $5,000 MXN · Producción total',
+            waLabel: 'Magistral (Desde $5,000 MXN)',
+            hint: 'Formato dual en vivo coordinado con producción.',
+          },
+        ];
+
+  const packageDescriptorById = new Map(packageOptionDescriptors.map((p) => [p.id, p]));
+  const packageOptionsHtml = packageOptionDescriptors
+    .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.optionText)}</option>`)
+    .join('');
 
   // Mount Dock + Drawer UI into body
   const root = document.createElement('div');
@@ -118,10 +203,9 @@ export function initWhatsappDock(siteConfig) {
       class="m4-program-drawer liquid-glass"
     >
       <!-- Drawer Header -->
-      <header class="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-4 shrink-0">
+      <header class="px-6 py-4 sm:py-5 border-b border-[var(--border-subtle)] flex items-center justify-between gap-4 shrink-0">
         <div class="min-w-0">
-          <p class="type-micro text-[var(--accent-primary)]">M4Violin · Curaduría</p>
-          <h2 id="m4-program-drawer-title" class="font-editorial text-2xl text-[var(--text-primary)] mt-1">
+          <h2 id="m4-program-drawer-title" class="font-editorial text-2xl leading-tight text-[var(--text-primary)]">
             Tu Programa Musical
           </h2>
           <p data-drawer-subtitle class="text-xs text-[var(--text-secondary)] mt-0.5">
@@ -152,7 +236,7 @@ export function initWhatsappDock(siteConfig) {
       </header>
 
       <!-- Scrollable Selected Works Body -->
-      <div data-lenis-prevent class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+      <div data-lenis-prevent class="m4-drawer-body flex-1 overflow-y-auto px-6 py-5 space-y-6">
         <!-- Empty Selection Prompt -->
         <div data-drawer-empty class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 p-5 space-y-3.5">
           <div class="flex items-center gap-3">
@@ -183,7 +267,21 @@ export function initWhatsappDock(siteConfig) {
         <div class="space-y-4 pt-1">
           <p class="type-micro text-[var(--text-muted)]">Datos opcionales de tu evento</p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="space-y-3.5">
+            <div class="flex flex-col gap-1.5">
+              <label for="m4-event-package" class="text-xs font-medium text-[var(--text-primary)]">
+                Paquete de interés
+              </label>
+              <div class="relative">
+                <select id="m4-event-package" data-drawer-package class="m4-drawer-input appearance-none pr-9 cursor-pointer">
+                  <option value="">Seleccionar (opcional)</option>
+                  ${packageOptionsHtml}
+                </select>
+                <i class="ph-thin ph-caret-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[var(--text-secondary)]" aria-hidden="true"></i>
+              </div>
+              <p data-drawer-package-hint class="hidden text-[11px] leading-snug text-[var(--text-secondary)] pl-0.5"></p>
+            </div>
+
             <div class="flex flex-col gap-1.5">
               <label for="m4-event-type" class="text-xs font-medium text-[var(--text-primary)]">
                 Tipo de evento
@@ -203,16 +301,52 @@ export function initWhatsappDock(siteConfig) {
 
             <div class="flex flex-col gap-1.5">
               <label for="m4-event-date" class="text-xs font-medium text-[var(--text-primary)]">
-                Fecha tentativa
+                Fecha del evento
               </label>
-              <input
-                id="m4-event-date"
-                type="text"
-                data-drawer-event-date
-                autocomplete="off"
-                placeholder="Ej. 14 nov 2027 (opcional)"
-                class="m4-drawer-input"
-              />
+
+              <div data-drawer-date-wrap class="m4-date-field relative">
+                <input
+                  id="m4-event-date"
+                  type="date"
+                  min="${getTodayIsoDate()}"
+                  data-drawer-event-date
+                  class="m4-drawer-input m4-drawer-date-input cursor-pointer"
+                />
+                <svg
+                  class="m4-date-field-icon"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.45"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" />
+                  <line x1="8" y1="2.5" x2="8" y2="6.5" />
+                  <line x1="16" y1="2.5" x2="16" y2="6.5" />
+                  <line x1="3.5" y1="9.5" x2="20.5" y2="9.5" />
+                </svg>
+              </div>
+
+              <p data-drawer-date-preview aria-live="polite" class="m4-date-preview hidden"></p>
+
+              <label for="m4-event-date-tbd" class="m4-date-tbd-toggle mt-1">
+                <input
+                  id="m4-event-date-tbd"
+                  type="checkbox"
+                  data-drawer-date-tbd
+                  class="m4-tbd-checkbox sr-only"
+                />
+                <span class="m4-tbd-switch" aria-hidden="true">
+                  <span class="m4-tbd-knob"></span>
+                </span>
+                <span class="text-xs text-[var(--text-secondary)] select-none">
+                  Fecha aún por definir
+                </span>
+              </label>
             </div>
           </div>
         </div>
@@ -259,8 +393,13 @@ export function initWhatsappDock(siteConfig) {
   const emptyBox = root.querySelector('[data-drawer-empty]');
   const goRepertoireBtn = root.querySelector('[data-drawer-go-repertoire]');
   const listEl = root.querySelector('[data-drawer-list]');
+  const packageSelect = root.querySelector('[data-drawer-package]');
+  const packageHintEl = root.querySelector('[data-drawer-package-hint]');
   const eventTypeSelect = root.querySelector('[data-drawer-event-type]');
+  const eventDateWrap = root.querySelector('[data-drawer-date-wrap]');
   const eventDateInput = root.querySelector('[data-drawer-event-date]');
+  const eventDatePreview = root.querySelector('[data-drawer-date-preview]');
+  const eventDateTbd = root.querySelector('[data-drawer-date-tbd]');
   const copyLinkBtn = root.querySelector('[data-drawer-copy-link]');
   const copyLinkIcon = root.querySelector('[data-copy-link-icon]');
   const copyLinkLabel = root.querySelector('[data-copy-link-label]');
@@ -274,28 +413,103 @@ export function initWhatsappDock(siteConfig) {
   let copyTimer = null;
   let pulseTimer = null;
 
+  const todayIso = getTodayIsoDate();
+  if (eventDateInput instanceof HTMLInputElement) {
+    eventDateInput.min = todayIso;
+  }
+
+  /**
+   * Synchronizes the readable Spanish date display and disabled state of the calendar input.
+   */
+  function syncDateFieldUI() {
+    const isTbd = eventDateTbd instanceof HTMLInputElement ? eventDateTbd.checked : false;
+
+    if (eventDateInput instanceof HTMLInputElement) {
+      eventDateInput.min = getTodayIsoDate();
+      eventDateInput.disabled = isTbd;
+    }
+
+    if (eventDateWrap) {
+      eventDateWrap.classList.toggle('is-disabled', isTbd);
+    }
+
+    if (eventDatePreview) {
+      if (isTbd) {
+        eventDatePreview.textContent = 'Fecha: Por definir';
+        eventDatePreview.classList.remove('hidden');
+        eventDatePreview.classList.add('is-tbd');
+      } else if (eventDateInput instanceof HTMLInputElement && eventDateInput.value) {
+        const readable = formatSpanishEventDate(eventDateInput.value);
+        if (readable) {
+          eventDatePreview.textContent = readable;
+          eventDatePreview.classList.remove('hidden', 'is-tbd');
+        } else {
+          eventDatePreview.textContent = '';
+          eventDatePreview.classList.add('hidden');
+        }
+      } else {
+        eventDatePreview.textContent = '';
+        eventDatePreview.classList.add('hidden');
+      }
+    }
+  }
+
+  function syncPackageHintUI() {
+    if (!packageHintEl || !(packageSelect instanceof HTMLSelectElement)) return;
+    const desc = packageDescriptorById.get(packageSelect.value);
+    if (desc?.hint) {
+      packageHintEl.textContent = desc.hint;
+      packageHintEl.classList.remove('hidden');
+    } else {
+      packageHintEl.textContent = '';
+      packageHintEl.classList.add('hidden');
+    }
+  }
+
   // Restore lightweight event draft from sessionStorage
   try {
     const savedDraft = JSON.parse(window.sessionStorage.getItem(META_STORAGE_KEY) || 'null');
     if (savedDraft && typeof savedDraft === 'object') {
+      if (packageSelect instanceof HTMLSelectElement && savedDraft.packageId && packageDescriptorById.has(savedDraft.packageId)) {
+        packageSelect.value = savedDraft.packageId;
+      }
       if (eventTypeSelect instanceof HTMLSelectElement && savedDraft.eventType) {
         eventTypeSelect.value = savedDraft.eventType;
       }
-      if (eventDateInput instanceof HTMLInputElement && savedDraft.eventDate) {
-        eventDateInput.value = savedDraft.eventDate;
+      if (eventDateInput instanceof HTMLInputElement && typeof savedDraft.eventDate === 'string') {
+        const rawDate = savedDraft.eventDate.trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate) && rawDate >= todayIso) {
+          eventDateInput.value = rawDate;
+        }
+      }
+      if (eventDateTbd instanceof HTMLInputElement && savedDraft.dateTbd === true) {
+        eventDateTbd.checked = true;
       }
     }
   } catch {
     // Ignore storage errors
   }
 
+  syncPackageHintUI();
+  syncDateFieldUI();
+
   function saveDraftMeta() {
+    syncPackageHintUI();
+    syncDateFieldUI();
+
+    const isTbd = eventDateTbd instanceof HTMLInputElement ? eventDateTbd.checked : false;
+    const rawIso = eventDateInput instanceof HTMLInputElement ? eventDateInput.value.trim() : '';
+    const formattedDate = isTbd ? 'Por definir' : formatSpanishEventDate(rawIso);
+
     try {
       window.sessionStorage.setItem(
         META_STORAGE_KEY,
         JSON.stringify({
+          packageId: packageSelect instanceof HTMLSelectElement ? packageSelect.value : '',
           eventType: eventTypeSelect instanceof HTMLSelectElement ? eventTypeSelect.value : '',
-          eventDate: eventDateInput instanceof HTMLInputElement ? eventDateInput.value.trim() : '',
+          eventDate: rawIso,
+          dateTbd: isTbd,
+          formattedDate,
         })
       );
     } catch {
@@ -304,8 +518,24 @@ export function initWhatsappDock(siteConfig) {
     updateWhatsappHref();
   }
 
+  packageSelect?.addEventListener('change', saveDraftMeta);
   eventTypeSelect?.addEventListener('change', saveDraftMeta);
   eventDateInput?.addEventListener('input', saveDraftMeta);
+  eventDateInput?.addEventListener('change', saveDraftMeta);
+  eventDateTbd?.addEventListener('change', saveDraftMeta);
+
+  // Clicking the calendar field wrapper opens native picker smoothly on supported desktop browsers
+  eventDateWrap?.addEventListener('click', () => {
+    if (eventDateInput instanceof HTMLInputElement && !eventDateInput.disabled) {
+      if (typeof eventDateInput.showPicker === 'function') {
+        try {
+          eventDateInput.showPicker();
+        } catch {
+          eventDateInput.focus();
+        }
+      }
+    }
+  });
 
   /**
    * Animates the vertical rolling odometer counter smoothly when count changes.
@@ -366,17 +596,27 @@ export function initWhatsappDock(siteConfig) {
     if (!(waCtaLink instanceof HTMLAnchorElement)) return;
 
     const songs = getSelectedSongs();
+    const selectedPkg =
+      packageSelect instanceof HTMLSelectElement
+        ? packageDescriptorById.get(packageSelect.value) || null
+        : null;
     const eventType =
       eventTypeSelect instanceof HTMLSelectElement ? eventTypeSelect.value.trim() : '';
-    const eventDate =
+    const isDateTbd = eventDateTbd instanceof HTMLInputElement ? eventDateTbd.checked : false;
+    const rawEventDate =
       eventDateInput instanceof HTMLInputElement ? eventDateInput.value.trim() : '';
+    const formattedEventDate = isDateTbd
+      ? 'Por definir'
+      : formatSpanishEventDate(rawEventDate);
 
-    const lines = [`Hola Miguel, me gustaría cotizar a ${brandName} para mi evento.`];
+    const lines = selectedPkg
+      ? [`Hola Miguel, me gustaría cotizar el paquete *${selectedPkg.waLabel}* de ${brandName} para mi evento.`]
+      : [`Hola Miguel, me gustaría cotizar a ${brandName} para mi evento.`];
 
-    if (eventType || eventDate) {
+    if (eventType || formattedEventDate) {
       lines.push('');
       if (eventType) lines.push(`• Tipo de evento: ${eventType}`);
-      if (eventDate) lines.push(`• Fecha tentativa: ${eventDate}`);
+      if (formattedEventDate) lines.push(`• Fecha: ${formattedEventDate}`);
     }
 
     if (songs.length > 0) {
@@ -513,13 +753,13 @@ export function initWhatsappDock(siteConfig) {
     if (open) {
       lastFocusedTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : dockBtn;
       document.body.classList.add('is-drawer-open');
-      getLenis()?.stop();
+      lockBodyScroll('program-drawer');
       window.setTimeout(() => {
         closeBtn?.focus();
       }, 40);
     } else {
       document.body.classList.remove('is-drawer-open');
-      getLenis()?.start();
+      unlockBodyScroll('program-drawer');
       if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
         lastFocusedTrigger.focus();
       }
@@ -539,6 +779,14 @@ export function initWhatsappDock(siteConfig) {
     setDrawerOpen(false);
   });
 
+  backdrop?.addEventListener(
+    'touchmove',
+    (event) => {
+      event.preventDefault();
+    },
+    { passive: false }
+  );
+
   clearBtn?.addEventListener('click', () => {
     clearPlaylist();
     if (liveAnnouncer) {
@@ -549,10 +797,7 @@ export function initWhatsappDock(siteConfig) {
   goRepertoireBtn?.addEventListener('click', () => {
     setDrawerOpen(false);
     window.setTimeout(() => {
-      const repSection = document.getElementById('repertorio');
-      if (repSection) {
-        scrollToTarget(repSection, { offset: -16 });
-      }
+      window.dispatchEvent(new CustomEvent('m4:open-repertoire-modal'));
     }, 80);
   });
 
