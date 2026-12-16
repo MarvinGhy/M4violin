@@ -177,7 +177,7 @@ async function bootstrap() {
   initLiquidGlass();
   initGalleryModal(siteConfig);
   initVideoCarousel(siteConfig);
-  await initRepertoire();
+  await initRepertoire(siteConfig);
   initSpotlight();
 }
 

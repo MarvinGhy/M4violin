@@ -22,6 +22,7 @@ import {
   toggleSongAudioPreview,
   getActiveAudioState,
   syncPreviewButtonUI,
+  hasValidSongAudioUrl,
 } from './audio-preview.js';
 import { lockBodyScroll, unlockBodyScroll } from './scroll-lock.js';
 
@@ -86,32 +87,25 @@ export async function loadRepertoireData() {
 /**
  * Creates a clean editorial <li> row element for a song (used in both featured showcase and full modal).
  * @param {Record<string, any>} song
- * @param {{ isModalRow?: boolean }} [opts]
+ * @param {{ isModalRow?: boolean, enableAudioPreviews?: boolean }} [opts]
  * @returns {HTMLLIElement}
  */
-function buildSongRowElement(song, { isModalRow = false } = {}) {
+function buildSongRowElement(song, { isModalRow = false, enableAudioPreviews = false } = {}) {
+  const canPlayPreview = enableAudioPreviews && hasValidSongAudioUrl(song);
+
   const li = document.createElement('li');
-  li.className = isModalRow
+  const baseClass = isModalRow
     ? 'repertoire-row repertoire-row--modal'
     : 'repertoire-row spotlight-card';
+  li.className = canPlayPreview ? baseClass : `${baseClass} repertoire-row--no-preview`;
   li.dataset.songId = song.id;
 
   const safeId = escapeHtml(song.id);
   const safeTitle = escapeHtml(song.titulo);
   const safeArtist = escapeHtml(song.artista);
 
-  li.innerHTML = `
-    <div class="repertoire-row-inner">
-      <div class="repertoire-code-col">
-        <span class="repertoire-code tabular-nums">${safeId}</span>
-      </div>
-
-      <div class="repertoire-main-col">
-        <h3 class="repertoire-title" title="${safeTitle}">${safeTitle}</h3>
-        <p class="repertoire-artist" title="${safeArtist}">${safeArtist}</p>
-      </div>
-
-      <div class="repertoire-action-col">
+  const previewButtonHtml = canPlayPreview
+    ? `
         <button
           type="button"
           data-rep-preview-btn="${safeId}"
@@ -132,6 +126,22 @@ function buildSongRowElement(song, { isModalRow = false } = {}) {
           </svg>
           <i data-preview-icon class="ph-thin ph-play text-base" aria-hidden="true"></i>
         </button>
+      `
+    : '';
+
+  li.innerHTML = `
+    <div class="repertoire-row-inner">
+      <div class="repertoire-code-col">
+        <span class="repertoire-code tabular-nums">${safeId}</span>
+      </div>
+
+      <div class="repertoire-main-col">
+        <h3 class="repertoire-title" title="${safeTitle}">${safeTitle}</h3>
+        <p class="repertoire-artist" title="${safeArtist}">${safeArtist}</p>
+      </div>
+
+      <div class="repertoire-action-col">
+        ${previewButtonHtml}
 
         <button
           type="button"
@@ -146,17 +156,19 @@ function buildSongRowElement(song, { isModalRow = false } = {}) {
     </div>
   `;
 
-  const previewBtn = li.querySelector('[data-rep-preview-btn]');
-  if (previewBtn instanceof HTMLButtonElement) {
-    previewBtn.addEventListener('click', (event) => {
-      event.stopPropagation();
-      toggleSongAudioPreview(song, previewBtn);
-    });
+  if (canPlayPreview) {
+    const previewBtn = li.querySelector('[data-rep-preview-btn]');
+    if (previewBtn instanceof HTMLButtonElement) {
+      previewBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        toggleSongAudioPreview(song, previewBtn);
+      });
 
-    // Hydrate current active playback state if this song is already loaded in the floating pill
-    const activeAudio = getActiveAudioState();
-    if (activeAudio.songId === song.id) {
-      syncPreviewButtonUI(previewBtn, song, activeAudio.state, activeAudio.progress);
+      // Hydrate current active playback state if this song is already loaded in the floating pill
+      const activeAudio = getActiveAudioState();
+      if (activeAudio.songId === song.id) {
+        syncPreviewButtonUI(previewBtn, song, activeAudio.state, activeAudio.progress);
+      }
     }
   }
 
@@ -234,12 +246,16 @@ function bindSongListSelectionClicks(listEl) {
 
 /**
  * Initializes the #repertorio featured showcase and mounts the Apple Liquid Glass full-catalog modal.
+ * @param {Record<string, any> | null} [siteConfig]
  */
-export async function initRepertoire() {
+export async function initRepertoire(siteConfig = null) {
   const section = document.getElementById('repertorio');
   if (!section) return;
 
-  initAudioPreviewExclusivity();
+  const enableAudioPreviews = siteConfig?.enableAudioPreviews === true;
+  if (enableAudioPreviews) {
+    initAudioPreviewExclusivity();
+  }
 
   const featuredListEl = section.querySelector('[data-rep-featured-list]');
   const openModalBtn = section.querySelector('[data-rep-open-modal]');
@@ -368,7 +384,7 @@ export async function initRepertoire() {
 
   const featuredFrag = document.createDocumentFragment();
   for (const song of featuredSongs) {
-    const row = buildSongRowElement(song, { isModalRow: false });
+    const row = buildSongRowElement(song, { isModalRow: false, enableAudioPreviews });
     syncRowSelectionState(row, song, hasSong(song.id));
     featuredRowMap.set(song.id, row);
     featuredFrag.appendChild(row);
@@ -593,7 +609,7 @@ export async function initRepertoire() {
   function getOrCreateModalRow(song) {
     let li = modalRowCache.get(song.id);
     if (li) return li;
-    li = buildSongRowElement(song, { isModalRow: true });
+    li = buildSongRowElement(song, { isModalRow: true, enableAudioPreviews });
     syncRowSelectionState(li, song, hasSong(song.id));
     modalRowCache.set(song.id, li);
     return li;
@@ -628,12 +644,14 @@ export async function initRepertoire() {
     for (const song of matched) {
       const row = getOrCreateModalRow(song);
       syncRowSelectionState(row, song, hasSong(song.id));
-      const previewBtn = row.querySelector('[data-rep-preview-btn]');
-      if (previewBtn instanceof HTMLButtonElement) {
-        if (activeAudio.songId === song.id) {
-          syncPreviewButtonUI(previewBtn, song, activeAudio.state, activeAudio.progress);
-        } else {
-          syncPreviewButtonUI(previewBtn, song, 'idle', 0);
+      if (enableAudioPreviews) {
+        const previewBtn = row.querySelector('[data-rep-preview-btn]');
+        if (previewBtn instanceof HTMLButtonElement) {
+          if (activeAudio.songId === song.id) {
+            syncPreviewButtonUI(previewBtn, song, activeAudio.state, activeAudio.progress);
+          } else {
+            syncPreviewButtonUI(previewBtn, song, 'idle', 0);
+          }
         }
       }
       frag.appendChild(row);

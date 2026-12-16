@@ -91,16 +91,41 @@ function formatTime(seconds) {
 }
 
 /**
+ * Checks whether an individual song has an explicit, valid, non-empty audio URL
+ * (relative path starting with "/" or valid http/https URL).
+ * @param {Record<string, any>} song
+ * @returns {boolean}
+ */
+export function hasValidSongAudioUrl(song) {
+  const candidates = [song?.preview, song?.demo, song?.audioUrl, song?.audio];
+  for (const candidate of candidates) {
+    if (typeof candidate !== 'string') continue;
+    const trimmed = candidate.trim();
+    if (!trimmed) continue;
+    if (trimmed.startsWith('/')) return true;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return true;
+      }
+    } catch {
+      // Ignore malformed URL candidate and inspect remaining fields
+    }
+  }
+  return false;
+}
+
+/**
  * Resolves the scalable preview MP3 path for a song without touching existing R2 / config URLs.
  * @param {Record<string, any>} song
  * @returns {string}
  */
 export function resolveSongPreviewUrl(song) {
-  if (typeof song?.preview === 'string' && song.preview.trim()) {
-    return song.preview.trim();
-  }
-  if (typeof song?.demo === 'string' && song.demo.trim()) {
-    return song.demo.trim();
+  const candidates = [song?.preview, song?.demo, song?.audioUrl, song?.audio];
+  for (const candidate of candidates) {
+    if (typeof candidate === 'string' && candidate.trim()) {
+      return candidate.trim();
+    }
   }
   const code = String(song?.code || song?.id || '').trim();
   return code ? `/media/audio/previews/${code}.mp3` : '';

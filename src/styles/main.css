@@ -1058,6 +1058,10 @@ html.theme-transitioning .btn-glass {
   flex-shrink: 0;
 }
 
+.repertoire-row--no-preview .repertoire-action-col {
+  gap: 0;
+}
+
 .repertoire-preview-btn,
 .repertoire-toggle-btn {
   position: relative;

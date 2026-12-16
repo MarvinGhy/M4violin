@@ -1,4 +1,5 @@
 {
+    "enableAudioPreviews": false,
     "brand": {
         "name": "M4Violin",
         "artist": "Miguel Valdes",
